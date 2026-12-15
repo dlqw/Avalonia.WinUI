@@ -1,0 +1,165 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="WinUIProgressBarTheme" TargetType="ProgressBar">
+      <Setter Property="Foreground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlStrongStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="1.5" />
+      <Setter Property="MinHeight" Value="3" />
+      <Setter Property="Height" Value="3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="ProgressBar">
+          <Border x:Name="ProgressBarRoot"
+                  Background="Transparent"
+                  ClipToBounds="True"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Panel>
+              <Border x:Name="PART_Track"
+                      Height="1"
+                      VerticalAlignment="Center"
+                      Background="{TemplateBinding Background}"
+                      CornerRadius="0.5" />
+              <Panel x:Name="DeterminateRoot" Opacity="1">
+                <Panel.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.197" />
+                  </Transitions>
+                </Panel.Transitions>
+                <Border x:Name="PART_Indicator"
+                        Background="{TemplateBinding Foreground}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch" />
+              </Panel>
+              <Panel x:Name="IndeterminateRoot" Opacity="0">
+                <Panel.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.197" />
+                  </Transitions>
+                </Panel.Transitions>
+                <Border x:Name="IndeterminateProgressBarIndicator"
+                        Width="20"
+                        Height="3"
+                        HorizontalAlignment="Left"
+                        Background="{TemplateBinding Foreground}"
+                        CornerRadius="{TemplateBinding CornerRadius}" />
+                <Border x:Name="IndeterminateProgressBarIndicator2"
+                        Width="20"
+                        Height="3"
+                        HorizontalAlignment="Left"
+                        Background="{TemplateBinding Foreground}"
+                        CornerRadius="{TemplateBinding CornerRadius}" />
+              </Panel>
+              <Border x:Name="StateIndicator"
+                      Background="{TemplateBinding Foreground}"
+                      CornerRadius="{TemplateBinding CornerRadius}"
+                      IsVisible="False" />
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:vertical /template/ Border#PART_Track">
+        <Setter Property="Height" Value="NaN" />
+        <Setter Property="Width" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+      </Style>
+      <Style Selector="^:vertical /template/ Border#PART_Indicator">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+      </Style>
+      <Style Selector="^:vertical">
+        <Setter Property="MinWidth" Value="3" />
+        <Setter Property="MinHeight" Value="200" />
+        <Setter Property="Width" Value="3" />
+        <Setter Property="Height" Value="NaN" />
+      </Style>
+      <Style Selector="^:indeterminate /template/ Panel#DeterminateRoot">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:indeterminate /template/ Border#PART_Track">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:indeterminate /template/ Panel#IndeterminateRoot">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:horizontal:indeterminate /template/ Border#IndeterminateProgressBarIndicator">
+        <Style.Animations>
+          <Animation IterationCount="Infinite" Duration="0:0:2">
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
+              <Setter Property="TranslateTransform.X" Value="0" />
+            </KeyFrame>
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:1.5">
+              <Setter Property="TranslateTransform.X" Value="220" />
+            </KeyFrame>
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
+              <Setter Property="TranslateTransform.X" Value="220" />
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+      <Style Selector="^:horizontal:indeterminate /template/ Border#IndeterminateProgressBarIndicator2">
+        <Style.Animations>
+          <Animation IterationCount="Infinite" Duration="0:0:2">
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
+              <Setter Property="TranslateTransform.X" Value="0" />
+            </KeyFrame>
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0.75">
+              <Setter Property="TranslateTransform.X" Value="0" />
+            </KeyFrame>
+            <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
+              <Setter Property="TranslateTransform.X" Value="220" />
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+      <Style Selector="^:vertical /template/ Border#IndeterminateProgressBarIndicator">
+        <Setter Property="Height" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerWidth}" />
+      </Style>
+      <Style Selector="^:vertical /template/ Border#IndeterminateProgressBarIndicator2">
+        <Setter Property="Height" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2Width}" />
+      </Style>
+      <Style Selector="^:paused /template/ Border#PART_Indicator">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      </Style>
+      <Style Selector="^:paused /template/ Border#IndeterminateProgressBarIndicator">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      </Style>
+      <Style Selector="^:paused /template/ Border#IndeterminateProgressBarIndicator2">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      </Style>
+      <Style Selector="^:error /template/ Border#PART_Indicator">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+      <Style Selector="^:error /template/ Border#IndeterminateProgressBarIndicator">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+      <Style Selector="^:error /template/ Border#IndeterminateProgressBarIndicator2">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+      <Style Selector="^:indeterminate:paused /template/ Panel#IndeterminateRoot">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:indeterminate:error /template/ Panel#IndeterminateRoot">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:indeterminate:paused /template/ Border#StateIndicator">
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      </Style>
+      <Style Selector="^:indeterminate:error /template/ Border#StateIndicator">
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ProgressBar}" TargetType="ProgressBar"
+                  BasedOn="{StaticResource WinUIProgressBarTheme}" />
+
+    <ControlTheme x:Key="{x:Type winui:ProgressBar}" TargetType="winui:ProgressBar"
+                  BasedOn="{StaticResource WinUIProgressBarTheme}" />
+  </Styles.Resources>
+</Styles>

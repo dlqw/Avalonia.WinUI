@@ -1,0 +1,62 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:SemanticZoom}" TargetType="winui:SemanticZoom">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:SemanticZoom">
+          <Grid Background="{TemplateBinding Background}" ClipToBounds="True">
+            <ContentPresenter x:Name="PART_ZoomedInView"
+                              Content="{TemplateBinding ZoomedInView}"
+                              ContentTemplate="{TemplateBinding ZoomedInViewTemplate}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch"
+                              RenderTransformOrigin="50%,50%">
+              <ContentPresenter.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                    Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.167"
+                                                 Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                </Transitions>
+              </ContentPresenter.Transitions>
+            </ContentPresenter>
+            <ContentPresenter x:Name="PART_ZoomedOutView"
+                              Content="{TemplateBinding ZoomedOutView}"
+                              ContentTemplate="{TemplateBinding ZoomedOutViewTemplate}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch"
+                              RenderTransformOrigin="50%,50%"
+                              IsVisible="False">
+              <ContentPresenter.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                    Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.167"
+                                                 Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                </Transitions>
+              </ContentPresenter.Transitions>
+            </ContentPresenter>
+            <Button x:Name="PART_ToggleButton"
+                    Classes="subtle"
+                    Width="32"
+                    Height="32"
+                    MinHeight="0"
+                    Padding="0"
+                    Margin="0,8,8,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    AutomationProperties.Name="Change view">
+              <winui:SymbolIcon Symbol="Zoom" FontSize="14" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

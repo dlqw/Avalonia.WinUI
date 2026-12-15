@@ -1,0 +1,285 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia"
+        x:Class="WinUI.Avalonia.Gallery.GalleryWindow"
+        Title="Avalonia WinUI Gallery"
+        Width="1180"
+        Height="820"
+        MinWidth="760"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="51"
+        RenderOptions.TextRenderingMode="Antialias"
+        Background="{DynamicResource GalleryShellBackgroundBrush}">
+  <Window.Styles>
+    <Style Selector="Button.caption">
+      <Setter Property="Width" Value="46" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavHoverBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GalleryCaptionCloseHoverBrush}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="ItemsControl > ContentPresenter">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.nav-group">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="Button.nav-group:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavHoverBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.nav-item">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="12,0,12,0" />
+      <Setter Property="Margin" Value="28,0,0,4" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="Button.nav-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavHoverBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.nav-item.selected">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavSelectedBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button#HomeButton.selected, Button#SettingsButton.selected">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavSelectedBackgroundBrush}" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact Button.nav-group">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact Button.nav-group.selected">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavSelectedBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GalleryAccentBrush}" />
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact Button.nav-group TextBlock">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact winui|FontIcon.nav-chevron">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact Grid.nav-group-grid">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact Button.nav-item">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border#Sidebar.compact ItemsControl.nav-children">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Button.caption /template/ ContentPresenter">
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="51,*" Background="{DynamicResource GalleryShellBackgroundBrush}">
+    <Grid x:Name="TitleBarHost"
+          Grid.Row="0"
+          Height="51"
+          ColumnDefinitions="Auto,*,Auto"
+          Background="{DynamicResource GalleryTitleBarBackgroundBrush}"
+          PointerPressed="OnTitleBarPointerPressed">
+      <StackPanel Orientation="Horizontal"
+                  VerticalAlignment="Center"
+                  Margin="4,0,0,0"
+                  Spacing="4">
+        <Button x:Name="BackButton" Classes="subtle" Width="36" Height="36" Padding="0"
+                Click="OnBackClick" ToolTip.Tip="Back (Alt+Left)" AutomationProperties.Name="Back">
+          <winui:FontIcon Glyph="&#xE72B;" FontSize="16" />
+        </Button>
+        <Button x:Name="PaneToggleButton"
+                Width="48"
+                Height="48"
+                MinHeight="0"
+                Margin="0"
+                Padding="0"
+                Background="Transparent"
+                BorderBrush="{DynamicResource GalleryCardBorderBrush}"
+                BorderThickness="0,0,1,1"
+                CornerRadius="0"
+                Click="OnPaneToggleClick"
+                ToolTip.Tip="Navigation">
+          <winui:FontIcon Glyph="&#xE700;" FontSize="16" />
+        </Button>
+        <Image Source="avares://WinUI.Avalonia.Gallery/Assets/Home/AppIcon.png"
+               Width="16"
+               Height="16"
+               Margin="4,0,0,0"
+               VerticalAlignment="Center" />
+        <TextBlock Text="Avalonia WinUI Gallery"
+                   FontSize="12"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+      </StackPanel>
+
+      <winui:AutoSuggestBox x:Name="SearchBox"
+                            Grid.Column="1"
+                            MaxWidth="350"
+                            Height="32"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            PlaceholderText="Search controls and samples..."
+                            QueryIcon="Find"
+                            QuerySubmitted="OnSearchQuerySubmitted" />
+
+      <StackPanel Grid.Column="2"
+                  Orientation="Horizontal"
+                  VerticalAlignment="Top"
+                  Margin="0,0,0,0">
+        <Button Classes="caption" Click="OnMinimizeClick" ToolTip.Tip="Minimize">
+          <winui:FontIcon Glyph="&#xE921;" FontSize="10" />
+        </Button>
+        <Button x:Name="MaximizeButton" Classes="caption" Click="OnMaximizeClick" ToolTip.Tip="Maximize">
+          <winui:FontIcon Glyph="&#xE922;" FontSize="10" />
+        </Button>
+        <Button Classes="caption close" Click="OnCloseClick" ToolTip.Tip="Close">
+          <winui:FontIcon Glyph="&#xE8BB;" FontSize="10" />
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="320,*">
+      <Border x:Name="PaneDismiss" Grid.ColumnSpan="2" Background="#51000000" IsVisible="False" ZIndex="1" />
+      <Border x:Name="Sidebar" ZIndex="2"
+              Grid.Column="0"
+              Background="{DynamicResource GallerySidebarBackgroundBrush}">
+        <Grid RowDefinitions="*,48" Margin="3,3,3,3">
+          <ScrollViewer x:Name="NavigationScrollViewer"
+                        Grid.Row="0"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="NavigationStack" Spacing="0">
+              <Button x:Name="HomeButton"
+                      Classes="nav-group selected"
+                      Height="36"
+                      MinHeight="36"
+                      Margin="0,0,0,4"
+                      Click="OnHomeClick">
+                <Grid Classes="nav-group-grid" ColumnDefinitions="Auto,*,Auto">
+                  <winui:FontIcon Glyph="&#xE80F;" FontSize="16" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1"
+                             Margin="16,0,0,0"
+                             Text="Home"
+                             VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+              <ItemsControl x:Name="NavigationGroups">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel>
+                      <Button Classes="nav-group"
+                              Tag="{Binding}" ToolTip.Tip="{Binding Title}" AutomationProperties.Name="{Binding Title}"
+                              Click="OnGroupClick">
+                        <Grid Classes="nav-group-grid" ColumnDefinitions="Auto,*,Auto">
+                          <winui:FontIcon Glyph="{Binding Icon}"
+                                          FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                                          FontSize="16"
+                                          VerticalAlignment="Center" />
+                          <TextBlock Grid.Column="1"
+                                     Margin="16,0,0,0"
+                                     Text="{Binding Title}"
+                                     VerticalAlignment="Center" />
+                          <winui:FontIcon Grid.Column="2"
+                                          Classes="nav-chevron"
+                                          Glyph="{Binding ChevronGlyph}"
+                                          FontSize="12"
+                                          VerticalAlignment="Center" />
+                        </Grid>
+                      </Button>
+                      <ItemsControl Classes="nav-children" ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <Button Classes="nav-item" Classes.selected="{Binding IsSelected}" HorizontalAlignment="Stretch"
+                                    Tag="{Binding}"
+                                    Click="OnNavigationItemClick">
+                              <Grid ColumnDefinitions="Auto,Auto,*">
+                                <Border Width="3"
+                                        Height="16"
+                                        Margin="0,0,7,0"
+                                        CornerRadius="2"
+                                        Background="{DynamicResource GalleryAccentBrush}"
+                                        IsVisible="{Binding IsSelected}" />
+                                <Image Grid.Column="1"
+                                       Width="16"
+                                       Height="16"
+                                       Margin="0,0,12,0"
+                                       Source="{Binding Image}" />
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding Title}"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" />
+                              </Grid>
+                            </Button>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+
+          <Button x:Name="SettingsButton"
+                  Grid.Row="1"
+                  Classes="nav-group"
+                  Margin="0,3,0,0"
+                  Click="OnSettingsClick">
+            <Grid Classes="nav-group-grid" ColumnDefinitions="Auto,*,Auto">
+              <winui:FontIcon Glyph="&#xE713;" FontSize="16" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1"
+                         Margin="16,0,0,0"
+                         Text="Settings"
+                         VerticalAlignment="Center" />
+            </Grid>
+          </Button>
+        </Grid>
+      </Border>
+
+      <Border x:Name="ContentFrame"
+              Grid.Column="1"
+              ClipToBounds="True"
+              Background="{DynamicResource GalleryContentBackgroundBrush}"
+              BorderBrush="{DynamicResource GalleryCardBorderBrush}"
+              BorderThickness="1,1,0,0"
+              CornerRadius="8,0,0,0">
+        <ContentControl x:Name="PageHost" />
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

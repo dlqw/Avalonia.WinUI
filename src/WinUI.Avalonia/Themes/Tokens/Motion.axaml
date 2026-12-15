@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <CubicEaseOut x:Key="FluentEaseOut" />
+  <CubicEaseIn x:Key="FluentEaseIn" />
+  <QuadraticEaseOut x:Key="FluentEaseOutFast" />
+  <CubicEaseInOut x:Key="FluentEaseInOut" />
+
+  <!-- WinUI control motion curves. The spline values match the WinUI design tokens. -->
+  <SplineEasing x:Key="ControlFastOutSlowInKeySpline" X1="0" Y1="0" X2="0" Y2="1" />
+  <SplineEasing x:Key="ControlDecelerateKeySpline" X1="0.1" Y1="0.9" X2="0.2" Y2="1" />
+  <SplineEasing x:Key="ControlAccelerateKeySpline" X1="0.7" Y1="0" X2="1" Y2="0.5" />
+  <SplineEasing x:Key="FluentStandardKeySpline" X1="0.1" Y1="0.9" X2="0.2" Y2="1" />
+
+  <x:Double x:Key="ControlFasterAnimationDurationSeconds">0.083</x:Double>
+  <x:Double x:Key="ControlFastAnimationDurationSeconds">0.167</x:Double>
+  <x:Double x:Key="ControlNormalAnimationDurationSeconds">0.25</x:Double>
+  <x:Double x:Key="ControlSlowAnimationDurationSeconds">0.333</x:Double>
+</ResourceDictionary>

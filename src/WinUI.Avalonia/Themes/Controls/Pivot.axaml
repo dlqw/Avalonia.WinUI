@@ -1,0 +1,91 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:PivotItem}" TargetType="winui:PivotItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MinHeight" Value="48" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiLight" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:PivotItem">
+          <Grid Background="{TemplateBinding Background}">
+            <ContentPresenter Name="PART_Header" Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding EffectiveHeaderTemplate}"
+                              Margin="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <Border Name="PART_Underline" Height="3" Margin="12,0,12,2" CornerRadius="1.5"
+                    VerticalAlignment="Bottom" IsHitTestVisible="False"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover, ^:selected">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:not(:selected) /template/ Border#PART_Underline">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^.lockedInactive">
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+      </Style>
+      <Style Selector="^.individualFocus">
+        <Setter Property="FocusAdorner">
+          <Template>
+            <winui:FluentFocusAdorner CornerRadius="5" Offset="-2" />
+          </Template>
+        </Setter>
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:Pivot}" TargetType="winui:Pivot">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:Pivot">
+          <Grid RowDefinitions="Auto,Auto,*" Background="{TemplateBinding Background}" ClipToBounds="True">
+            <ContentPresenter Name="PART_Title" Content="{TemplateBinding Title}" ContentTemplate="{TemplateBinding TitleTemplate}"
+                              Margin="12,14,0,13" FontSize="14" FontWeight="Bold"
+                              IsVisible="{TemplateBinding Title, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto,Auto" MinHeight="48">
+              <ContentPresenter Name="PART_LeftHeader" Content="{TemplateBinding LeftHeader}"
+                                ContentTemplate="{TemplateBinding LeftHeaderTemplate}" />
+              <Button Name="PART_Previous" Grid.Column="1" Classes="subtle" MinWidth="0" Width="20" Height="36"
+                      IsVisible="False" Padding="0" AutomationProperties.Name="Previous page">
+                <winui:FontIcon Glyph="&#xE76B;" FontSize="12" />
+              </Button>
+              <ScrollViewer Name="PART_ScrollViewer" Grid.Column="2"
+                            HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+              </ScrollViewer>
+              <Border Name="PART_HeaderFocus" Grid.Column="2" CornerRadius="4" BorderThickness="2"
+                      IsHitTestVisible="False" BorderBrush="{DynamicResource TextFillColorPrimaryBrush}" />
+              <Button Name="PART_Next" Grid.Column="3" Classes="subtle" MinWidth="0" Width="20" Height="36"
+                      IsVisible="False" Padding="0" AutomationProperties.Name="Next page">
+                <winui:FontIcon Glyph="&#xE76C;" FontSize="12" />
+              </Button>
+              <ContentPresenter Grid.Column="4" Name="PART_RightHeader" Content="{TemplateBinding RightHeader}"
+                                ContentTemplate="{TemplateBinding RightHeaderTemplate}" />
+            </Grid>
+            <winui:PivotPanel Grid.Row="2" Name="PART_Pages" ClipToBounds="True">
+              <ContentPresenter Name="PART_SelectedContent" Margin="12,0" Padding="{TemplateBinding Padding}" />
+            </winui:PivotPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

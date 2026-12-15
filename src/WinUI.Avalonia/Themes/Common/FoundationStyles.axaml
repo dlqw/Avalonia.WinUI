@@ -1,0 +1,111 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource ApplicationPageBackgroundThemeBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+  </Style>
+  <Style Selector="UserControl">
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+  </Style>
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+  </Style>
+  <Style Selector="SelectableTextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <winui:FluentFocusAdorner CornerRadius="5" Offset="-2" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleSwitch">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <winui:FluentFocusAdorner CornerRadius="6" Offset="-2" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="Slider">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <winui:FluentFocusAdorner CornerRadius="4" Offset="-2" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector=":is(winui|ListViewItem)">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+  </Style>
+  <Style Selector="TextBox">
+    <Setter Property="FocusAdorner">
+      <Template>
+        <winui:FluentFocusAdorner CornerRadius="5" Offset="-2" />
+      </Template>
+    </Setter>
+  </Style>
+  <Style Selector="ToolTip">
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+  </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource CaptionTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="LineHeight" Value="{DynamicResource CaptionTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.body">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource BodyTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="LineHeight" Value="{DynamicResource BodyTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.bodyStrong">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource BodyTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LineHeight" Value="{DynamicResource BodyTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.bodyLarge">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource BodyLargeTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="LineHeight" Value="{DynamicResource BodyLargeTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.subtitle">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource SubtitleTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LineHeight" Value="{DynamicResource SubtitleTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource TitleTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LineHeight" Value="{DynamicResource TitleTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.titleLarge">
+      <Setter Property="FontFamily" Value="{DynamicResource DisplayControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource TitleLargeTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LineHeight" Value="{DynamicResource TitleLargeTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.display">
+      <Setter Property="FontFamily" Value="{DynamicResource DisplayControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource DisplayTextBlockFontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LineHeight" Value="{DynamicResource DisplayTextBlockLineHeight}" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.tertiary">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+    </Style>
+</Styles>

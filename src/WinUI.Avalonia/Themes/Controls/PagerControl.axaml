@@ -1,0 +1,81 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="https://winui.avalonia"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type local:PagerControl}" TargetType="local:PagerControl">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:PagerControl">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="{TemplateBinding Background}">
+            <Button x:Name="PART_FirstButton" Classes="pagerNav"
+                    ToolTip.Tip="First page" AutomationProperties.Name="First page">
+              <winui:FontIcon Glyph="&#xE892;" FontSize="14" />
+            </Button>
+            <Button x:Name="PART_PreviousButton" Classes="pagerNav"
+                    ToolTip.Tip="Previous page" AutomationProperties.Name="Previous page">
+              <winui:FontIcon Glyph="&#xE76B;" FontSize="14" />
+            </Button>
+            <StackPanel x:Name="BoxPanels" Orientation="Horizontal" Spacing="6" Margin="6,0" VerticalAlignment="Center">
+              <TextBlock x:Name="PART_PrefixText" VerticalAlignment="Center" Text="{TemplateBinding PrefixText}"
+                         IsVisible="{TemplateBinding PrefixText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <winui:NumberBox x:Name="NumberBoxDisplay" AutomationProperties.Name="Page"
+                               MinWidth="64" Minimum="1" SmallChange="1" LargeChange="5" />
+              <winui:ComboBox x:Name="ComboBoxDisplay" AutomationProperties.Name="Page" MinWidth="72" />
+              <TextBlock x:Name="PART_SuffixText" VerticalAlignment="Center" Text="{TemplateBinding SuffixText}" />
+              <TextBlock x:Name="TotalNumberOfPagesLabel" VerticalAlignment="Center"
+                         Text="{ReflectionBinding NumberOfPages, RelativeSource={RelativeSource TemplatedParent}}" />
+            </StackPanel>
+            <Grid>
+              <StackPanel x:Name="PART_PageButtons" Spacing="5" Orientation="Horizontal" VerticalAlignment="Center" />
+              <Border x:Name="NumberPanelCurrentPageIndicator" Height="2" CornerRadius="1" IsHitTestVisible="False"
+                      VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="0,0,0,2"
+                      Background="{DynamicResource AccentFillColorDefaultBrush}" />
+            </Grid>
+            <Button x:Name="PART_NextButton" Classes="pagerNav"
+                    ToolTip.Tip="Next page" AutomationProperties.Name="Next page">
+              <winui:FontIcon Glyph="&#xE76C;" FontSize="14" />
+            </Button>
+            <Button x:Name="PART_LastButton" Classes="pagerNav"
+                    ToolTip.Tip="Last page" AutomationProperties.Name="Last page">
+              <winui:FontIcon Glyph="&#xE893;" FontSize="14" />
+            </Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="Button.pagerNav, Button.pagerIndex">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Button.pagerNav">
+    <Setter Property="Width" Value="40" />
+  </Style>
+  <Style Selector="Button.pagerIndex">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="MinWidth" Value="32" />
+    <Setter Property="Padding" Value="6,0" />
+  </Style>
+  <Style Selector="Button.pagerNav:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.pagerIndex:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.pagerNav:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.pagerIndex:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+  </Style>
+  <Style Selector="Button.pagerNav:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.pagerIndex:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+</Styles>

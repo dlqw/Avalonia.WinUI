@@ -1,0 +1,59 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:FlipView}" TargetType="winui:FlipView">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="FocusAdorner">
+        <Template>
+          <winui:FluentFocusAdorner CornerRadius="7" Offset="-2" />
+        </Template>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:FlipView">
+          <Grid ClipToBounds="True" Background="{TemplateBinding Background}">
+            <ItemsPresenter x:Name="PART_ItemsPresenter"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+            <Button x:Name="PART_PreviousButton"
+                    Width="40"
+                    Height="40"
+                    MinHeight="0"
+                    Padding="0"
+                    Background="{DynamicResource ControlFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="20"
+                    Margin="12,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    AutomationProperties.Name="Previous item">
+              <winui:SymbolIcon Symbol="ChevronLeft" FontSize="16" />
+            </Button>
+            <Button x:Name="PART_NextButton"
+                    Width="40"
+                    Height="40"
+                    MinHeight="0"
+                    Padding="0"
+                    Background="{DynamicResource ControlFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="20"
+                    Margin="0,0,12,0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    AutomationProperties.Name="Next item">
+              <winui:SymbolIcon Symbol="ChevronRight" FontSize="16" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,145 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:TitleBar}" TargetType="winui:TitleBar">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="MinHeight" Value="48" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:TitleBar">
+          <Grid Background="{TemplateBinding Background}"
+                MinHeight="{TemplateBinding MinHeight}"
+                ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto"
+                ColumnSpacing="2">
+            <Button x:Name="PART_BackButton"
+                    Grid.Column="0"
+                    Classes="subtle"
+                    Width="32"
+                    Height="32"
+                    MinHeight="0"
+                    Padding="0"
+                    Margin="4,0,0,0"
+                    CornerRadius="4"
+                    VerticalAlignment="Center"
+                    IsVisible="{TemplateBinding IsBackButtonVisible}"
+                    IsEnabled="{TemplateBinding IsBackButtonEnabled}"
+                    AutomationProperties.Name="Back">
+              <winui:SymbolIcon Symbol="Back" FontSize="14" />
+            </Button>
+            <Button x:Name="PART_PaneToggleButton"
+                    Grid.Column="1"
+                    Classes="subtle"
+                    Width="32"
+                    Height="32"
+                    MinHeight="0"
+                    Padding="0"
+                    CornerRadius="4"
+                    VerticalAlignment="Center"
+                    IsVisible="{TemplateBinding IsPaneToggleButtonVisible}"
+                    AutomationProperties.Name="Navigation">
+              <winui:FontIcon Glyph="&#xE700;" FontSize="16" />
+            </Button>
+            <ContentPresenter Grid.Column="3"
+                              Content="{TemplateBinding LeftHeader}"
+                              Margin="12,0,0,0"
+                              VerticalAlignment="Center"
+                              IsVisible="{TemplateBinding LeftHeader, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <winui:IconSourceElement x:Name="PART_Icon" Grid.Column="2"
+                                     Width="16"
+                                     Height="16"
+                                     Margin="12,0,0,0"
+                                     VerticalAlignment="Center"
+                                     Source="{TemplateBinding IconSource}"
+                                     IsVisible="{TemplateBinding IconSource, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Grid Grid.Column="4" ColumnDefinitions="Auto,*" ColumnSpacing="12"
+                  ClipToBounds="True" VerticalAlignment="Center" Margin="12,0,12,0">
+              <StackPanel x:Name="PART_TitlePanel" VerticalAlignment="Center" Spacing="0">
+                <ContentPresenter x:Name="PART_TitlePresenter" Content="{TemplateBinding Title}"
+                                  FontSize="14"
+                                  Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                  TextWrapping="NoWrap" />
+                <TextBlock x:Name="PART_Subtitle" Text="{TemplateBinding Subtitle}"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           TextWrapping="NoWrap"
+                           IsVisible="{TemplateBinding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                ClipToBounds="True" VerticalAlignment="Center" />
+            </Grid>
+            <ContentPresenter Grid.Column="5"
+                              Content="{TemplateBinding RightHeader}"
+                              Margin="12,0,12,0"
+                              VerticalAlignment="Center"
+                              IsVisible="{TemplateBinding RightHeader, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <StackPanel x:Name="PART_CaptionButtons"
+                        Grid.Column="6"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Stretch"
+                        IsVisible="{TemplateBinding IsSystemCaptionButtonsVisible}">
+              <Button x:Name="PART_MinimizeButton"
+                      Classes="caption-button"
+                      IsVisible="{TemplateBinding IsMinimizeButtonVisible}"
+                      AutomationProperties.Name="Minimize">
+                <winui:FontIcon Glyph="&#xE921;" FontSize="10" />
+              </Button>
+              <Button x:Name="PART_MaximizeButton"
+                      Classes="caption-button"
+                      IsVisible="{TemplateBinding IsMaximizeButtonVisible}"
+                      AutomationProperties.Name="Maximize">
+                <winui:FontIcon x:Name="PART_MaximizeGlyph" Glyph="&#xE922;" FontSize="10" />
+              </Button>
+              <Button x:Name="PART_CloseButton"
+                      Classes="caption-button close"
+                      IsVisible="{TemplateBinding IsCloseButtonVisible}"
+                      AutomationProperties.Name="Close">
+                <winui:FontIcon Glyph="&#xE8BB;" FontSize="10" />
+              </Button>
+            </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button">
+    <Setter Property="Width" Value="46" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#C42B1C" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button.close:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#8B1A10" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button.close:pointerover /template/ winui|FontIcon">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="winui|TitleBar /template/ Button.caption-button.close:pressed /template/ winui|FontIcon">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="winui|TitleBar.compact /template/ TextBlock#PART_Subtitle">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="winui|TitleBar.narrow /template/ StackPanel#PART_TitlePanel">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

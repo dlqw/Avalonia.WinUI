@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             x:Class="WinUI.Avalonia.Gallery.GalleryControlExample">
+  <UserControl.Styles>
+    <Style Selector="Button.source-toggle">
+      <Setter Property="Height" Value="48" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="{DynamicResource GalleryExampleChromeBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GalleryCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1,0,1,1" />
+      <Setter Property="CornerRadius" Value="0,0,8,8" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Margin="0,16,0,0" Spacing="0">
+    <TextBlock x:Name="HeaderText"
+               FontSize="14"
+               LineHeight="20"
+               FontWeight="SemiBold"
+               Margin="0,12"
+               TextWrapping="Wrap"
+               Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+    <Border x:Name="Card"
+            Background="{DynamicResource GalleryExampleBackgroundBrush}"
+            BorderBrush="{DynamicResource GalleryCardBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8,8,0,0">
+      <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+        <ContentControl x:Name="SampleHost"
+                        Margin="0"
+                        Padding="12"
+                        MinHeight="0"
+                        Background="Transparent"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        VerticalContentAlignment="Center" />
+        <Border x:Name="OutputPanel"
+                Grid.Column="1"
+                IsVisible="False"
+                MaxWidth="308"
+                MinWidth="76"
+                MinHeight="72"
+                Margin="0,12,12,12"
+                Padding="16"
+                HorizontalAlignment="Right"
+                Background="Transparent"
+                CornerRadius="0">
+          <StackPanel Spacing="4" VerticalAlignment="Top">
+            <TextBlock Text="Output"
+                       FontSize="14"
+                       Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+            <ContentControl x:Name="OutputHost"
+                            FontSize="12" />
+          </StackPanel>
+        </Border>
+        <Border x:Name="OptionsPanel"
+                Grid.Column="2"
+                IsVisible="False"
+                MaxWidth="320"
+                Padding="16"
+                BorderBrush="{DynamicResource GalleryCardBorderBrush}"
+                BorderThickness="1,0,0,0"
+                Background="{DynamicResource GalleryExampleChromeBrush}"
+                CornerRadius="0,8,0,0">
+          <ContentControl x:Name="OptionsHost"
+                          VerticalAlignment="Top"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Left" />
+        </Border>
+      </Grid>
+    </Border>
+    <Button x:Name="SourceToggle" Classes="source-toggle" Click="OnSourceToggleClick">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Source code"
+                   FontSize="14"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+        <winui:FontIcon x:Name="SourceChevron"
+                        Grid.Column="1"
+                        Glyph="&#xE70D;"
+                        FontSize="12"
+                        VerticalAlignment="Center" />
+      </Grid>
+    </Button>
+    <Border x:Name="SourcePanel"
+            IsVisible="False"
+            Background="{DynamicResource GalleryExampleChromeBrush}"
+            BorderBrush="{DynamicResource GalleryCardBorderBrush}"
+            BorderThickness="1,0,1,1"
+            CornerRadius="0,0,8,8"
+            Padding="16">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Auto"
+                    MaxHeight="240">
+        <SelectableTextBlock x:Name="SourceCode"
+                   FontFamily="Cascadia Mono,Consolas,monospace"
+                   FontSize="12"
+                   TextWrapping="NoWrap"
+                   Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+      </ScrollViewer>
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,189 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia"
+        xmlns:primitives="using:Avalonia.Controls.Primitives">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:CalendarViewDayItem}" TargetType="winui:CalendarViewDayItem">
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:CalendarViewDayItem">
+          <Panel Background="Transparent">
+            <Border x:Name="PART_DensityClip" Background="{TemplateBinding Background}" ClipToBounds="True">
+              <Grid x:Name="PART_Density" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+            </Border>
+            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="PART_Inner" Margin="2" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}" />
+            <TextBlock x:Name="PART_MonthLabel" Foreground="{TemplateBinding Foreground}" TextTrimming="CharacterEllipsis" />
+            <ContentPresenter Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <Border x:Name="PART_Strike" Width="24" Height="1" RenderTransform="rotate(45deg)" IsHitTestVisible="False" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:CalendarViewLargeItem}" TargetType="winui:CalendarViewLargeItem">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:CalendarViewLargeItem">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" />
+      </Style>
+      <Style Selector="^:outofscope">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:today">
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:CalendarView}" TargetType="winui:CalendarView">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="MinWidth" Value="302" />
+      <Setter Property="FocusBorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" />
+      <Setter Property="SelectedBorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="TodayBackground" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="SelectedHoverBorderBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      <Setter Property="TodayHoverBackground" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      <Setter Property="SelectedPressedBorderBrush" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      <Setter Property="TodayPressedBackground" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      <Setter Property="SelectedDisabledBorderBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      <Setter Property="TodayDisabledBackground" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      <Setter Property="TodaySelectedInnerBorderBrush" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="TodayForeground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="TodayBlackoutForeground" Value="{DynamicResource TextOnAccentFillColorDisabledBrush}" />
+      <Setter Property="BlackoutStrikethroughBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="BlackoutForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="OutOfScopeForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="OutOfScopePressedForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="PressedForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="CalendarItemForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="SelectedForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="SelectedHoverForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="SelectedPressedForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="OutOfScopeHoverForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="DisabledForeground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      <Setter Property="SelectedDisabledForeground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      <Setter Property="CalendarItemBorderBrush" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="HoverBorderBrush" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="PressedBorderBrush" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="BlackoutBackground" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="OutOfScopeBackground" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="CalendarItemBackground" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="CalendarItemDisabledBackground" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="CalendarItemHoverBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="CalendarItemPressedBackground" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      <Setter Property="TodayBlackoutBackground" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:CalendarView">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}">
+            <Grid RowDefinitions="50,*">
+              <Border BorderThickness="0,0,0,1" BorderBrush="{TemplateBinding BorderBrush}" />
+              <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="7,0" ColumnSpacing="6">
+                <Button x:Name="PART_HeaderButton"
+                        Grid.Column="0"
+                        Classes="subtle"
+                        Height="36"
+                        MinHeight="0"
+                        Padding="8,0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Change calendar view">
+                  <TextBlock x:Name="PART_HeaderText"
+                             FontSize="14"
+                             FontWeight="SemiBold"
+                             VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="PART_PreviousButton"
+                        Grid.Column="1"
+                        Classes="subtle"
+                        Width="34"
+                        Height="36"
+                        MinHeight="0"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Previous">
+                  <Path Data="M0 6 L4 0 L8 6 Z" Width="8" Height="6" Fill="{DynamicResource TextFillColorPrimaryBrush}" />
+                </Button>
+                <Button x:Name="PART_NextButton"
+                        Grid.Column="2"
+                        Classes="subtle"
+                        Width="34"
+                        Height="36"
+                        MinHeight="0"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Next">
+                  <Path Data="M0 0 L4 6 L8 0 Z" Width="8" Height="6" Fill="{DynamicResource TextFillColorPrimaryBrush}" />
+                </Button>
+              </Grid>
+              <Panel Grid.Row="1" Margin="2,3.5,2,1.5">
+                <Grid x:Name="PART_MonthView" RowDefinitions="43,*">
+                  <primitives:UniformGrid x:Name="PART_WeekDayGrid" Columns="7" Rows="1" />
+                  <primitives:UniformGrid x:Name="PART_DayGrid"
+                                          Grid.Row="1"
+                                          Columns="7"
+                                          Rows="{TemplateBinding NumberOfWeeksInView}" />
+                </Grid>
+                <primitives:UniformGrid x:Name="PART_YearGrid"
+                                        Columns="4"
+                                        Rows="4" MinHeight="297.5"
+                                        IsVisible="False" />
+                <primitives:UniformGrid x:Name="PART_DecadeGrid"
+                                        Columns="4"
+                                        Rows="4" MinHeight="297.5"
+                                        IsVisible="False" />
+              </Panel>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

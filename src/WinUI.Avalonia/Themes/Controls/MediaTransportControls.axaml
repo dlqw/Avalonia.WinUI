@@ -1,0 +1,140 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:MediaTransportControls}" TargetType="winui:MediaTransportControls">
+      <Setter Property="Focusable" Value="True" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:MediaTransportControls">
+          <Grid Background="{TemplateBinding Background}">
+            <Border x:Name="PART_TransportPanel" VerticalAlignment="Bottom"
+                    Background="{DynamicResource AcrylicBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" Padding="0,3" CornerRadius="4">
+              <Border.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                </Transitions>
+              </Border.Transitions>
+              <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,Auto,*,Auto">
+                <Grid x:Name="PART_SeekPanel" Grid.ColumnSpan="4" RowDefinitions="Auto,Auto"
+                      Margin="7,0,7,0" VerticalAlignment="Center">
+                  <Slider x:Name="PART_Timeline" Minimum="0" Maximum="1" SmallChange="0.01"
+                          LargeChange="0.1" Height="32" MinWidth="0" AutomationProperties.Name="Seek" />
+                  <Grid x:Name="PART_TimeLabels" Grid.Row="1" ColumnDefinitions="*,*" Margin="0,0,0,6">
+                    <TextBlock x:Name="PART_PositionText" Text="0:00" FontSize="12" TextTrimming="CharacterEllipsis"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock x:Name="PART_DurationText" Grid.Column="1" Text="0:00" FontSize="12"
+                               TextAlignment="Right" TextTrimming="CharacterEllipsis"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  </Grid>
+                </Grid>
+                <StackPanel x:Name="PART_Left" Grid.Row="1" Orientation="Horizontal">
+                  <Button x:Name="PART_MuteButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Volume" ToolTip.Tip="Volume">
+                    <winui:FontIcon x:Name="PART_MuteIcon" Glyph="&#xE767;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_SubtitleButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Subtitles" ToolTip.Tip="Subtitles">
+                    <winui:FontIcon x:Name="PART_SubtitleIcon" Glyph="&#xE7F0;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_AudioButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Audio tracks" ToolTip.Tip="Audio tracks">
+                    <winui:FontIcon x:Name="PART_AudioIcon" Glyph="&#xE8D6;" FontSize="16" />
+                  </Button>
+                </StackPanel>
+                <StackPanel x:Name="PART_Center" Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                  <Button x:Name="PART_StopButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Stop" ToolTip.Tip="Stop">
+                    <winui:FontIcon x:Name="PART_StopIcon" Glyph="&#xE71A;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_SkipBackwardButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Skip back 10 seconds" ToolTip.Tip="Skip back 10 seconds">
+                    <winui:FontIcon x:Name="PART_SkipBackwardIcon" Glyph="&#xED3C;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_PreviousTrackButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Previous track" ToolTip.Tip="Previous track">
+                    <winui:FontIcon x:Name="PART_PreviousTrackIcon" Glyph="&#xE892;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_FastRewindButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Rewind" ToolTip.Tip="Rewind">
+                    <winui:FontIcon x:Name="PART_FastRewindIcon" Glyph="&#xEB9E;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_PlayButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Play" ToolTip.Tip="Play">
+                    <winui:FontIcon x:Name="PART_PlayIcon" Glyph="&#xE768;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_FastForwardButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Fast forward" ToolTip.Tip="Fast forward">
+                    <winui:FontIcon x:Name="PART_FastForwardIcon" Glyph="&#xEB9D;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_NextTrackButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Next track" ToolTip.Tip="Next track">
+                    <winui:FontIcon x:Name="PART_NextTrackIcon" Glyph="&#xE893;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_SkipForwardButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Skip forward 30 seconds" ToolTip.Tip="Skip forward 30 seconds">
+                    <winui:FontIcon x:Name="PART_SkipForwardIcon" Glyph="&#xED3D;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_PlaybackRateButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Playback speed" ToolTip.Tip="Playback speed">
+                    <winui:FontIcon x:Name="PART_PlaybackRateIcon" Glyph="&#xEC57;" FontSize="16" />
+                  </Button>
+                </StackPanel>
+                <StackPanel x:Name="PART_Right" Grid.Row="1" Grid.Column="3" Orientation="Horizontal">
+                  <Button x:Name="PART_RepeatButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Repeat" ToolTip.Tip="Repeat">
+                    <winui:FontIcon x:Name="PART_RepeatIcon" Glyph="&#xE8EE;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_AspectRatioButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Zoom" ToolTip.Tip="Zoom">
+                    <winui:FontIcon x:Name="PART_AspectRatioIcon" Glyph="&#xE799;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_CastButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Cast" ToolTip.Tip="Cast">
+                    <winui:FontIcon x:Name="PART_CastIcon" Glyph="&#xEC15;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_FullWindowButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="Full screen" ToolTip.Tip="Full screen">
+                    <winui:FontIcon x:Name="PART_FullWindowIcon" Glyph="&#xE740;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_MoreButton" Classes="mediaTransportButton"
+                          AutomationProperties.Name="More options" ToolTip.Tip="More options">
+                    <winui:FontIcon x:Name="PART_MoreIcon" Glyph="&#xE712;" FontSize="16" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="Button.mediaTransportButton">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.mediaTransportButton.selected">
+    <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.mediaTransportButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.mediaTransportButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+  </Style>
+</Styles>

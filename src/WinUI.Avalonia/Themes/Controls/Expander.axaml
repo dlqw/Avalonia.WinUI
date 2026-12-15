@@ -1,0 +1,66 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type Expander}" TargetType="Expander">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1,0,1,1" />
+      <Setter Property="Padding" Value="16" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="MinWidth" Value="96" />
+      <Setter Property="MinHeight" Value="48" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="Expander">
+          <winui:ExpanderPanel>
+            <Button x:Name="HeaderButton" MinHeight="48" Padding="16,0,8,0"
+                    BorderThickness="1" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}" Foreground="{TemplateBinding Foreground}"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
+              <Grid ColumnDefinitions="*,32" ColumnSpacing="20">
+                <ContentPresenter x:Name="HeaderPresenter" Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  TextWrapping="Wrap" Margin="0,6" VerticalContentAlignment="Center" />
+                <Border x:Name="ChevronPlate" Grid.Column="1" Height="32"
+                        CornerRadius="4" VerticalAlignment="Center" IsHitTestVisible="False">
+                  <winui:FontIcon x:Name="Chevron" Glyph="&#xE70D;" FontSize="12"
+                                  IsTextScaleFactorEnabled="False" HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" RenderTransformOrigin="50%,50%" />
+                </Border>
+              </Grid>
+            </Button>
+            <Border x:Name="ContentClip" ClipToBounds="True">
+              <Border x:Name="ContentBorder" Background="{TemplateBinding Background}"
+                      BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+                <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  TextWrapping="Wrap"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              </Border>
+            </Border>
+          </winui:ExpanderPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^ /template/ Button#HeaderButton:pointerover Border#ChevronPlate">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Button#HeaderButton:pressed Border#ChevronPlate">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="{DynamicResource DisabledControlThemeOpacity}" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:Expander}" TargetType="winui:Expander"
+                  BasedOn="{StaticResource {x:Type Expander}}" />
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,155 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}" />
+      <Setter Property="SelectionBrush" Value="{DynamicResource AccentFillColorSelectedTextBackgroundBrush}" />
+      <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextOnAccentFillColorSelectedTextBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="MinHeight" Value="{DynamicResource StandardControlHeight}" />
+      <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="TextBox">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,8"
+                        Spacing="2"
+                        IsVisible="{Binding $parent[TextBox].(winui:FluentHeader.Header), Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter x:Name="PART_HeaderPresenter" Content="{Binding $parent[TextBox].(winui:FluentHeader.Header)}"
+                                ContentTemplate="{Binding $parent[TextBox].(winui:FluentHeader.HeaderTemplate)}"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                TextWrapping="Wrap" />
+            </StackPanel>
+            <DataValidationErrors Grid.Row="1">
+              <Panel>
+                <Border x:Name="PART_BorderElement"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        MinWidth="{TemplateBinding MinWidth}"
+                        MinHeight="{TemplateBinding MinHeight}">
+                  <Border.Transitions>
+                    <Transitions>
+                      <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                      <winui:FluentBrushTransition EnsureCompletion="True" Property="BorderBrush" Duration="0:0:0.083" />
+                    </Transitions>
+                  </Border.Transitions>
+                </Border>
+                <Border Margin="{TemplateBinding BorderThickness}">
+                  <Grid ColumnDefinitions="Auto,*,Auto">
+                    <ContentPresenter Grid.Column="0"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding InnerLeftContent}" />
+                    <DockPanel x:Name="PART_InnerDockPanel"
+                               Grid.Column="1"
+                               Margin="{TemplateBinding Padding}">
+                      <TextBlock x:Name="PART_FloatingWatermark"
+                                 Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                                 IsVisible="False"
+                                 Text="{TemplateBinding Watermark}"
+                                 DockPanel.Dock="Top" />
+                      <ScrollViewer x:Name="PART_ScrollViewer"
+                                    HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                    VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                                    IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                                    AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                                    BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+                        <Panel>
+                          <TextBlock x:Name="PART_Watermark"
+                                     Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                     Text="{TemplateBinding Watermark}"
+                                     TextAlignment="{TemplateBinding TextAlignment}"
+                                     TextWrapping="{TemplateBinding TextWrapping}"
+                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <TextBlock.IsVisible>
+                              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding ElementName="PART_TextPresenter" Path="PreeditText" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="Text" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                              </MultiBinding>
+                            </TextBlock.IsVisible>
+                          </TextBlock>
+                          <TextPresenter x:Name="PART_TextPresenter"
+                                         Text="{TemplateBinding Text, Mode=TwoWay}"
+                                         CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                         CaretIndex="{TemplateBinding CaretIndex}"
+                                         SelectionStart="{TemplateBinding SelectionStart}"
+                                         SelectionEnd="{TemplateBinding SelectionEnd}"
+                                         TextAlignment="{TemplateBinding TextAlignment}"
+                                         TextWrapping="{TemplateBinding TextWrapping}"
+                                         LineHeight="{TemplateBinding LineHeight}"
+                                         LetterSpacing="{TemplateBinding LetterSpacing}"
+                                         PasswordChar="{TemplateBinding PasswordChar}"
+                                         RevealPassword="{TemplateBinding RevealPassword}"
+                                         SelectionBrush="{TemplateBinding SelectionBrush}"
+                                         SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                         CaretBrush="{TemplateBinding CaretBrush}"
+                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                          <winui:SpellingLayer x:Name="PART_SpellingLayer" IsHitTestVisible="False" />
+                        </Panel>
+                        <ScrollViewer.Styles>
+                          <Style Selector="ScrollContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Cursor" Value="IBeam" />
+                          </Style>
+                        </ScrollViewer.Styles>
+                      </ScrollViewer>
+                    </DockPanel>
+                    <ContentPresenter Grid.Column="2"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Content="{TemplateBinding InnerRightContent}" />
+                  </Grid>
+                </Border>
+              </Panel>
+            </DataValidationErrors>
+            <TextBlock x:Name="PART_DescriptionPresenter" Margin="0,1,0,0" Grid.Row="2"
+                       Text="{Binding $parent[TextBox].(winui:FluentHeader.Description)}"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       IsVisible="{Binding $parent[TextBox].(winui:FluentHeader.Description), Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+
+      <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}" />
+      </Style>
+      <Style Selector="^:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorInputActiveBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderFocusedBrush}" />
+        <Setter Property="BorderThickness" Value="1,1,1,2" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDisabledBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ TextBlock#PART_Watermark">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:error /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+      <Style Selector="^ /template/ TextBlock#PART_FloatingWatermark">
+        <Setter Property="Cursor" Value="IBeam" />
+      </Style>
+      <Style Selector="^[UseFloatingWatermark=true]:not(:empty) /template/ TextBlock#PART_FloatingWatermark">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:TextBox}" TargetType="winui:TextBox"
+                  BasedOn="{StaticResource {x:Type TextBox}}" />
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,122 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <SolidColorBrush x:Key="GalleryShellBackgroundBrush" Color="#2D2D2D" />
+      <SolidColorBrush x:Key="GalleryContentBackgroundBrush" Color="#272727" />
+      <SolidColorBrush x:Key="GalleryExampleBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryExampleOptionsBackgroundBrush" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="GalleryCardBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryCardHoverBackgroundBrush" Color="#333333" />
+      <SolidColorBrush x:Key="GalleryCardPressedBackgroundBrush" Color="#2A2A2A" />
+      <SolidColorBrush x:Key="GalleryCardBorderBrush" Color="#3A3A3A" />
+      <SolidColorBrush x:Key="GalleryNavSelectedBackgroundBrush" Color="#383838" />
+      <SolidColorBrush x:Key="GalleryNavHoverBackgroundBrush" Color="#393939" />
+      <SolidColorBrush x:Key="GalleryTextPrimaryBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GalleryTextSecondaryBrush" Color="#C5C5C5" />
+      <SolidColorBrush x:Key="GalleryTextTertiaryBrush" Color="#8B8B8B" />
+      <SolidColorBrush x:Key="GalleryAccentBrush" Color="#4CC2FF" />
+      <SolidColorBrush x:Key="GalleryAccentTextBrush" Color="#00364D" />
+      <SolidColorBrush x:Key="GalleryHeroBackgroundBrush" Color="#020B20" />
+      <SolidColorBrush x:Key="GalleryHeroForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GallerySidebarBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryTitleBarBackgroundBrush" Color="#2D2D2D" />
+      <SolidColorBrush x:Key="GalleryExampleChromeBrush" Color="#2B2B2B" />
+      <SolidColorBrush x:Key="GalleryCommandBackgroundBrush" Color="#272727" />
+      <SolidColorBrush x:Key="GallerySelectorBackgroundBrush" Color="#2C2C2C" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedBackgroundBrush" Color="#4CC2FF" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedHoverBrush" Color="#45B3ED" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedPressedBrush" Color="#399DD6" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedForegroundBrush" Color="#00364D" />
+      <SolidColorBrush x:Key="GalleryCaptionCloseHoverBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="GallerySeparatorBrush" Color="#3A3A3A" />
+      <SolidColorBrush x:Key="GalleryHeaderOverlayBrush" Color="#000000" />
+      <LinearGradientBrush x:Key="GalleryHeroFadeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#00000000" />
+        <GradientStop Offset="0.74" Color="#00000000" />
+        <GradientStop Offset="0.86" Color="#FF020B20" />
+        <GradientStop Offset="1" Color="#FF020B20" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="GalleryHeroFadeLightBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#00CED8E4" />
+        <GradientStop Offset="0.74" Color="#00CED8E4" />
+        <GradientStop Offset="0.86" Color="#FFCED8E4" />
+        <GradientStop Offset="1" Color="#FFCED8E4" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="GalleryShellBackgroundBrush" Color="#2D2D2D" />
+      <SolidColorBrush x:Key="GalleryContentBackgroundBrush" Color="#272727" />
+      <SolidColorBrush x:Key="GalleryExampleBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryExampleOptionsBackgroundBrush" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="GalleryCardBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryCardHoverBackgroundBrush" Color="#333333" />
+      <SolidColorBrush x:Key="GalleryCardPressedBackgroundBrush" Color="#2A2A2A" />
+      <SolidColorBrush x:Key="GalleryCardBorderBrush" Color="#3A3A3A" />
+      <SolidColorBrush x:Key="GalleryNavSelectedBackgroundBrush" Color="#383838" />
+      <SolidColorBrush x:Key="GalleryNavHoverBackgroundBrush" Color="#393939" />
+      <SolidColorBrush x:Key="GalleryTextPrimaryBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GalleryTextSecondaryBrush" Color="#C5C5C5" />
+      <SolidColorBrush x:Key="GalleryTextTertiaryBrush" Color="#8B8B8B" />
+      <SolidColorBrush x:Key="GalleryAccentBrush" Color="#4CC2FF" />
+      <SolidColorBrush x:Key="GalleryAccentTextBrush" Color="#00364D" />
+      <SolidColorBrush x:Key="GalleryHeroBackgroundBrush" Color="#020B20" />
+      <SolidColorBrush x:Key="GalleryHeroForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GallerySidebarBackgroundBrush" Color="#202020" />
+      <SolidColorBrush x:Key="GalleryTitleBarBackgroundBrush" Color="#2D2D2D" />
+      <SolidColorBrush x:Key="GalleryExampleChromeBrush" Color="#2B2B2B" />
+      <SolidColorBrush x:Key="GalleryCommandBackgroundBrush" Color="#272727" />
+      <SolidColorBrush x:Key="GallerySelectorBackgroundBrush" Color="#2C2C2C" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedBackgroundBrush" Color="#4CC2FF" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedHoverBrush" Color="#45B3ED" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedPressedBrush" Color="#399DD6" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedForegroundBrush" Color="#00364D" />
+      <SolidColorBrush x:Key="GalleryCaptionCloseHoverBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="GallerySeparatorBrush" Color="#3A3A3A" />
+      <SolidColorBrush x:Key="GalleryHeaderOverlayBrush" Color="#000000" />
+      <LinearGradientBrush x:Key="GalleryHeroFadeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#00000000" />
+        <GradientStop Offset="0.74" Color="#00000000" />
+        <GradientStop Offset="0.86" Color="#FF020B20" />
+        <GradientStop Offset="1" Color="#FF020B20" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="GalleryShellBackgroundBrush" Color="#FBFBFB" />
+      <SolidColorBrush x:Key="GalleryContentBackgroundBrush" Color="#F9F9F9" />
+      <SolidColorBrush x:Key="GalleryExampleBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="GalleryExampleOptionsBackgroundBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="GalleryCardBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="GalleryCardHoverBackgroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GalleryCardPressedBackgroundBrush" Color="#EEEEEE" />
+      <SolidColorBrush x:Key="GalleryCardBorderBrush" Color="#EEEEEE" />
+      <SolidColorBrush x:Key="GalleryNavSelectedBackgroundBrush" Color="#E9E9E9" />
+      <SolidColorBrush x:Key="GalleryNavHoverBackgroundBrush" Color="#E5E5E5" />
+      <SolidColorBrush x:Key="GalleryTextPrimaryBrush" Color="#1A1A1A" />
+      <SolidColorBrush x:Key="GalleryTextSecondaryBrush" Color="#5C5C5C" />
+      <SolidColorBrush x:Key="GalleryTextTertiaryBrush" Color="#8A8A8A" />
+      <SolidColorBrush x:Key="GalleryAccentBrush" Color="#0067C0" />
+      <SolidColorBrush x:Key="GalleryAccentTextBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GalleryHeroBackgroundBrush" Color="#CED8E4" />
+      <SolidColorBrush x:Key="GalleryHeroForegroundBrush" Color="#000000" />
+      <SolidColorBrush x:Key="GallerySidebarBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="GalleryTitleBarBackgroundBrush" Color="#FBFBFB" />
+      <SolidColorBrush x:Key="GalleryExampleChromeBrush" Color="#FBFBFB" />
+      <SolidColorBrush x:Key="GalleryCommandBackgroundBrush" Color="#F9F9F9" />
+      <SolidColorBrush x:Key="GallerySelectorBackgroundBrush" Color="#F3F3F3" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedBackgroundBrush" Color="#0067C0" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedHoverBrush" Color="#075AA6" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedPressedBrush" Color="#074A89" />
+      <SolidColorBrush x:Key="GallerySelectorSelectedForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="GalleryCaptionCloseHoverBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="GallerySeparatorBrush" Color="#E5E5E5" />
+      <SolidColorBrush x:Key="GalleryHeaderOverlayBrush" Color="#FFFFFF" />
+      <LinearGradientBrush x:Key="GalleryHeroFadeBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#00CED8E4" />
+        <GradientStop Offset="0.74" Color="#00CED8E4" />
+        <GradientStop Offset="0.86" Color="#FFCED8E4" />
+        <GradientStop Offset="1" Color="#FFCED8E4" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

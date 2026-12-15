@@ -1,0 +1,42 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:Hub}" TargetType="winui:Hub">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid RowDefinitions="Auto,*" RowSpacing="12" Background="{TemplateBinding Background}">
+            <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}"
+                              FontSize="28" FontWeight="SemiBold" />
+            <ScrollViewer Grid.Row="1" Name="PART_Viewer">
+              <StackPanel Name="PART_Sections" Spacing="24" />
+            </ScrollViewer>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:HubSection}" TargetType="winui:HubSection">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid RowDefinitions="Auto,*" RowSpacing="8" Background="{TemplateBinding Background}">
+            <Button Name="PART_HeaderButton" Classes="subtle" HorizontalAlignment="Left"
+                    Padding="0,4" FontSize="20" FontWeight="SemiBold"
+                    IsHitTestVisible="{TemplateBinding IsHeaderInteractive}"
+                    Focusable="{TemplateBinding IsHeaderInteractive}"
+                    IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                <winui:FontIcon Glyph="&#xE76C;" FontSize="12" VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding IsHeaderInteractive}" />
+              </StackPanel>
+            </Button>
+            <ContentPresenter Grid.Row="1" Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             xmlns:gallery="using:WinUI.Avalonia.Gallery"
+             x:Class="WinUI.Avalonia.Gallery.GalleryButtonPage">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Hidden"
+                AllowAutoHide="True"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,24,36,36">
+      <gallery:GalleryPageHeader x:Name="Header"
+                                 Title="Button"
+                                 Description="The Button control provides a Click event to respond to user input from a touch, mouse, keyboard, stylus, or other input device. You can put different kinds of content in a button, such as text or an image, or you can restyle a button to give it a new look." />
+
+      <gallery:GalleryControlExample Header="A simple Button with text content.">
+        <gallery:GalleryControlExample.Sample>
+          <Button x:Name="Button1" Content="Standard XAML button" Click="OnSimpleButtonClick" />
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Output>
+          <TextBlock x:Name="Output1" Text="Clicks  0" FontSize="14" TextWrapping="Wrap" />
+        </gallery:GalleryControlExample.Output>
+        <gallery:GalleryControlExample.Options>
+          <CheckBox x:Name="DisableButton1" Content="Disable button" IsChecked="False" IsCheckedChanged="OnDisableChanged" />
+        </gallery:GalleryControlExample.Options>
+        <gallery:GalleryControlExample.Source><![CDATA[<Button x:Name="Button1"
+        AutomationProperties.Name="Standard XAML button"
+        Content="Standard XAML button"
+        Click="Button_Click" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="A Button with graphical content.">
+        <gallery:GalleryControlExample.Sample>
+          <Button x:Name="Button2" AutomationProperties.Name="Image button" Width="50" Height="50" Padding="0" Click="OnImageButtonClick">
+            <Image Source="avares://WinUI.Avalonia.Gallery/Assets/Home/Slices.png" Stretch="Uniform" />
+          </Button>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Output>
+          <TextBlock x:Name="Output2" Text="Clicks  0" FontSize="14" TextWrapping="Wrap" />
+        </gallery:GalleryControlExample.Output>
+        <gallery:GalleryControlExample.Source><![CDATA[<Button x:Name="Button2" Width="50" Height="50">
+  <Image Source="Slices.png" />
+</Button>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Built-in styles applied to Button.">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Button Classes="accent" Content="Accent style button" />
+            <Button Classes="subtle" Content="Subtle style button" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<Button Content="Accent style button" Style="{StaticResource AccentButtonStyle}" />
+<Button Content="Subtle style button" Style="{StaticResource SubtleButtonStyle}" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Wrapping Buttons with large content">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel Spacing="8">
+            <TextBlock Text="The content of a button is not wrapped by default. Set HorizontalAlignment to Stretch for the button to fill the available width."
+                       FontSize="14"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+            <Button HorizontalAlignment="Stretch" Content="This is a long button with more text that stays on a single line." />
+            <TextBlock Text="Buttons with wrapped text content need an explicit MaxWidth and a TextBlock content."
+                       FontSize="14"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <Button MaxWidth="240">
+                <TextBlock Text="This is a long button label that wraps inside a constrained button." TextWrapping="Wrap" />
+              </Button>
+              <Button MaxWidth="240">
+                <TextBlock Text="This is another long button label that wraps inside a constrained button." TextWrapping="Wrap" />
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<Button HorizontalAlignment="Stretch" Content="Long text..." />
+<Button MaxWidth="240">
+  <TextBlock Text="Long wrapping text" TextWrapping="WrapWholeWords" />
+</Button>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

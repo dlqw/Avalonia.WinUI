@@ -1,0 +1,1902 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia"
+        xmlns:sys="using:System"
+        xmlns:doc="using:Avalonia.Controls.Documents"
+        x:Class="WinUI.Avalonia.Gallery.MainWindow"
+        Title="WinUI.Avalonia"
+        Width="1180"
+        Height="820"
+        Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
+  <Grid RowDefinitions="Auto,*">
+    <Border Padding="40,28,40,20">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="title" Text="WinUI for Avalonia" />
+          <TextBlock Classes="body secondary"
+                     Text="Fluent 2 design system, control catalogue and interaction states." />
+        </StackPanel>
+        <Border x:Name="ClickFeedback"
+                Grid.Column="1"
+                Margin="24,4,0,0"
+                Padding="12,7"
+                VerticalAlignment="Center"
+                CornerRadius="16"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                Opacity="0"
+                IsHitTestVisible="False">
+          <Border.Transitions>
+            <Transitions>
+              <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+            </Transitions>
+          </Border.Transitions>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <winui:SymbolIcon Symbol="Accept" FontSize="14"
+                              Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
+            <TextBlock x:Name="ClickFeedbackText" Classes="caption" Text="" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+    <ScrollViewer x:Name="PageScroll" Grid.Row="1" Padding="40,0,40,40">
+      <StackPanel Spacing="28" MaxWidth="1100">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Buttons" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:PersonPicture Width="64" Height="64" DisplayName="Ada Lovelace" Background="#B146C2" />
+            <winui:PersonPicture Width="64" Height="64" DisplayName="Grace Hopper" Background="#0F7B0F" BadgeNumber="3" />
+            <winui:PersonPicture Width="64" Height="64" IsGroup="True" Background="#C239B3" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Standard Button" Click="OnAnyButtonClick" />
+            <Button Classes="accent" Content="Accent Button" Click="OnAnyButtonClick" />
+            <Button Classes="subtle" Content="Subtle Button" Click="OnAnyButtonClick" />
+            <Button Content="Disabled Button" IsEnabled="False" />
+            <Button Content="Show dialog" Click="OnShowDialogClick" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Width="40"
+                    Height="32"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="Graphical button">
+              <winui:FontIcon Glyph="&#xE710;" FontSize="14" />
+            </Button>
+            <Button>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Image Width="20" Height="20" Stretch="UniformToFill" Source="avares://WinUI.Avalonia.Gallery/Assets/poster.png" />
+                <TextBlock Text="Image button" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Width="240" HorizontalContentAlignment="Left">
+              <TextBlock Text="A button with wrapping content that grows vertically." TextWrapping="Wrap" />
+            </Button>
+          </StackPanel>
+          <StackPanel Spacing="8">
+            <Button Width="300" HorizontalContentAlignment="Left" Content="This is some text that is too long and will get cut off" />
+            <Button Width="300" HorizontalContentAlignment="Center">
+              <TextBlock Width="260"
+                         TextAlignment="Center"
+                         TextWrapping="Wrap"
+                         Text="This is another text that would result in being cut off without wrapping" />
+            </Button>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button x:Name="TooltipDemoButton" Content="Hover for tooltip" ToolTip.Tip="A WinUI tooltip" Click="OnAnyButtonClick" />
+            <Button Content="Delayed right tooltip"
+                    ToolTip.Tip="This tooltip waits and opens on the right."
+                    ToolTip.Placement="Right"
+                    ToolTip.ShowDelay="650" />
+            <Button Content="Service tooltip" winui:ToolTipService.ToolTip="WinUI service tooltip" />
+            <Button x:Name="MenuDemoButton" Content="Open menu">
+              <Button.Flyout>
+                <winui:MenuFlyout>
+                  <winui:MenuFlyoutItem Text="Cut" Icon="Cut" InputGesture="Ctrl+X" Click="OnMenuItemClick" />
+                  <MenuItem Header="Copy" InputGesture="Ctrl+C" Click="OnMenuItemClick">
+                    <MenuItem.Icon>
+                      <winui:SymbolIcon Symbol="Copy" FontSize="14" />
+                    </MenuItem.Icon>
+                  </MenuItem>
+                  <MenuItem Header="Paste" InputGesture="Ctrl+V" Click="OnMenuItemClick">
+                    <MenuItem.Icon>
+                      <winui:SymbolIcon Symbol="Paste" FontSize="14" />
+                    </MenuItem.Icon>
+                  </MenuItem>
+                  <winui:MenuFlyoutSubItem Text="Share">
+                    <winui:MenuFlyoutItem Text="Email" Click="OnMenuItemClick" />
+                    <winui:MenuFlyoutItem Text="Copy link" Click="OnMenuItemClick" />
+                  </winui:MenuFlyoutSubItem>
+                  <Separator />
+                  <winui:ToggleMenuFlyoutItem Text="Word wrap" IsChecked="True" />
+                  <winui:RadioMenuFlyoutItem Text="Compact layout" GroupName="layout" IsChecked="True" />
+                  <Separator />
+                  <MenuItem Header="Delete" InputGesture="Delete" Click="OnMenuItemClick">
+                    <MenuItem.Icon>
+                      <winui:SymbolIcon Symbol="Delete" FontSize="14" />
+                    </MenuItem.Icon>
+                  </MenuItem>
+                </winui:MenuFlyout>
+              </Button.Flyout>
+            </Button>
+            <winui:DropDownButton Content="Drop down">
+              <winui:DropDownButton.Flyout>
+                <winui:MenuFlyout>
+                  <MenuItem Header="Option one" Click="OnMenuItemClick" />
+                  <MenuItem Header="Option two" Click="OnMenuItemClick" />
+                </winui:MenuFlyout>
+              </winui:DropDownButton.Flyout>
+            </winui:DropDownButton>
+            <winui:ToggleSplitButton Content="Toggle split">
+              <winui:ToggleSplitButton.Flyout>
+                <winui:MenuFlyout>
+                  <MenuItem Header="Primary action" Click="OnMenuItemClick" />
+                  <MenuItem Header="Secondary action" Click="OnMenuItemClick" />
+                </winui:MenuFlyout>
+              </winui:ToggleSplitButton.Flyout>
+            </winui:ToggleSplitButton>
+            <winui:SplitButton Content="Split button">
+              <winui:SplitButton.Flyout>
+                <winui:MenuFlyout>
+                  <MenuItem Header="Primary action" Click="OnMenuItemClick" />
+                  <MenuItem Header="Secondary action" Click="OnMenuItemClick" />
+                </winui:MenuFlyout>
+              </winui:SplitButton.Flyout>
+            </winui:SplitButton>
+            <winui:DropDownButton>
+              <winui:DropDownButton.Flyout>
+                <winui:MenuFlyout Placement="BottomEdgeAlignedRight">
+                  <MenuItem Header="Paste special" Click="OnMenuItemClick" />
+                  <MenuItem Header="Paste as text" Click="OnMenuItemClick" />
+                </winui:MenuFlyout>
+              </winui:DropDownButton.Flyout>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <winui:SymbolIcon Symbol="Paste" FontSize="16" />
+                <TextBlock Text="Paste options" VerticalAlignment="Center" />
+              </StackPanel>
+            </winui:DropDownButton>
+            <winui:SplitButton Content="Choose color">
+              <winui:SplitButton.Flyout>
+                <winui:Flyout Placement="BottomEdgeAlignedLeft">
+                  <winui:ColorPicker Color="#0078D4"
+                                     IsAlphaEnabled="False"
+                                     IsColorChannelTextInputVisible="False"
+                                     Width="320" />
+                </winui:Flyout>
+              </winui:SplitButton.Flyout>
+            </winui:SplitButton>
+            <winui:ToggleSplitButton Content="List style">
+              <winui:ToggleSplitButton.Flyout>
+                <winui:Flyout Placement="BottomEdgeAlignedLeft">
+                  <ListBox Width="220" SelectedIndex="0">
+                    <ListBoxItem Content="Bulleted list" />
+                    <ListBoxItem Content="Numbered list" />
+                    <ListBoxItem Content="Checklist" />
+                  </ListBox>
+                </winui:Flyout>
+              </winui:ToggleSplitButton.Flyout>
+            </winui:ToggleSplitButton>
+            <Button x:Name="CommandBarFlyoutDemoButton" Content="Command bar flyout">
+              <Button.Flyout>
+                <winui:CommandBarFlyout>
+                  <winui:CommandBarFlyout.PrimaryCommands>
+                    <winui:AppBarButton Label="Copy" Click="OnAnyButtonClick" Icon="Copy">
+                      <winui:AppBarButton.KeyboardAccelerators>
+                        <winui:KeyboardAccelerator Key="C" Modifiers="Control" />
+                      </winui:AppBarButton.KeyboardAccelerators>
+                    </winui:AppBarButton>
+                    <winui:AppBarButton Label="Share" Click="OnAnyButtonClick">
+                      <winui:AppBarButton.Icon>
+                        <winui:SymbolIcon Symbol="Share" FontSize="16" />
+                      </winui:AppBarButton.Icon>
+                    </winui:AppBarButton>
+                  </winui:CommandBarFlyout.PrimaryCommands>
+                  <winui:CommandBarFlyout.SecondaryCommands>
+                    <winui:AppBarButton Label="Delete" Click="OnAnyButtonClick">
+                      <winui:AppBarButton.Icon>
+                        <winui:SymbolIcon Symbol="Delete" FontSize="16" />
+                      </winui:AppBarButton.Icon>
+                    </winui:AppBarButton>
+                  </winui:CommandBarFlyout.SecondaryCommands>
+                </winui:CommandBarFlyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="FlyoutDemoButton" Content="Open flyout">
+              <Button.Flyout>
+                <winui:Flyout Placement="BottomEdgeAlignedLeft">
+                  <StackPanel Spacing="8" Width="260">
+                    <TextBlock Classes="body strong" Text="Flyout content" />
+                    <TextBlock Classes="caption secondary" Text="Flyouts host arbitrary content with a Fluent overlay surface." TextWrapping="Wrap" />
+                    <Button Content="Action" HorizontalAlignment="Left" Click="OnAnyButtonClick" />
+                  </StackPanel>
+                </winui:Flyout>
+              </Button.Flyout>
+            </Button>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button x:Name="TeachingTipTarget" Content="Show teaching tip" Click="OnShowTeachingTipClick" />
+            <Button Content="Show centered tip" Click="OnShowCenteredTeachingTipClick" />
+            <winui:TeachingTip x:Name="CenteredTeachingTip"
+                               Title="Centered teaching tip"
+                               Subtitle="Non-targeted tips anchor to the window."
+                               PreferredPlacement="Center"
+                               CloseButtonContent="Close"
+                               ActionButtonContent="Got it">
+              <winui:TeachingTip.HeroContent>
+                <Image Source="avares://WinUI.Avalonia.Gallery/Assets/poster.png"
+                       Height="120"
+                       Stretch="UniformToFill" />
+              </winui:TeachingTip.HeroContent>
+            </winui:TeachingTip>
+            <winui:TeachingTip x:Name="DemoTeachingTip"
+                               Target="{Binding #TeachingTipTarget}"
+                               Title="Teaching tip"
+                               Subtitle="Point out a feature with an anchored, light-dismissible callout."
+                               PreferredPlacement="Bottom"
+                               ActionButtonContent="Got it">
+              <TextBlock Text="Teaching tips support arbitrary content and an optional action."
+                         TextWrapping="Wrap"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+              <winui:TeachingTip.IconSource>
+                <winui:SymbolIconSource Symbol="Help" FontSize="20" />
+              </winui:TeachingTip.IconSource>
+            </winui:TeachingTip>
+            <Button Click="OnAnyButtonClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <winui:SymbolIcon Symbol="Add" FontSize="16" />
+                <TextBlock Text="Create new" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="accent" Click="OnAnyButtonClick">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <winui:SymbolIcon Symbol="Send" FontSize="16" />
+                <TextBlock Text="Send" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="subtle" Click="OnAnyButtonClick">
+              <winui:SymbolIcon Symbol="Settings" FontSize="16" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+
+
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Date and time" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:DatePicker Header="Due date" SelectedDate="2026-10-17" />
+            <winui:DatePicker Header="Formatted date"
+                              SelectedDate="2026-10-17"
+                              DayFormat="{}{day.integer} ({dayofweek.abbreviated})"
+                              YearVisible="False" />
+            <winui:TimePicker x:Name="DemoTimePicker" Header="Reminder" SelectedTime="14:30" ClockIdentifier="24HourClock" />
+            <winui:TimePicker Header="Quarter hour"
+                              SelectedTime="09:45"
+                              MinuteIncrement="15"
+                              UseSeconds="True" />
+            <winui:CalendarDatePicker Header="Start date" SelectedDate="2026-10-17" PlaceholderText="Select a date" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ColorPicker" />
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <winui:ColorPicker x:Name="DemoColorPicker" Color="#0078D4" />
+            <winui:ColorPicker ColorSpectrumShape="Ring"
+                               IsAlphaEnabled="True"
+                               Color="#CC0078D4" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="CalendarView" />
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <winui:CalendarView x:Name="DemoCalendar"
+                                HorizontalAlignment="Left"
+                                Width="300"
+                                SelectedDate="2026-10-09"
+                                IsGroupLabelVisible="True"
+                                IsOutOfScopeEnabled="True" />
+            <StackPanel Width="200" Spacing="8" VerticalAlignment="Top">
+              <TextBlock Classes="caption secondary" Text="Display mode" />
+              <winui:RadioButtons x:Name="CalendarModeSelector" SelectedIndex="0">
+                <sys:String>Month</sys:String>
+                <sys:String>Year</sys:String>
+                <sys:String>Decade</sys:String>
+              </winui:RadioButtons>
+              <CheckBox x:Name="CalendarGroupLabelsToggle" IsChecked="True" Content="Group labels" />
+              <CheckBox x:Name="CalendarOutOfScopeToggle" IsChecked="True" Content="Out-of-scope dates" />
+              <TextBlock Classes="caption secondary" Margin="0,4,0,0" Text="Selection mode" />
+              <winui:ComboBox x:Name="CalendarSelectionModeSelector" SelectedIndex="0" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Single" />
+                <ComboBoxItem Content="Multiple" />
+                <ComboBoxItem Content="Range" />
+                <ComboBoxItem Content="None" />
+              </winui:ComboBox>
+              <TextBlock Classes="caption secondary" Margin="0,4,0,0" Text="Language" />
+              <winui:ComboBox x:Name="CalendarLanguageSelector" SelectedIndex="0" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="English" />
+                <ComboBoxItem Content="Français" />
+                <ComboBoxItem Content="Deutsch" />
+                <ComboBoxItem Content="日本語" />
+              </winui:ComboBox>
+              <TextBlock Classes="caption secondary" Margin="0,4,0,0" Text="Calendar" />
+              <winui:ComboBox x:Name="CalendarIdentifierSelector" SelectedIndex="0" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Gregorian" />
+                <ComboBoxItem Content="Hebrew" />
+                <ComboBoxItem Content="Hijri" />
+                <ComboBoxItem Content="Japanese" />
+                <ComboBoxItem Content="Persian" />
+              </winui:ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="TitleBar" />
+          <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="4"
+                  ClipToBounds="True">
+            <winui:TitleBar Title="WinUI Gallery"
+                            Subtitle="Component catalogue"
+                            IsBackButtonVisible="True"
+                            IsPaneToggleButtonVisible="True">
+              <winui:TitleBar.IconSource>
+                <winui:SymbolIconSource Symbol="Home" FontSize="16" />
+              </winui:TitleBar.IconSource>
+              <winui:TitleBar.Content>
+                <winui:AutoSuggestBox Width="240" PlaceholderText="Search" />
+              </winui:TitleBar.Content>
+              <winui:TitleBar.RightHeader>
+                <winui:PersonPicture Width="28" Height="28" Initials="JD" />
+              </winui:TitleBar.RightHeader>
+            </winui:TitleBar>
+          </Border>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="SettingsCard" />
+          <winui:SettingsCard Header="Appearance" Description="Choose light or dark mode.">
+            <winui:SettingsCard.Icon>
+              <winui:FontIcon Glyph="&#xE790;" FontSize="20" />
+            </winui:SettingsCard.Icon>
+            <winui:SettingsCard.ActionContent>
+              <Button Content="Change" Click="OnAnyButtonClick" />
+            </winui:SettingsCard.ActionContent>
+          </winui:SettingsCard>
+          <winui:SettingsCard Header="Notifications" Description="Show banners for new messages." Icon="{x:Null}">
+            <winui:SettingsCard.ActionContent>
+              <winui:ToggleSwitch IsChecked="True" />
+            </winui:SettingsCard.ActionContent>
+          </winui:SettingsCard>
+          <winui:SettingsExpander Header="Privacy"
+                                  Description="Control which apps can access your data."
+                                  IsExpanded="True">
+            <winui:SettingsExpander.Icon>
+              <winui:FontIcon Glyph="&#xE72E;" FontSize="20" />
+            </winui:SettingsExpander.Icon>
+            <StackPanel Spacing="8">
+              <winui:SettingsCard Header="Location" Description="Allow apps to use your location.">
+                <winui:SettingsCard.ActionContent>
+                  <winui:ToggleSwitch IsChecked="True" />
+                </winui:SettingsCard.ActionContent>
+              </winui:SettingsCard>
+              <winui:SettingsCard Header="Camera" Description="Allow apps to use the camera.">
+                <winui:SettingsCard.ActionContent>
+                  <winui:ToggleSwitch />
+                </winui:SettingsCard.ActionContent>
+              </winui:SettingsCard>
+            </StackPanel>
+          </winui:SettingsExpander>
+
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="CommandBar" />
+          <winui:CommandBar HorizontalAlignment="Stretch">
+            <winui:CommandBar.PrimaryCommands>
+              <winui:AppBarButton Label="Add" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Add" FontSize="16" />
+                </winui:AppBarButton.Icon>
+                <winui:AppBarButton.KeyboardAccelerators>
+                  <winui:KeyboardAccelerator Key="A" Modifiers="Control" />
+                </winui:AppBarButton.KeyboardAccelerators>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Edit" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Edit" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Share" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Share" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarSeparator />
+              <winui:AppBarToggleButton Label="Pin" Click="OnAnyButtonClick">
+                <winui:AppBarToggleButton.Icon>
+                  <winui:SymbolIcon Symbol="Pin" FontSize="16" />
+                </winui:AppBarToggleButton.Icon>
+              </winui:AppBarToggleButton>
+            </winui:CommandBar.PrimaryCommands>
+            <winui:CommandBar.SecondaryCommands>
+              <winui:AppBarButton Label="Settings" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Settings" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Help" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Help" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+            </winui:CommandBar.SecondaryCommands>
+          </winui:CommandBar>
+          <winui:CommandBar HorizontalAlignment="Stretch" DefaultLabelPosition="Right">
+            <winui:CommandBar.PrimaryCommands>
+              <winui:AppBarButton Label="New" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Add" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Open" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="OpenFile" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarSeparator />
+              <winui:AppBarButton Label="Save" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon>
+                  <winui:SymbolIcon Symbol="Save" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+            </winui:CommandBar.PrimaryCommands>
+            <winui:CommandBar.SecondaryCommands>
+              <winui:AppBarButton Label="Print" Click="OnAnyButtonClick" />
+              <winui:AppBarButton Label="Share" Click="OnAnyButtonClick" />
+            </winui:CommandBar.SecondaryCommands>
+          </winui:CommandBar>
+          <winui:CommandBar x:Name="OverflowCommandBar"
+                            Width="250"
+                            HorizontalAlignment="Left"
+                            DefaultLabelPosition="Bottom">
+            <winui:CommandBar.PrimaryCommands>
+              <winui:AppBarButton Label="Add" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Add" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Edit" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Edit" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Share" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Share" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Pin" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Pin" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Save" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Save" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+            </winui:CommandBar.PrimaryCommands>
+            <winui:CommandBar.SecondaryCommands>
+              <winui:AppBarButton Label="Settings" Click="OnAnyButtonClick">
+                <winui:AppBarButton.Icon><winui:SymbolIcon Symbol="Settings" FontSize="16" /></winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+            </winui:CommandBar.SecondaryCommands>
+          </winui:CommandBar>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Basic inputs" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <ToggleButton Content="Toggle" />
+            <ToggleButton Content="Checked" IsChecked="True" />
+            <ToggleButton IsChecked="True" AutomationProperties.Name="Favorite">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <winui:SymbolIcon Symbol="FavoriteStarFill" FontSize="16" />
+                <TextBlock Text="Favorite" VerticalAlignment="Center" />
+              </StackPanel>
+            </ToggleButton>
+            <ToggleButton Content="Disabled checked" IsChecked="True" IsEnabled="False" />
+            <HyperlinkButton Content="Hyperlink"
+                             NavigateUri="https://learn.microsoft.com/windows/apps/winui/" />
+            <RepeatButton Content="Hold to repeat"
+                          Delay="500"
+                          Interval="100"
+                          Click="OnRepeatButtonClick" />
+            <TextBlock x:Name="RepeatStatus"
+                       Classes="caption secondary"
+                       VerticalAlignment="Center"
+                       Text="Repeats: 0" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <CheckBox Content="Unchecked" />
+            <CheckBox Content="Checked" IsChecked="True" />
+            <CheckBox Content="Indeterminate" IsThreeState="True" IsChecked="{x:Null}" />
+            <CheckBox Content="Disabled" IsEnabled="False" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <CheckBox x:Name="SelectAllDemo"
+                      Content="Select all"
+                      IsThreeState="True"
+                      IsChecked="True" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <CheckBox x:Name="SelectAllAlpha" Content="Alpha" IsChecked="True" />
+              <CheckBox x:Name="SelectAllBeta" Content="Beta" IsChecked="True" />
+              <CheckBox x:Name="SelectAllGamma" Content="Gamma" IsChecked="True" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <RadioButton Content="Option A" IsChecked="True" />
+            <RadioButton Content="Option B" />
+            <RadioButton Content="Disabled" IsEnabled="False" />
+          </StackPanel>
+          <winui:RadioButtons Header="Spacing"
+                              MaxColumns="2"
+                              SelectedIndex="0"
+                              HorizontalAlignment="Left">
+            <sys:String>Compact spacing</sys:String>
+            <sys:String>Comfortable spacing</sys:String>
+            <sys:String>Spacious</sys:String>
+            <sys:String>Relaxed</sys:String>
+          </winui:RadioButtons>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:ToggleSwitch x:Name="DragToggle" />
+            <winui:ToggleSwitch OnContent="On" OffContent="Off" IsChecked="True" />
+            <winui:ToggleSwitch IsChecked="True" IsEnabled="False" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:ToggleSwitch IsOn="True" Header="Bluetooth" />
+            <winui:ToggleSwitch IsEnabled="False" winui:FluentHeader.Header="Airplane mode" />
+            <winui:ToggleSwitch IsChecked="True" winui:FluentHeader.Header="Wi-Fi" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:TextBox Width="320"
+                     IsReadOnly="True"
+                     FontFamily="Arial"
+                     FontSize="20"
+                     FontStyle="Italic"
+                     Foreground="#5178BE"
+                     Text="A read only text box" />
+            <winui:TextBox Width="320"
+                     Height="80"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     winui:FluentHeader.Header="Multiline"
+                     Watermark="Type several lines" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <winui:PasswordBox x:Name="DemoPasswordBox"
+                               Width="320"
+                               Password="hunter2"
+                               winui:FluentHeader.Header="Password"
+                               winui:FluentHeader.Description="Use at least eight characters." />
+            <winui:PasswordBox Width="320"
+                               PasswordRevealMode="Visible"
+                               Password="visible"
+                               winui:FluentHeader.Header="Always visible" />
+            <CheckBox x:Name="RevealPasswordToggle"
+                      Content="Show password"
+                      VerticalAlignment="Bottom" />
+          </StackPanel>
+          <StackPanel Spacing="10">
+            <ProgressBar Value="45" Width="360" HorizontalAlignment="Left" />
+            <ProgressBar IsIndeterminate="True" Width="360" HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal" Spacing="24">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="caption secondary" Text="Paused" />
+                <winui:ProgressBar IsIndeterminate="True" Width="360" HorizontalAlignment="Left" ShowPaused="True" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Classes="caption secondary" Text="Error" />
+                <winui:ProgressBar IsIndeterminate="True" Width="360" HorizontalAlignment="Left" ShowError="True" />
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="InfoBar" />
+          <StackPanel Spacing="8">
+            <winui:InfoBar IsOpen="True" Title="Informational" Message="This is an informational message." />
+            <winui:InfoBar IsOpen="True" Severity="Success" Title="Success" Message="The operation completed successfully." />
+            <winui:InfoBar IsOpen="True" Severity="Warning" Title="Warning" Message="This action requires attention." />
+            <winui:InfoBar IsOpen="True" Severity="Error" Title="Error" Message="Something went wrong." />
+            <winui:InfoBar IsOpen="True" x:Name="CustomIconInfoBar" Title="Custom icon" Message="A caller supplied icon source.">
+              <winui:InfoBar.IconSource>
+                <winui:SymbolIconSource Symbol="Info" FontSize="16" />
+              </winui:InfoBar.IconSource>
+            </winui:InfoBar>
+            <winui:InfoBar IsOpen="True" Title="With action" Message="An action is available." IsClosable="False">
+              <winui:InfoBar.ActionButton>
+                <Button Content="Action" Click="OnAnyButtonClick" />
+              </winui:InfoBar.ActionButton>
+            </winui:InfoBar>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Feedback" />
+          <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+            <winui:ProgressRing />
+            <winui:ProgressRing IsIndeterminate="False" Value="35" />
+            <winui:InfoBadge Value="8" />
+            <winui:InfoBadge Value="128" />
+            <winui:InfoBadge />
+            <winui:InfoBadge Theme="{StaticResource AttentionValueInfoBadgeStyle}" Value="5" />
+            <winui:InfoBadge Theme="{StaticResource SuccessValueInfoBadgeStyle}" Value="10" />
+            <winui:InfoBadge Theme="{StaticResource CautionValueInfoBadgeStyle}" Value="2" />
+            <winui:InfoBadge Theme="{StaticResource CriticalValueInfoBadgeStyle}" Value="3" />
+            <winui:InfoBadge Theme="{StaticResource InformationalDotInfoBadgeStyle}" />
+            <winui:InfoBadge Theme="{StaticResource AttentionIconInfoBadgeStyle}" />
+            <winui:InfoBadge Theme="{StaticResource InformationalIconInfoBadgeStyle}" />
+            <winui:InfoBadge Theme="{StaticResource SuccessIconInfoBadgeStyle}" />
+            <winui:InfoBadge Theme="{StaticResource CautionIconInfoBadgeStyle}" />
+            <winui:InfoBadge Theme="{StaticResource CriticalIconInfoBadgeStyle}" />
+            <winui:RatingControl Value="3" Caption="3 out of 5" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Navigation and selection" />
+          <winui:BreadcrumbBar ItemClicked="OnBreadcrumbClicked" MaxWidth="260">
+            <winui:BreadcrumbBar.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <winui:SymbolIcon Symbol="Folder" FontSize="12" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                </StackPanel>
+              </DataTemplate>
+            </winui:BreadcrumbBar.ItemTemplate>
+            <sys:String>Home</sys:String>
+            <sys:String>Documents</sys:String>
+            <sys:String>Projects</sys:String>
+            <sys:String>WinUI</sys:String>
+          </winui:BreadcrumbBar>
+          <winui:SelectorBar x:Name="DemoSelectorBar" SelectedIndex="0">
+            <winui:SelectorBarItem Content="Overview" />
+            <winui:SelectorBarItem Text="Activity" Icon="Clock" />
+            <winui:SelectorBarItem Text="Settings" Icon="Settings" />
+          </winui:SelectorBar>
+          <winui:Pivot x:Name="DemoPivot" Title="Mail" SelectedIndex="0" Height="190">
+            <winui:PivotItem Header="Recent">
+              <TextBlock Classes="body" Text="Recent documents appear in this pivot page." />
+            </winui:PivotItem>
+            <winui:PivotItem Header="Shared">
+              <TextBlock Classes="body" Text="Shared documents appear in this pivot page." />
+            </winui:PivotItem>
+            <winui:PivotItem Header="Favorites">
+              <TextBlock Classes="body" Text="Favorite documents appear in this pivot page." />
+            </winui:PivotItem>
+          </winui:Pivot>
+          <winui:MenuBar x:Name="DemoMenuBar" HorizontalAlignment="Left">
+            <winui:MenuBarItem Title="File">
+              <winui:MenuBarItem Header="New" Icon="Add" InputGesture="Ctrl+N" Click="OnMenuItemClick" />
+              <winui:MenuBarItem Header="Open" InputGesture="Ctrl+O" Click="OnMenuItemClick" />
+              <winui:MenuBarItem Header="Open recent">
+                <winui:MenuBarItem Header="Project one" Click="OnMenuItemClick" />
+                <winui:MenuBarItem Header="Project two" Click="OnMenuItemClick" />
+              </winui:MenuBarItem>
+              <Separator />
+              <winui:MenuBarItem Header="Exit" Click="OnMenuItemClick" />
+            </winui:MenuBarItem>
+            <winui:MenuBarItem Header="Edit">
+              <winui:MenuBarItem Header="Cut" />
+              <winui:MenuBarItem Header="Copy" />
+              <winui:MenuBarItem Header="Paste" />
+            </winui:MenuBarItem>
+            <winui:MenuBarItem Header="View">
+              <winui:MenuBarItem Header="Zoom in" />
+              <winui:MenuBarItem Header="Zoom out" />
+            </winui:MenuBarItem>
+          </winui:MenuBar>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Slider" />
+          <winui:Slider Width="320"
+                  HorizontalAlignment="Left"
+                  Minimum="0"
+                  Maximum="100"
+                  Value="40"
+                  TickFrequency="10"
+                  TickPlacement="BottomRight"
+                  winui:FluentHeader.Header="Playback volume"
+                  winui:FluentHeader.Description="Drag to adjust the output level." />
+          <winui:Slider Width="320" HorizontalAlignment="Left" Minimum="0" Maximum="100" Value="70" IsEnabled="False" />
+          <winui:Slider Height="120" Orientation="Vertical" Minimum="0" Maximum="100" Value="65" HorizontalAlignment="Left" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="AutoSuggestBox" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel Spacing="8">
+              <winui:AutoSuggestBox x:Name="SearchBox"
+                                    Width="320"
+                                    HorizontalAlignment="Left"
+                                    Header="Basic suggestions"
+                                    PlaceholderText="Type a component name"
+                                    TextChanged="OnSearchBoxTextChanged"
+                                    SuggestionChosen="OnSearchBoxSuggestionChosen" />
+              <TextBlock x:Name="SuggestionStatus" Classes="caption secondary" Text="Select a suggestion to see its name." />
+            </StackPanel>
+            <StackPanel Spacing="8">
+              <winui:AutoSuggestBox x:Name="SearchQueryBox"
+                                    Width="320"
+                                    HorizontalAlignment="Left"
+                                    Header="Search box experience"
+                                    PlaceholderText="Search controls and press Enter"
+                                    QueryIcon="{x:Null}"
+                                    TextChanged="OnSearchBoxTextChanged"
+                                    QuerySubmitted="OnSearchQuerySubmitted"
+                                    SuggestionChosen="OnSearchQuerySuggestionChosen" />
+              <TextBlock x:Name="QueryStatus" Classes="caption secondary" Text="Query submission is reported here." />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <winui:AutoSuggestBox x:Name="EmptySuggestionBox"
+                                      Width="320"
+                                      Header="Empty results"
+                                      PlaceholderText="No suggestions available"
+                                      NoResultsText="No controls match your search." />
+                <Button Content="Show empty state" Click="OnShowEmptySuggestionsClick" />
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="RichEditBox" />
+          <winui:CommandBar HorizontalAlignment="Stretch">
+            <winui:CommandBar.PrimaryCommands>
+              <winui:AppBarToggleButton x:Name="RichBoldButton" Label="Bold" Click="OnRichBoldClick">
+                <winui:AppBarToggleButton.Icon>
+                  <winui:FontIcon Glyph="&#xE8DD;" FontSize="16" />
+                </winui:AppBarToggleButton.Icon>
+              </winui:AppBarToggleButton>
+              <winui:AppBarToggleButton x:Name="RichItalicButton" Label="Italic" Click="OnRichItalicClick">
+                <winui:AppBarToggleButton.Icon>
+                  <winui:FontIcon Glyph="&#xE8DB;" FontSize="16" />
+                </winui:AppBarToggleButton.Icon>
+              </winui:AppBarToggleButton>
+              <winui:AppBarToggleButton x:Name="RichUnderlineButton" Label="Underline" Click="OnRichUnderlineClick">
+                <winui:AppBarToggleButton.Icon>
+                  <winui:FontIcon Glyph="&#xE8DC;" FontSize="16" />
+                </winui:AppBarToggleButton.Icon>
+              </winui:AppBarToggleButton>
+              <winui:AppBarButton Label="Red" Click="OnRichRedClick">
+                <winui:AppBarButton.Icon>
+                  <winui:FontIcon Glyph="&#xE790;" FontSize="16" Foreground="#D13438" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+              <winui:AppBarButton Label="Undo" Click="OnRichUndoClick">
+                <winui:AppBarButton.Icon>
+                  <winui:FontIcon Glyph="&#xE7A7;" FontSize="16" />
+                </winui:AppBarButton.Icon>
+              </winui:AppBarButton>
+            </winui:CommandBar.PrimaryCommands>
+          </winui:CommandBar>
+          <winui:RichEditBox x:Name="DemoRichEdit"
+                             Height="150"
+                             PlaceholderText="Type rich text here"
+                             Text="Select text and apply bold, italic, underline or color." />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Open RTF" Click="OnOpenRtfClick" />
+            <Button Content="Save RTF" Click="OnSaveRtfClick" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="CompactSizing" />
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" Text="Standard density" />
+              <winui:TextBox Width="200" Text="Text box" />
+              <winui:ComboBox Width="200" SelectedIndex="0">
+                <ComboBoxItem Content="ComboBox" />
+              </winui:ComboBox>
+            </StackPanel>
+            <StackPanel x:Name="CompactSamplePanel" Spacing="6" winui:CompactSizing.IsCompact="True">
+              <TextBlock Classes="caption" Text="Compact density" />
+              <winui:TextBox Width="200" Text="Text box" />
+              <winui:ComboBox Width="200" SelectedIndex="0">
+                <ComboBoxItem Content="ComboBox" />
+              </winui:ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Inputs" />
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <winui:NumberBox Width="200" Header="Quantity" Value="12" SpinButtonPlacementMode="Inline" />
+              <winui:NumberBox Width="200" Header="Empty" PlaceholderText="0" SpinButtonPlacementMode="Compact" />
+              <winui:NumberBox x:Name="FormattedNumberBox"
+                               Width="200"
+                               Header="Formatted"
+                               Value="1234.56"
+                               PlaceholderText="Enter amount"
+                               SpinButtonPlacementMode="Compact" />
+              <winui:NumberBox Width="200"
+                               Header="Expression"
+                               AcceptsExpression="True"
+                               PlaceholderText="Enter an expression"
+                               Value="NaN" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <winui:ComboBox x:Name="EditableCombo" Width="220" Header="Editable combo" IsEditable="True" Text="Editable combo" PlaceholderText="Type or select" TextSubmitted="OnComboTextSubmitted" VerticalAlignment="Bottom">
+                <ComboBoxItem Content="Alpha" />
+                <ComboBoxItem Content="Beta" />
+                <ComboBoxItem Content="Gamma" />
+              </winui:ComboBox>
+              <winui:ComboBox x:Name="ThemeCombo" Width="220"
+                        Header="Theme"
+                        SelectedIndex="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Bottom">
+                <ComboBoxItem Content="Light" />
+                <ComboBoxItem Content="Dark" />
+                <ComboBoxItem Content="High contrast" />
+              </winui:ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+
+
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ListView and GridView" />
+          <Grid ColumnDefinitions="320,*" ColumnSpacing="24">
+            <winui:ListView x:Name="ComponentList" SelectedIndex="0" Height="240"
+                            CanReorderItems="True" AllowDrop="True" CanDragItems="True" IsItemClickEnabled="True"
+                            ItemClick="OnListViewItemClick">
+              <winui:ListView.Header>
+                <TextBlock FontWeight="SemiBold" Text="Components" />
+              </winui:ListView.Header>
+              <winui:ListViewItem Content="Button" />
+              <winui:ListViewItem Content="CheckBox" />
+              <winui:ListViewItem Content="ComboBox" />
+              <winui:ListViewItem Content="InfoBar" />
+              <winui:ListViewItem Content="ListView" />
+            </winui:ListView>
+            <winui:GridView Grid.Column="1" SelectedIndex="1" CanReorderItems="True" AllowDrop="True" CanDragItems="True">
+              <winui:GridViewItem Content="Fluent" />
+              <winui:GridViewItem Content="Acrylic" />
+              <winui:GridViewItem Content="Mica" />
+              <winui:GridViewItem Content="Reveal" />
+            </winui:GridView>
+          </Grid>
+          <TextBlock x:Name="ListViewClickOutput" Classes="caption secondary" Text="Click a list item" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Grouped and incremental lists" />
+          <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Left">
+            <winui:ListView x:Name="IncrementalListView"
+                            Width="340"
+                            Height="260"
+                            HorizontalAlignment="Left"
+                            Header="Incremental loading" />
+            <winui:ListView x:Name="SelectorListView"
+                            Width="340"
+                            Height="260"
+                            HorizontalAlignment="Left"
+                            Header="Template selector" />
+            <winui:ListView x:Name="GroupedListView"
+                            Width="340"
+                            Height="260"
+                            HorizontalAlignment="Left"
+                            BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Padding="8"
+                            Header="Grouped contacts">
+              <winui:ListView.GroupStyle>
+                <winui:GroupStyle>
+                  <winui:GroupStyle.HeaderTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Key}"
+                                 FontWeight="SemiBold"
+                                 FontSize="20"
+                                 Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                    </DataTemplate>
+                  </winui:GroupStyle.HeaderTemplate>
+                </winui:GroupStyle>
+              </winui:ListView.GroupStyle>
+              <winui:ListView.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Width="28"
+                            Height="28"
+                            CornerRadius="14"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}">
+                      <TextBlock Text="{Binding Initials}"
+                                 FontSize="11"
+                                 Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </winui:ListView.ItemTemplate>
+            </winui:ListView>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ListBox" />
+          <Grid ColumnDefinitions="200,*" ColumnSpacing="24">
+            <ListBox x:Name="ColorListBox" Width="200" SelectedIndex="0">
+              <ListBoxItem Content="Blue" />
+              <ListBoxItem Content="Green" />
+              <ListBoxItem Content="Red" />
+              <ListBoxItem Content="Yellow" />
+            </ListBox>
+            <TextBlock x:Name="ColorListBoxOutput" Grid.Column="1" VerticalAlignment="Top"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Text="Selected color Blue" />
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Motion, parallax and animated icons" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <winui:AnimatedIcon x:Name="DemoAnimatedIcon" Width="32" Height="32" Spin="True">
+                  <winui:AnimatedIcon.Frames>
+                    <winui:AnimatedIconFrame Duration="0:0:0.45">
+                      <winui:AnimatedIconFrame.Source>
+                        <winui:SymbolIconSource Symbol="Sync" FontSize="32" />
+                      </winui:AnimatedIconFrame.Source>
+                    </winui:AnimatedIconFrame>
+                    <winui:AnimatedIconFrame Duration="0:0:0.45">
+                      <winui:AnimatedIconFrame.Source>
+                        <winui:SymbolIconSource Symbol="Refresh" FontSize="32" />
+                      </winui:AnimatedIconFrame.Source>
+                    </winui:AnimatedIconFrame>
+                    <winui:AnimatedIconFrame Duration="0:0:0.45">
+                      <winui:AnimatedIconFrame.Source>
+                        <winui:SymbolIconSource Symbol="SyncFolder" FontSize="32" />
+                      </winui:AnimatedIconFrame.Source>
+                    </winui:AnimatedIconFrame>
+                  </winui:AnimatedIcon.Frames>
+                </winui:AnimatedIcon>
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Classes="bodyStrong" Text="AnimatedIcon" />
+                  <TextBlock Classes="caption secondary" Text="Frame sources advance with the WinUI fast motion curve." />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12">
+              <ScrollViewer x:Name="ParallaxScroll" Height="150" VerticalScrollBarVisibility="Hidden">
+                <StackPanel Spacing="10">
+                  <winui:ParallaxView x:Name="DemoParallax" Height="92" VerticalShift="48">
+                    <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            CornerRadius="6"
+                            Padding="16">
+                      <TextBlock Text="ParallaxView"
+                                 FontSize="20"
+                                 FontWeight="SemiBold"
+                                 Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                    </Border>
+                  </winui:ParallaxView>
+                  <Border Height="80"
+                          Background="{DynamicResource LayerFillColorAltBrush}"
+                          BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                          BorderThickness="1"
+                          CornerRadius="6" />
+                  <Border Height="80"
+                          Background="{DynamicResource LayerFillColorAltBrush}"
+                          BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                          BorderThickness="1"
+                          CornerRadius="6" />
+                </StackPanel>
+              </ScrollViewer>
+            </Border>
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="AnimatedVisualPlayer and Lottie" />
+          <Grid ColumnDefinitions="200,*" ColumnSpacing="20">
+            <Border Width="200"
+                    Height="200"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+              <winui:AnimatedVisualPlayer x:Name="DemoLottiePlayer"
+                                         Width="168"
+                                         Height="168"
+                                         AutoPlay="True"
+                                         IsLooping="True">
+                <winui:AnimatedVisualPlayer.Source>
+                  <winui:LottieVisualSource Source="avares://WinUI.Avalonia.Gallery/Assets/winui-loader.json" />
+                </winui:AnimatedVisualPlayer.Source>
+                <winui:AnimatedVisualPlayer.FallbackContent>
+                  <TextBlock Text="Lottie fallback" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                </winui:AnimatedVisualPlayer.FallbackContent>
+              </winui:AnimatedVisualPlayer>
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="10" VerticalAlignment="Center">
+              <TextBlock Classes="bodyStrong" Text="Lottie playback through Skottie" />
+              <TextBlock Classes="caption secondary"
+                         Text="PlayAsync, Pause, Stop and SetProgress drive a Bodymovin animation without generated C# visual code." />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Play" Click="OnLottiePlayClick" />
+                <Button Content="Pause" Click="OnLottiePauseClick" />
+                <Button Content="Stop" Click="OnLottieStopClick" />
+              </StackPanel>
+              <Slider x:Name="LottieProgress"
+                      Minimum="0"
+                      Maximum="1"
+                      Value="0"
+                      ValueChanged="OnLottieProgressChanged" />
+              <TextBlock x:Name="LottieStatus" Classes="caption secondary" Text="Ready" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Frame and page transitions" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+            <StackPanel Spacing="8">
+              <Button Content="Page one" Click="OnFramePageOneClick" />
+              <Button Content="Page two" Click="OnFramePageTwoClick" />
+              <Button Content="Continuum" Click="OnFrameContinuumClick" />
+            </StackPanel>
+            <Border Grid.Column="1"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    ClipToBounds="True">
+              <winui:Frame x:Name="DemoFrame" Height="104">
+                <TextBlock Text="Page one"
+                           Margin="24"
+                           FontSize="20"
+                           FontWeight="SemiBold" />
+              </winui:Frame>
+            </Border>
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="MediaPlayerElement" />
+          <Image Width="320"
+                 Height="180"
+                 HorizontalAlignment="Left"
+                 Stretch="UniformToFill"
+                 Source="avares://WinUI.Avalonia.Gallery/Assets/poster.png" />
+          <winui:MediaPlayerElement x:Name="DemoMediaPlayer"
+                                    Width="480"
+                                    Height="270"
+                                    HorizontalAlignment="Left"
+                                    AutoPlay="False"
+                                    AreTransportControlsEnabled="True" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Play sample" Click="OnMediaPlayClick" />
+            <Button Content="Pause" Click="OnMediaPauseClick" />
+            <TextBlock x:Name="MediaStatusText" VerticalAlignment="Center" Classes="caption" Text="Ready" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="CaptureElement" />
+          <winui:CaptureElement x:Name="DemoCapture"
+                                Width="320"
+                                Height="180"
+                                HorizontalAlignment="Left"
+                                IsMirroring="True" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Start preview" Click="OnCaptureStartClick" />
+            <Button Content="Capture photo" Click="OnCapturePhotoClick" />
+            <CheckBox x:Name="CaptureMirrorSwitch" Content="Mirror" IsChecked="True" Click="OnCaptureMirrorClick" />
+            <Image x:Name="CapturePhotoImage" Width="80" Height="45" Stretch="UniformToFill" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Multiple windows" />
+          <Button Content="Open a new gallery window" Click="OnOpenWindowClick" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Commands and theme shadows" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button x:Name="DemoCommandButton" Content="Custom XamlUICommand" />
+            <Button x:Name="DemoStandardCommandButton" Content="Standard delete command" />
+            <Border x:Name="DemoShadow"
+                    Width="180"
+                    Height="96"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+              <winui:ThemeShadow.Shadow>
+                <winui:ThemeShadow Depth="24" />
+              </winui:ThemeShadow.Shadow>
+              <TextBlock Text="ThemeShadow" Margin="16" VerticalAlignment="Bottom" Classes="caption" />
+            </Border>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="System backdrops" />
+          <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+            <winui:SystemBackdropElement Kind="Mica" Height="96" CornerRadius="8">
+              <TextBlock Text="Mica" Margin="16" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+            </winui:SystemBackdropElement>
+            <winui:SystemBackdropElement Grid.Column="1" Kind="MicaAlt" Height="96" CornerRadius="8" TintColor="#E8F0FE">
+              <TextBlock Text="Mica Alt" Margin="16" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+            </winui:SystemBackdropElement>
+            <winui:SystemBackdropElement Grid.Column="2" Kind="Acrylic" Height="96" CornerRadius="8" TintColor="#F3E8FF">
+              <TextBlock Text="Acrylic" Margin="16" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+            </winui:SystemBackdropElement>
+            <winui:SystemBackdropElement Grid.Column="3" Kind="AcrylicThin" Height="96" CornerRadius="8" TintColor="#E6F7EE">
+              <TextBlock Text="Acrylic Thin" Margin="16" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+            </winui:SystemBackdropElement>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Apply Mica to window" Click="OnApplyMicaClick" />
+            <Button Content="Apply Acrylic to window" Click="OnApplyAcrylicClick" />
+            <Button Content="Clear system backdrop" Click="OnClearBackdropClick" />
+            <TextBlock x:Name="BackdropStatus" Classes="caption secondary" Text="Avalonia transparency hint" VerticalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Theme transitions" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Entrance" Click="OnEntranceTransitionClick" />
+            <Button Content="Popup" Click="OnPopupTransitionClick" />
+            <Button Content="Add or delete" Click="OnAddDeleteTransitionClick" />
+          </StackPanel>
+          <Border x:Name="TransitionDemoCard"
+                  Width="360"
+                  Height="96"
+                  HorizontalAlignment="Left"
+                  Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="16">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+              <TextBlock Classes="bodyStrong" Text="Theme transition target" />
+              <TextBlock Classes="caption secondary"
+                         TextWrapping="Wrap"
+                         Text="Entrance, popup and add/delete motion use the same easing contract." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Connected animations" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
+            <Button x:Name="ConnectedSourceButton"
+                    Content="Animate to detail"
+                    VerticalAlignment="Center"
+                    Click="OnConnectedAnimationClick" />
+            <Border x:Name="ConnectedDestination"
+                    Grid.Column="1"
+                    Height="96"
+                    Background="{DynamicResource AccentFillColorSecondaryBrush}"
+                    CornerRadius="8"
+                    Padding="20">
+              <StackPanel VerticalAlignment="Center" Spacing="4">
+                <TextBlock Classes="bodyStrong" Text="Detail view" />
+                <TextBlock Classes="caption" Text="The source snapshot flies into this target." />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="VariableSizedWrapGrid" />
+          <winui:VariableSizedWrapGrid Width="400"
+                                       ItemWidth="44"
+                                       ItemHeight="44"
+                                       MaximumRowsOrColumns="3"
+                                       Orientation="Vertical">
+            <Border Background="#D13438" />
+            <Border Background="#0078D4"
+                    winui:VariableSizedWrapGrid.RowSpan="2" />
+            <Border Background="#107C10"
+                    winui:VariableSizedWrapGrid.ColumnSpan="2" />
+            <Border Background="#FFB900"
+                    winui:VariableSizedWrapGrid.ColumnSpan="2"
+                    winui:VariableSizedWrapGrid.RowSpan="2" />
+          </winui:VariableSizedWrapGrid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ItemsRepeater" />
+          <winui:ItemsRepeaterScrollHost Height="200">
+            <winui:ItemsRepeater x:Name="VirtualRepeater">
+              <winui:ItemsRepeater.Layout>
+                <winui:StackLayout Orientation="Vertical" Spacing="4" />
+              </winui:ItemsRepeater.Layout>
+              <winui:ItemsRepeater.ItemTemplate>
+                <DataTemplate>
+                  <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                          BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                          BorderThickness="1"
+                          CornerRadius="4"
+                          Padding="12,8">
+                    <TextBlock Text="{Binding}" Classes="body" />
+                  </Border>
+                </DataTemplate>
+              </winui:ItemsRepeater.ItemTemplate>
+            </winui:ItemsRepeater>
+          </winui:ItemsRepeaterScrollHost>
+          <winui:ItemsRepeater x:Name="DemoRepeater" Height="200">
+            <winui:ItemsRepeater.Layout>
+              <winui:UniformGridLayout ItemsStretch="Fill" MinItemWidth="180" MinItemHeight="72" HorizontalSpacing="12" VerticalSpacing="12" />
+            </winui:ItemsRepeater.Layout>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+              <TextBlock Classes="bodyStrong" Text="Layout strategies" />
+            </Border>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+              <TextBlock Classes="bodyStrong" Text="UniformGridLayout" />
+            </Border>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+              <TextBlock Classes="bodyStrong" Text="Stack and wrap" />
+            </Border>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="16">
+              <TextBlock Classes="bodyStrong" Text="Reusable primitives" />
+            </Border>
+          </winui:ItemsRepeater>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ItemsView" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Uniform grid" Click="OnItemsViewUniformClick" />
+            <Button Content="Stack" Click="OnItemsViewStackClick" />
+            <Button Content="Wrap" Click="OnItemsViewWrapClick" />
+          </StackPanel>
+          <winui:ItemsView x:Name="DemoItemsView" Width="500" Height="220" HorizontalAlignment="Left" SelectedIndex="0" IsItemInvokedEnabled="True">
+            <winui:ItemsView.Layout>
+              <winui:UniformGridLayout ItemsStretch="Fill" MinItemWidth="220" MinItemHeight="80" HorizontalSpacing="12" VerticalSpacing="12" />
+            </winui:ItemsView.Layout>
+            <winui:ItemsViewItem Content="Selectable item one"
+                                Padding="16"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                CornerRadius="4" />
+            <winui:ItemsViewItem Content="Selectable item two"
+                                Padding="16"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                CornerRadius="4" />
+            <winui:ItemsViewItem Content="Selectable item three"
+                                Padding="16"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                CornerRadius="4" />
+            <winui:ItemsViewItem Content="Selectable item four"
+                                Padding="16"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                CornerRadius="4" />
+          </winui:ItemsView>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="FlipView" />
+          <winui:FlipView x:Name="DemoFlipView" SelectedIndex="0" Height="180">
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="32">
+              <StackPanel Spacing="8" VerticalAlignment="Center">
+                <TextBlock Classes="title" Text="Fluent surfaces" />
+                <TextBlock Classes="body secondary" Text="Cards, layers and acrylic surfaces carry the Fluent depth model." TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource AccentFillColorDefaultBrush}"
+                    CornerRadius="8"
+                    Padding="32">
+              <StackPanel Spacing="8" VerticalAlignment="Center">
+                <TextBlock Classes="title" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" Text="Accent contrast" />
+                <TextBlock Classes="body" Foreground="{DynamicResource TextOnAccentFillColorSecondaryBrush}" Text="Accent brushes switch together with the active theme." TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="32">
+              <StackPanel Spacing="8" VerticalAlignment="Center">
+                <TextBlock Classes="title" Text="Theme aware" />
+                <TextBlock Classes="body secondary" Text="Every token resolves through the Light and Dark theme dictionaries." TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </winui:FlipView>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="TreeView" />
+          <winui:TreeView x:Name="DemoTreeView"
+                    Width="360"
+                    Height="220"
+                    HorizontalAlignment="Left"
+                    SelectionMode="Multiple"
+                    AllowDrop="True" CanDragItems="True">
+            <TreeViewItem Header="Documents" IsExpanded="True">
+              <TreeViewItem Header="Project proposal.docx" />
+              <TreeViewItem Header="Budget.xlsx" />
+              <TreeViewItem Header="Archive">
+                <TreeViewItem Header="2025" />
+                <TreeViewItem Header="2024" />
+              </TreeViewItem>
+            </TreeViewItem>
+            <TreeViewItem Header="Pictures">
+              <TreeViewItem Header="Screenshots" />
+            </TreeViewItem>
+            <TreeViewItem Header="Downloads" />
+          </winui:TreeView>
+          <TextBlock Classes="caption secondary" Text="Use Ctrl or Shift to select several nodes. Drag a node to reorder it, or drop it in the middle of another node to nest it." />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Expander" />
+          <Expander x:Name="DemoExpander" Header="Personalization" IsExpanded="True" HorizontalAlignment="Stretch">
+            <StackPanel Spacing="12" Margin="0,0,0,16">
+              <TextBlock Classes="body" Text="Choose a theme to personalize the look of Windows." />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="Light" Classes="accent" Click="OnLightThemeClick" />
+                <Button Content="Dark" Click="OnDarkThemeClick" />
+              </StackPanel>
+            </StackPanel>
+          </Expander>
+          <Expander Header="Advanced options" HorizontalAlignment="Stretch">
+            <TextBlock Margin="16" Classes="body" Text="Additional settings appear here." />
+          </Expander>
+          <Expander Header="Expands upward"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Bottom"
+                    ExpandDirection="Up"
+                    Width="360">
+            <TextBlock Margin="16" Classes="body" Text="The header stays above while content expands upward." />
+          </Expander>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="TabView" />
+          <winui:TabView x:Name="DemoTabView" Height="280" SelectedIndex="0" CanTearOutTabs="True">
+            <winui:TabView.TabStripHeader>
+              <TextBlock Classes="caption secondary" Text="Workspace" Margin="4,0,8,0" VerticalAlignment="Center" />
+            </winui:TabView.TabStripHeader>
+            <winui:TabView.TabStripFooter>
+              <TextBlock Classes="caption secondary" Text="3 tabs" Margin="8,0,4,0" VerticalAlignment="Center" />
+            </winui:TabView.TabStripFooter>
+            <winui:TabViewItem Header="Home">
+              <winui:TabViewItem.IconSource>
+                <winui:SymbolIconSource Symbol="Home" FontSize="16" />
+              </winui:TabViewItem.IconSource>
+              <StackPanel Margin="24" Spacing="8">
+                <TextBlock Classes="subtitle" Text="Home tab" />
+                <TextBlock Classes="body secondary" Text="Tab headers use 12px caption text and a 32px height." />
+              </StackPanel>
+            </winui:TabViewItem>
+            <winui:TabViewItem Header="Documents">
+              <winui:TabViewItem.IconSource>
+                <winui:SymbolIconSource Symbol="Document" FontSize="16" />
+              </winui:TabViewItem.IconSource>
+              <TextBlock Margin="24" Classes="body" Text="Documents tab content." />
+            </winui:TabViewItem>
+            <winui:TabViewItem Header="Settings">
+              <winui:TabViewItem.IconSource>
+                <winui:SymbolIconSource Symbol="Settings" FontSize="16" />
+              </winui:TabViewItem.IconSource>
+              <TextBlock Margin="24" Classes="body" Text="Settings tab content." />
+            </winui:TabViewItem>
+          </winui:TabView>
+          <TextBlock Classes="caption secondary" Text="Drag a tab outside the tab strip to tear it into a separate window." />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="NavigationView" />
+          <Border Height="500"
+                  BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  ClipToBounds="True">
+            <winui:NavigationView x:Name="DemoNavigation" PaneTitle="WinUI Gallery">
+              <winui:NavigationView.PaneHeader>
+                <TextBlock Classes="caption secondary" Text="Workspace" Margin="0,4,0,4" />
+              </winui:NavigationView.PaneHeader>
+              <winui:NavigationView.PaneFooter>
+                <TextBlock Classes="caption secondary" Text="Version 1.0" Margin="16,4,0,4" />
+              </winui:NavigationView.PaneFooter>
+              <winui:NavigationView.MenuItems>
+                <winui:NavigationViewItem x:Name="HomeNavigationItem" Content="Home">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Home" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Library">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Library" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Favorites">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="FavoriteStar" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItemHeader Content="Tools" />
+                <winui:NavigationViewItem Content="People" SelectsOnInvoked="False">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="People" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                  <winui:NavigationViewItem.InfoBadge>
+                    <winui:InfoBadge Value="3" />
+                  </winui:NavigationViewItem.InfoBadge>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItemHeader Content="More" />
+                <winui:NavigationViewItem Content="Downloads">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Download" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Music">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="MusicInfo" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Pictures">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Photo" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Videos">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Video" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+                <winui:NavigationViewItem Content="Recent">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Clock" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+              </winui:NavigationView.MenuItems>
+              <winui:NavigationView.FooterMenuItems>
+                <winui:NavigationViewItem Content="Account">
+                  <winui:NavigationViewItem.Icon>
+                    <winui:SymbolIcon Symbol="Contact" FontSize="16" />
+                  </winui:NavigationViewItem.Icon>
+                </winui:NavigationViewItem>
+              </winui:NavigationView.FooterMenuItems>
+              <winui:NavigationView.Content>
+                <StackPanel Margin="32,24" Spacing="12">
+                  <TextBlock Classes="title" Text="Home" />
+                  <TextBlock Classes="body secondary" Text="NavigationView in expanded mode with selection indicator, icons, sections and footer items." />
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Classes="accent" Content="Primary action" Click="OnAnyButtonClick" />
+                    <Button Content="Secondary action" Click="OnAnyButtonClick" />
+                  </StackPanel>
+                  <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                          BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                          BorderThickness="1"
+                          CornerRadius="8"
+                          Padding="16"
+                          Width="360"
+                          HorizontalAlignment="Left">
+                    <StackPanel Spacing="8">
+                      <TextBlock Classes="bodyStrong" Text="Selected item" />
+                      <TextBlock Classes="body secondary" Text="The selection indicator uses the accent fill token." />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </winui:NavigationView.Content>
+            </winui:NavigationView>
+          </Border>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="SplitView" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <ToggleButton x:Name="SplitViewPaneToggle" Content="Pane open" IsChecked="True" Click="OnSplitViewPaneToggle" />
+            <winui:ComboBox x:Name="SplitViewModeSelector" Width="180" SelectedIndex="0">
+              <ComboBoxItem Content="Inline" />
+              <ComboBoxItem Content="Compact overlay" />
+              <ComboBoxItem Content="Overlay" />
+              <ComboBoxItem Content="Compact inline" />
+            </winui:ComboBox>
+          </StackPanel>
+          <winui:SplitView x:Name="DemoSplitView"
+                           Height="280"
+                           IsPaneOpen="True"
+                           DisplayMode="Inline"
+                           OpenPaneLength="220"
+                           CompactPaneLength="48"
+                           ClipToBounds="True">
+            <winui:SplitView.Pane>
+              <StackPanel Margin="12" Spacing="8">
+                <TextBlock Classes="bodyStrong" Text="Pane" />
+                <TextBlock Classes="caption secondary" Text="Collapsible navigation area." TextWrapping="Wrap" />
+                <Button Classes="subtle" Content="Item one" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnAnyButtonClick" />
+                <Button Classes="subtle" Content="Item two" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnAnyButtonClick" />
+              </StackPanel>
+            </winui:SplitView.Pane>
+            <winui:SplitView.Content>
+              <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="1"
+                      CornerRadius="0,8,8,0"
+                      Padding="24">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="subtitle" Text="SplitView content" />
+                  <TextBlock Classes="body secondary" Text="The pane can be opened and closed without moving the content surface." TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </winui:SplitView.Content>
+          </winui:SplitView>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="RefreshContainer" />
+          <RefreshContainer x:Name="DemoRefresh" Height="240" MinHeight="240">
+            <RefreshContainer.Visualizer>
+              <RefreshVisualizer>
+                <winui:ProgressRing Width="24" Height="24" IsActive="True" />
+              </RefreshVisualizer>
+            </RefreshContainer.Visualizer>
+            <ScrollViewer VerticalScrollBarVisibility="Disabled">
+              <StackPanel Margin="20" Spacing="8">
+                <TextBlock Classes="bodyStrong" Text="Pull to refresh" />
+                <TextBlock x:Name="RefreshStatus" Classes="caption secondary" Text="No refresh has been requested." />
+                <Border Height="120" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" />
+              </StackPanel>
+            </ScrollViewer>
+          </RefreshContainer>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="AnnotatedScrollbar" />
+          <Grid ColumnDefinitions="*,Auto" Height="200">
+            <ScrollViewer x:Name="AnnotatedScrollTarget"
+                          VerticalScrollBarVisibility="Hidden"
+                          Margin="0,0,8,0">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="bodyStrong" Text="Scrollable section one" />
+                <Border Height="48" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6" />
+                <TextBlock Classes="bodyStrong" Text="Scrollable section two" />
+                <Border Height="48" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6" />
+                <TextBlock Classes="bodyStrong" Text="Scrollable section three" />
+                <Border Height="48" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6" />
+                <TextBlock Classes="bodyStrong" Text="Scrollable section four" />
+                <Border Height="48" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6" />
+              </StackPanel>
+            </ScrollViewer>
+            <winui:AnnotatedScrollbar x:Name="DemoAnnotatedScrollbar"
+                                     Grid.Column="1"
+                                     Target="{Binding #AnnotatedScrollTarget}">
+              <winui:AnnotatedScrollbar.Annotations>
+                <winui:AnnotatedScrollbarAnnotation Offset="0.05" Label="Start" />
+                <winui:AnnotatedScrollbarAnnotation Offset="0.4" Label="Middle" />
+                <winui:AnnotatedScrollbarAnnotation Offset="0.8" Label="End" />
+              </winui:AnnotatedScrollbar.Annotations>
+            </winui:AnnotatedScrollbar>
+          </Grid>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="SemanticZoom" />
+          <winui:SemanticZoom x:Name="DemoSemanticZoom" Height="200">
+            <winui:SemanticZoom.ZoomedInView>
+              <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="1"
+                      CornerRadius="8"
+                      Padding="24">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="subtitle" Text="Zoomed in" />
+                  <TextBlock Classes="body secondary" Text="Detailed content for the selected section." TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </winui:SemanticZoom.ZoomedInView>
+            <winui:SemanticZoom.ZoomedOutView>
+              <WrapPanel Background="{DynamicResource LayerFillColorDefaultBrush}">
+                <Border Width="140" Height="80" Margin="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6"><TextBlock Margin="12" Classes="caption" Text="Section one" /></Border>
+                <Border Width="140" Height="80" Margin="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6"><TextBlock Margin="12" Classes="caption" Text="Section two" /></Border>
+                <Border Width="140" Height="80" Margin="8" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="6"><TextBlock Margin="12" Classes="caption" Text="Section three" /></Border>
+              </WrapPanel>
+            </winui:SemanticZoom.ZoomedOutView>
+          </winui:SemanticZoom>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="SwipeControl" />
+          <winui:SwipeControl x:Name="DemoSwipeControl" Height="92">
+            <winui:SwipeControl.RightItems>
+              <winui:SwipeItem Text="Archive" Background="#0078D4" />
+              <winui:SwipeItem Text="Delete" Background="#C42B1C" />
+            </winui:SwipeControl.RightItems>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="bodyStrong" Text="Swipe action row" />
+                <TextBlock Classes="caption secondary" Text="Drag the row from right to left to reveal commands." />
+              </StackPanel>
+            </Border>
+          </winui:SwipeControl>
+          <winui:SwipeControl x:Name="DemoExecuteSwipe" Width="500" Height="68" HorizontalAlignment="Left">
+            <winui:SwipeControl.RightItems>
+              <winui:SwipeItems Mode="Execute">
+                <winui:SwipeItem Text="Delete"
+                                 Background="#C42B1C"
+                                 Foreground="White"
+                                 BehaviorOnInvoked="Close"
+                                 Invoked="OnSwipeItemInvoked">
+                  <winui:SwipeItem.IconSource>
+                    <winui:SymbolIconSource Symbol="Delete" FontSize="16" />
+                  </winui:SwipeItem.IconSource>
+                </winui:SwipeItem>
+              </winui:SwipeItems>
+            </winui:SwipeControl.RightItems>
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+              <TextBlock Classes="body" Text="Swipe left to execute the delete action." />
+            </Border>
+          </winui:SwipeControl>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="TwoPaneView" />
+          <winui:TwoPaneView x:Name="DemoTwoPaneView" Height="220" ClipToBounds="True">
+            <winui:TwoPaneView.Pane1>
+              <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="1"
+                      CornerRadius="8,0,0,8"
+                      Padding="20">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="bodyStrong" Text="Master pane" />
+                  <TextBlock Classes="caption secondary" Text="Adaptive content switches to a single pane at narrow widths." TextWrapping="Wrap" />
+                  <winui:ListView SelectedIndex="0">
+                    <winui:ListViewItem Content="Inbox" />
+                    <winui:ListViewItem Content="Drafts" />
+                    <winui:ListViewItem Content="Sent" />
+                  </winui:ListView>
+                </StackPanel>
+              </Border>
+            </winui:TwoPaneView.Pane1>
+            <winui:TwoPaneView.Pane2>
+              <Border Background="{DynamicResource LayerFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="1,1,1,1"
+                      CornerRadius="0,8,8,0"
+                      Padding="20">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="bodyStrong" Text="Detail pane" />
+                  <TextBlock Classes="body secondary" Text="The second pane shares the available space with the first pane." TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </winui:TwoPaneView.Pane2>
+          </winui:TwoPaneView>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="PipsPager" />
+          <winui:PipsPager x:Name="DemoPipsPager" NumberOfPages="8" SelectedPageIndex="2"
+                                    PreviousButtonVisibility="Visible" NextButtonVisibility="Visible" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="ScrollView" />
+          <winui:ScrollView x:Name="DemoScrollView" Height="160">
+            <StackPanel Spacing="8">
+              <Border Height="80" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" />
+              <Border Height="80" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" />
+              <Border Height="80" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" />
+              <Border Height="80" Background="{DynamicResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" />
+            </StackPanel>
+          </winui:ScrollView>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Smooth scroll" Click="OnScrollViewClick" />
+            <Button Content="Constant velocity" Click="OnScrollConstantClick" />
+            <Button Content="Accordion" Click="OnScrollAccordionClick" />
+            <Button Content="Teleport" Click="OnScrollTeleportClick" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="PagerControl" />
+          <winui:PagerControl x:Name="DemoPager"
+                              NumberOfPages="8"
+                              SelectedPageIndex="2"
+                              PrefixText="Page"
+                              SuffixText="of" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Layout primitives" />
+          <Border Height="110"
+                  Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="12">
+            <RelativePanel>
+            <Border x:Name="RelativeFirst"
+                    Width="120"
+                    Height="60"
+                    CornerRadius="4"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                    RelativePanel.AlignLeftWithPanel="True"
+                    RelativePanel.AlignTopWithPanel="True" />
+            <Border Width="120"
+                    Height="60"
+                    CornerRadius="4"
+                    Background="{DynamicResource SystemFillColorSuccessBrush}"
+                    RelativePanel.RightOf="RelativeFirst"
+                    RelativePanel.AlignTopWithPanel="True"
+                    Margin="12,0,0,0" />
+            </RelativePanel>
+          </Border>
+          <Viewbox Width="240" Height="80" Stretch="Uniform" HorizontalAlignment="Left">
+            <TextBlock Text="Viewbox" FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+          </Viewbox>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Shapes and gradients" />
+          <Canvas Width="420" Height="120" HorizontalAlignment="Left">
+            <Line StartPoint="0,20" EndPoint="180,100"
+                  Stroke="{DynamicResource AccentFillColorDefaultBrush}"
+                  StrokeThickness="3" />
+            <Rectangle Canvas.Left="210" Canvas.Top="14" Width="120" Height="90" RadiusX="8" RadiusY="8">
+              <Rectangle.Fill>
+                <RadialGradientBrush>
+                  <GradientStop Color="#0078D4" Offset="0" />
+                  <GradientStop Color="#00CC6A" Offset="1" />
+                </RadialGradientBrush>
+              </Rectangle.Fill>
+            </Rectangle>
+            <Ellipse Canvas.Left="345" Canvas.Top="34" Width="60" Height="60" Fill="#FFB900" />
+          </Canvas>
+          <Button x:Name="PopupDemoButton" Content="Open popup" HorizontalAlignment="Left" Click="OnPopupDemoClick" />
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Typography" />
+          <StackPanel Spacing="4">
+            <TextBlock Classes="display" Text="Display 68" />
+            <TextBlock Classes="titleLarge" Text="Title Large 40" />
+            <TextBlock Classes="title" Text="Title 28" />
+            <TextBlock Classes="subtitle" Text="Subtitle 20" />
+            <TextBlock Classes="bodyLarge" Text="Body large 18. The quick brown fox jumps over the lazy dog." />
+            <TextBlock Classes="body" Text="Body 14. The quick brown fox jumps over the lazy dog." />
+            <TextBlock Classes="bodyStrong" Text="Body strong 14" />
+            <TextBlock Classes="caption secondary" Text="Caption 12. Secondary text." />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="RichTextBlock" />
+          <winui:RichTextBlock FontSize="14" LineHeight="22" MaxWidth="720" HorizontalAlignment="Left">
+            <winui:Paragraph>
+              <doc:Run Text="RichTextBlock supports " />
+              <doc:Bold>bold</doc:Bold>
+              <doc:Run Text=", " />
+              <doc:Italic>italic</doc:Italic>
+              <doc:Run Text=", " />
+              <doc:Underline>underlined</doc:Underline>
+              <doc:Run Text=" and inline content." />
+            </winui:Paragraph>
+            <winui:Paragraph>
+              <doc:Run Text="Paragraphs are represented with the same document primitives used by Avalonia text controls." />
+            </winui:Paragraph>
+          </winui:RichTextBlock>
+          <Grid Height="220" ColumnDefinitions="*,*,*" ColumnSpacing="16">
+            <winui:RichTextBlock Grid.Column="0"
+                                 FontSize="14"
+                                 LineHeight="22"
+                                 TextWrapping="Wrap"
+                                 TextAlignment="Justify"
+                                 OverflowContentTarget="{Binding #FirstOverflow}">
+              <winui:Paragraph>
+                <doc:Run Text="WinUI RichTextBlock can flow its content across multiple columns. The first control lays out as much text as fits in the available height and passes the remaining characters to an overflow target. The overflow target continues the document and can forward its own remainder to another target, forming a chain of linked text containers. This behavior is useful for magazine layouts, print previews and reading experiences where content must follow a fixed geometry instead of a single scrolling surface." />
+              </winui:Paragraph>
+              <winui:Paragraph>
+                <doc:Run Text="The linked chain preserves reading order while each column applies its own width and height constraints. When the window resizes, the layout engine recalculates the split point and moves text between the columns. A control reports whether it still has overflow content so callers can display affordances or create additional targets dynamically. The implementation measures the document with the same font and wrapping rules used for rendering, so the visible prefix always ends at a line boundary." />
+              </winui:Paragraph>
+              <winui:Paragraph>
+                <doc:Run Text="This sample keeps the visual state simple, yet the same mechanism supports styled runs, hyperlinks and paragraph breaks. Authors can combine linked columns with document navigation, text highlighting and selection to build complete reading surfaces." />
+              </winui:Paragraph>
+            </winui:RichTextBlock>
+            <winui:RichTextBlockOverflow x:Name="FirstOverflow"
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        LineHeight="22"
+                                        TextWrapping="Wrap"
+                                        TextAlignment="Justify"
+                                        OverflowContentTarget="{Binding #SecondOverflow}" />
+            <winui:RichTextBlockOverflow x:Name="SecondOverflow"
+                                        Grid.Column="2"
+                                        FontSize="14"
+                                        LineHeight="22"
+                                        TextWrapping="Wrap"
+                                        TextAlignment="Justify" />
+          </Grid>
+          <winui:RichTextBlock x:Name="HighlightedRichText"
+                               FontSize="14"
+                               LineHeight="22"
+                               TextWrapping="Wrap"
+                               MaxWidth="720"
+                               HorizontalAlignment="Left">
+            <winui:Paragraph>
+              <doc:Run Text="RichTextBlock supports custom text highlighting across document ranges." />
+            </winui:Paragraph>
+          </winui:RichTextBlock>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="InkCanvas" />
+          <winui:InkToolbar x:Name="DemoInkToolbar"
+                            HorizontalAlignment="Left"
+                            TargetInkCanvas="{Binding #DemoInkCanvas}" />
+          <Border BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  ClipToBounds="True">
+            <winui:InkCanvas x:Name="DemoInkCanvas" Height="160" />
+          </Border>
+        </StackPanel>
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Icons" />
+          <StackPanel Orientation="Horizontal" Spacing="20">
+            <winui:SymbolIcon Symbol="Home" FontSize="24" />
+            <winui:SymbolIcon Symbol="Search" FontSize="24" />
+            <winui:SymbolIcon Symbol="Settings" FontSize="24" />
+            <winui:SymbolIcon Symbol="FavoriteStarFill" FontSize="24" Foreground="#E3008C" />
+            <winui:FontIcon Glyph="&#xE8A3;" FontSize="24" />
+            <winui:PathIcon Width="24" Height="24" Foreground="#0078D4">
+              <winui:PathIcon.Data>M2,2 L22,2 L22,22 L2,22 Z</winui:PathIcon.Data>
+            </winui:PathIcon>
+            <winui:ImageIcon Width="24" Height="24" Source="avares://WinUI.Avalonia.Gallery/Assets/poster.png" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="12">
+          <TextBlock Classes="subtitle" Text="Surfaces" />
+          <Grid Width="320" Height="180" HorizontalAlignment="Left">
+            <Image Source="avares://WinUI.Avalonia.Gallery/Assets/poster.png" Stretch="UniformToFill" />
+            <winui:AcrylicSurface x:Name="DemoAcrylicSurface"
+                                  Margin="16"
+                                  TintColor="#FF202020"
+                                  TintOpacity="0.55"
+                                  TintLuminosityOpacity="0.7"
+                                  FallbackColor="#B3202020"
+                                  CornerRadius="8">
+              <TextBlock Text="In-app acrylic material"
+                         Foreground="#FFFFFFFF"
+                         FontWeight="SemiBold"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center" />
+            </winui:AcrylicSurface>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    Padding="20"
+                    Width="280">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="bodyStrong" Text="Card title" />
+                <TextBlock Classes="body secondary" Text="Card background and stroke tokens from the Fluent palette." TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource OverlayCornerRadius}"
+                    Padding="20"
+                    Width="280">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="bodyStrong" Text="Layer surface" />
+                <TextBlock Classes="body secondary" Text="Secondary layer with divider stroke." TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

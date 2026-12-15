@@ -1,0 +1,73 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="BreadcrumbBarItemTheme" TargetType="winui:BreadcrumbBarItem">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:BreadcrumbBarItem">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="PART_Button"
+                    Classes="subtle"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    MinHeight="24"
+                    Padding="8,2"
+                    FontSize="12"
+                    FontWeight="Normal"
+                    CornerRadius="4"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    VerticalAlignment="Center" />
+            <winui:FontIcon x:Name="PART_Separator"
+                            Glyph="&#xE76C;"
+                            FontSize="12"
+                            Margin="0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:last /template/ winui|FontIcon#PART_Separator">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:last /template/ Button#PART_Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:BreadcrumbBar}" TargetType="winui:BreadcrumbBar">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="ItemContainerTheme" Value="{StaticResource BreadcrumbBarItemTheme}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:BreadcrumbBar">
+          <Grid>
+            <ScrollViewer x:Name="PART_ScrollViewer"
+                          HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Disabled">
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+            <Button x:Name="PART_EllipsisButton"
+                    Classes="subtle"
+                    Width="24"
+                    Height="24"
+                    MinHeight="24"
+                    Padding="0"
+                    Margin="0"
+                    CornerRadius="4"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsVisible="False"
+                    AutomationProperties.Name="Show hidden breadcrumbs">
+              <winui:FontIcon Glyph="&#xE712;" FontSize="12" />
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net8.0-windows10.0.19041.0</TargetFrameworks>
+    <RootNamespace>WinUI.Avalonia</RootNamespace>
+    <AssemblyName>WinUI.Avalonia</AssemblyName>
+    <PackageId>WinUI.Avalonia</PackageId>
+    <Authors>rdququ</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>WinUI 3 / Fluent 2 design system, controls and styles for Avalonia.</Description>
+    <PackageTags>avalonia;winui;fluent;fluent2;desktop;ui</PackageTags>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AvaloniaNameGeneratorIsEnabled>true</AvaloniaNameGeneratorIsEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="buildTransitive/WinUI.Avalonia.targets" />
+    <None Include="buildTransitive/WinUI.Avalonia.targets" Pack="true" PackagePath="buildTransitive/WinUI.Avalonia.targets" />
+    <EmbeddedResource Include="Assets/ne_110m_land.geojson" LogicalName="WinUI.Avalonia.Land" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="LibVLCSharp" Version="3.10.2" />
+    <PackageReference Include="SkiaSharp.Skottie" Version="2.88.9" />
+  </ItemGroup>
+</Project>

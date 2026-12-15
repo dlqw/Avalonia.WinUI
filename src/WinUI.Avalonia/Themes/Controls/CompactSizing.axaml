@@ -1,0 +1,44 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="https://winui.avalonia">
+  <!-- Mirrors Microsoft.UI.Xaml/DensityStyles/Compact.xaml. Compact density
+       keeps the 14px type ramp and reduces control chrome, not typography. -->
+  <Style Selector=".compact Button, .compact ToggleButton, .compact RepeatButton, .compact SplitButton, .compact DropDownButton">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="11,1,11,2" />
+  </Style>
+  <Style Selector=".compact TextBox, .compact local|TextBox, .compact local|PasswordBox, .compact local|AutoSuggestBox, .compact local|NumberBox">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="2,2,6,1" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector=".compact ComboBox, .compact local|ComboBox">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="12,1,0,2" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector=".compact DatePicker, .compact TimePicker, .compact CalendarDatePicker">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector=".compact ListBoxItem">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="12,0" />
+  </Style>
+  <Style Selector=".compact TreeViewItem">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector=".compact local|NavigationViewItem">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="8,0" />
+  </Style>
+  <Style Selector=".compact local|MenuBarItem">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="8,2" />
+  </Style>
+  <Style Selector=".compact MenuItem">
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="10,3" />
+  </Style>
+</Styles>

@@ -1,0 +1,359 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:primitives="using:Avalonia.Controls.Primitives"
+        xmlns:local="https://winui.avalonia"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type local:DatePicker}" TargetType="local:DatePicker">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:DatePicker">
+          <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Spacing="2" Margin="0,0,0,8"
+                        IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                FontSize="14"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:Name="PART_FlyoutButton" Grid.Row="1" MinWidth="296" MinHeight="30" Padding="0"
+                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalAlignment="Stretch">
+              <Grid x:Name="PART_FieldGrid" MinHeight="28"/>
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type local:TimePicker}" TargetType="local:TimePicker">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:TimePicker">
+          <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Spacing="2" Margin="0,0,0,8"
+                        IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                FontSize="14"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:Name="PART_FlyoutButton"
+                    Grid.Row="1"
+                    MinWidth="242"
+                    MaxWidth="456"
+                    Height="30"
+                    MinHeight="0"
+                    Padding="0"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    Background="{DynamicResource TimePickerButtonBackground}"
+                    BorderBrush="{DynamicResource TimePickerButtonBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4">
+              <Grid x:Name="PART_FieldGrid"
+                    ColumnDefinitions="*,1,*,1,*,1,*"
+                    Margin="0">
+                <Border Grid.Column="0">
+                  <TextBlock x:Name="PART_HourText"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Text="12" />
+                </Border>
+                <Border Grid.Column="1"
+                        Width="1"
+                        Margin="0"
+                        Background="{DynamicResource TimePickerSpacerFill}" />
+                <Border Grid.Column="2">
+                  <TextBlock x:Name="PART_MinuteText"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Text="00" />
+                </Border>
+                <Border x:Name="PART_SecondSeparator"
+                        Grid.Column="3"
+                        Width="1"
+                        Margin="0"
+                        Background="{DynamicResource TimePickerSpacerFill}" />
+                <Border Grid.Column="4">
+                  <TextBlock x:Name="PART_SecondText"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Text="00" />
+                </Border>
+                <Border x:Name="PART_PeriodSeparator"
+                        Grid.Column="5"
+                        Width="1"
+                        Margin="0"
+                        Background="{DynamicResource TimePickerSpacerFill}" />
+                <Border Grid.Column="6">
+                  <TextBlock x:Name="PART_PeriodText"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Text="AM" />
+                </Border>
+              </Grid>
+            </Button>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="WinUIPickerFlyoutPresenterTheme" TargetType="FlyoutPresenter">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type local:DatePickerFlyoutPresenter}" TargetType="local:DatePickerFlyoutPresenter">
+      <Setter Property="Width" Value="296" />
+      <Setter Property="Height" Value="401" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="primitives:PickerPresenterBase">
+          <Border x:Name="PART_Surface"
+                  Background="{DynamicResource TimePickerFlyoutPresenterBackground}"
+                  BorderBrush="{DynamicResource TimePickerFlyoutPresenterBorderBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8">
+            <Grid RowDefinitions="360,41">
+              <Panel Grid.Row="0">
+                <Border x:Name="PART_Highlight"
+                        Height="40"
+                        Margin="4,0"
+                        VerticalAlignment="Center"
+                        CornerRadius="4"
+                        Background="{DynamicResource TimePickerFlyoutPresenterHighlightFill}" />
+                <Grid x:Name="PART_DateColumns" Margin="4,0" />
+              </Panel>
+              <Border Grid.Row="1"
+                      BorderBrush="{DynamicResource TimePickerFlyoutPresenterSpacerFill}"
+                      BorderThickness="0,1,0,0">
+                <Grid ColumnDefinitions="*,*">
+                  <Button x:Name="PART_AcceptButton"
+                          Grid.Column="0"
+                          Height="41"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Center"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          CornerRadius="0"
+                          Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}">
+                    <winui:FontIcon Glyph="&#xE8FB;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_DismissButton"
+                          Grid.Column="1"
+                          Height="41"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Center"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          CornerRadius="0"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                    <winui:FontIcon Glyph="&#xE711;" FontSize="16" />
+                  </Button>
+                </Grid>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type local:TimePickerFlyoutContent}" TargetType="local:TimePickerFlyoutContent">
+      <Setter Property="Width" Value="242" />
+      <Setter Property="Height" Value="401" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:TimePickerFlyoutContent">
+          <Border x:Name="PART_Surface"
+                  Background="{DynamicResource TimePickerFlyoutPresenterBackground}"
+                  BorderBrush="{DynamicResource TimePickerFlyoutPresenterBorderBrush}"
+                  BorderThickness="1"
+                  CornerRadius="8">
+            <Grid RowDefinitions="360,41">
+              <Panel Grid.Row="0">
+                <Border x:Name="PART_Highlight"
+                        Height="40"
+                        Margin="4,0"
+                        VerticalAlignment="Center"
+                        CornerRadius="4"
+                        Background="{DynamicResource TimePickerFlyoutPresenterHighlightFill}" />
+                <StackPanel x:Name="PART_ColumnStack"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Stretch">
+                  <Panel x:Name="PART_HourHost" Width="120">
+                    <local:PickerColumn x:Name="PART_HourColumn"
+                                        Height="360"
+                                        FontSize="14"
+                                        ItemHeight="40" />
+                    <RepeatButton x:Name="PART_HourUp"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Top"
+                                  Content="&#xE70E;" />
+                    <RepeatButton x:Name="PART_HourDown"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Bottom"
+                                  Content="&#xE70D;" />
+                  </Panel>
+                  <Border Width="1"
+                          Margin="0,8"
+                          Background="{DynamicResource TimePickerFlyoutPresenterSpacerFill}" />
+                  <Panel x:Name="PART_MinuteHost" Width="120">
+                    <local:PickerColumn x:Name="PART_MinuteColumn"
+                                        Height="360"
+                                        FontSize="14"
+                                        ItemHeight="40" />
+                    <RepeatButton x:Name="PART_MinuteUp"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Top"
+                                  Content="&#xE70E;" />
+                    <RepeatButton x:Name="PART_MinuteDown"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Bottom"
+                                  Content="&#xE70D;" />
+                  </Panel>
+                  <Border x:Name="PART_SecondSeparator"
+                          Width="1"
+                          Margin="0,8"
+                          Background="{DynamicResource TimePickerFlyoutPresenterSpacerFill}" />
+                  <Panel x:Name="PART_SecondHost" Width="80">
+                    <local:PickerColumn x:Name="PART_SecondColumn"
+                                        Height="360"
+                                        FontSize="14"
+                                        ItemHeight="40" />
+                    <RepeatButton x:Name="PART_SecondUp"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Top"
+                                  Content="&#xE70E;" />
+                    <RepeatButton x:Name="PART_SecondDown"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Bottom"
+                                  Content="&#xE70D;" />
+                  </Panel>
+                  <Border x:Name="PART_PeriodSeparator"
+                          Width="1"
+                          Margin="0,8"
+                          Background="{DynamicResource TimePickerFlyoutPresenterSpacerFill}" />
+                  <Panel x:Name="PART_PeriodHost" Width="80">
+                    <local:PickerColumn x:Name="PART_PeriodColumn"
+                                        Height="360"
+                                        FontSize="14"
+                                        ItemHeight="40" />
+                    <RepeatButton x:Name="PART_PeriodUp"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Top"
+                                  Content="&#xE70E;" />
+                    <RepeatButton x:Name="PART_PeriodDown"
+                                  Classes="pickerScroll"
+                                  VerticalAlignment="Bottom"
+                                  Content="&#xE70D;" />
+                  </Panel>
+                </StackPanel>
+              </Panel>
+              <Border Grid.Row="1"
+                      BorderBrush="{DynamicResource TimePickerFlyoutPresenterSpacerFill}"
+                      BorderThickness="0,1,0,0">
+                <Grid ColumnDefinitions="*,*">
+                  <Button x:Name="PART_AcceptButton"
+                          Grid.Column="0"
+                          Height="41"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Center"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          CornerRadius="0"
+                          Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}">
+                    <winui:FontIcon Glyph="&#xE8FB;" FontSize="16" />
+                  </Button>
+                  <Button x:Name="PART_DismissButton"
+                          Grid.Column="1"
+                          Height="41"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Center"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          CornerRadius="0"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                    <winui:FontIcon Glyph="&#xE711;" FontSize="16" />
+                  </Button>
+                </Grid>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+
+    <ControlTheme x:Key="{x:Type local:CalendarDatePicker}" TargetType="local:CalendarDatePicker">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:CalendarDatePicker">
+          <Panel>
+            <StackPanel Spacing="8">
+              <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap" />
+              <Button x:Name="PART_Button" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                      MinHeight="32" Padding="11,4,9,4">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                  <TextBlock x:Name="PART_DateText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  <winui:FontIcon Glyph="&#xE787;" FontSize="12" Grid.Column="1" VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+              <TextBlock Text="{TemplateBinding Description}" FontSize="12" TextWrapping="Wrap"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                         IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <Popup x:Name="PART_Popup" Placement="BottomEdgeAlignedLeft"
+                   VerticalOffset="4" IsLightDismissEnabled="True">
+              <Border CornerRadius="6" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+                <winui:CalendarView x:Name="PART_Calendar" />
+              </Border>
+            </Popup>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="RepeatButton.pickerScroll">
+    <Setter Property="Height" Value="20" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="FontFamily" Value="{DynamicResource SymbolThemeFontFamily}" />
+    <Setter Property="FontSize" Value="8" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    <Setter Property="Opacity" Value="0.78" />
+  </Style>
+  <Style Selector="RepeatButton.pickerScroll:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="RepeatButton.pickerScroll:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+  </Style>
+</Styles>

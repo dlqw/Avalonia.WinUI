@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,000
+WinUI subtitles are rendered by the media engine.
+
+2
+00:00:02,000 --> 00:00:04,000
+This track is attached through SubtitleSource.

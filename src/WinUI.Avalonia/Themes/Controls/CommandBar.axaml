@@ -1,0 +1,309 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="WinUICommandButton" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="MinWidth" Value="68" />
+      <Setter Property="MinHeight" Value="64" />
+      <Setter Property="Padding" Value="2,4" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^.labelRight">
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="12,4" />
+      </Style>
+      <Style Selector="^.labelRight /template/ StackPanel#PART_Content">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="4" />
+      </Style>
+      <Style Selector="^.labelCollapsed">
+        <Setter Property="MinHeight" Value="48" />
+      </Style>
+      <Style Selector="^.labelCollapsed /template/ TextBlock#PART_Label">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^.labelBottom.compact /template/ TextBlock#PART_Label">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^.labelBottom.compact /template/ StackPanel#PART_Content">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+      </Style>
+      <Style Selector="^.floating">
+        <Setter Property="MinWidth" Value="40" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="4" />
+      </Style>
+      <Style Selector="^.floatingLabels">
+        <Setter Property="MinWidth" Value="60" />
+        <Setter Property="MinHeight" Value="52" />
+      </Style>
+      <Style Selector="^.floatingLabels /template/ TextBlock#PART_Label">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^.floating /template/ Viewbox#PART_Icon">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+      </Style>
+      <Style Selector="^.overflow">
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+      </Style>
+      <Style Selector="^.overflow /template/ StackPanel#PART_Content">
+        <Setter Property="Spacing" Value="12" />
+      </Style>
+      <Style Selector="^.overflow.menuIcon /template/ Viewbox#PART_Icon">
+        <Setter Property="IsVisible" Value="True" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+      </Style>
+      <Style Selector="^.overflow.menuCheck /template/ Border#PART_CheckColumn">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:AppBarButton}" TargetType="winui:AppBarButton"
+                  BasedOn="{StaticResource WinUICommandButton}">
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AppBarButton">
+          <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border x:Name="PART_CheckColumn" Width="28" IsVisible="False" />
+              <StackPanel x:Name="PART_Content" Grid.Column="1" Spacing="2"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="Center">
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Viewbox x:Name="PART_Icon" Width="20" Height="20"
+                         VerticalAlignment="Center" HorizontalAlignment="Center"
+                         IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <ContentControl Content="{TemplateBinding Icon}" Foreground="{TemplateBinding Foreground}" />
+                </Viewbox>
+                <TextBlock x:Name="PART_Label" Text="{TemplateBinding Label}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Foreground="{TemplateBinding Foreground}"
+                           IsVisible="{TemplateBinding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <TextBlock Grid.Column="2" Name="PART_Accelerator" FontSize="12" Margin="24,0,0,0"
+                         IsVisible="False" TextAlignment="Right" VerticalAlignment="Center"
+                         MinWidth="{Binding TemplateSettings.KeyboardAcceleratorTextMinWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:AppBarToggleButton}" TargetType="winui:AppBarToggleButton"
+                  BasedOn="{StaticResource WinUICommandButton}">
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AppBarToggleButton">
+          <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border x:Name="PART_CheckColumn" Width="28" IsVisible="False">
+                <TextBlock x:Name="PART_Check" Text="&#xE73E;" IsVisible="False" FontSize="12"
+                           HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="{DynamicResource SymbolThemeFontFamily}" />
+              </Border>
+              <StackPanel x:Name="PART_Content" Grid.Column="1" Spacing="2"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                          VerticalAlignment="Center">
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Viewbox x:Name="PART_Icon" Width="20" Height="20"
+                         VerticalAlignment="Center" HorizontalAlignment="Center"
+                         IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <ContentControl Content="{TemplateBinding Icon}" Foreground="{TemplateBinding Foreground}" />
+                </Viewbox>
+                <TextBlock x:Name="PART_Label" Text="{TemplateBinding Label}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Foreground="{TemplateBinding Foreground}"
+                           IsVisible="{TemplateBinding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <TextBlock Grid.Column="2" Name="PART_Accelerator" FontSize="12" Margin="24,0,0,0"
+                         IsVisible="False" TextAlignment="Right" VerticalAlignment="Center"
+                         MinWidth="{Binding TemplateSettings.KeyboardAcceleratorTextMinWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked">
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      </Style>
+      <Style Selector="^:checked:pointerover">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:checked:pressed">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:checked:disabled">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^.overflow:checked">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      </Style>
+      <Style Selector="^.overflow:checked:pointerover">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^.overflow:checked /template/ TextBlock#PART_Check">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^.overflow:indeterminate /template/ TextBlock#PART_Check">
+        <Setter Property="Text" Value="&#xE738;" />
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:AppBarSeparator}" TargetType="winui:AppBarSeparator">
+      <Setter Property="Width" Value="9" />
+      <Setter Property="Height" Value="48" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AppBarSeparator">
+          <Border Width="1"
+                  Height="20"
+                  Background="{DynamicResource ControlStrongFillColorDefaultBrush}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:AppBar}" TargetType="winui:AppBar">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AppBar">
+          <Border Background="{TemplateBinding Background}" x:Name="PART_Bar"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="*,Auto">
+              <Border x:Name="PART_Commands" MinHeight="48">
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" Margin="8,0" VerticalAlignment="Center" />
+              </Border>
+              <Button x:Name="PART_OverflowButton" Grid.Column="1" Classes="subtle"
+                      Width="40" Height="32" MinHeight="0" Padding="0" Margin="4"
+                       VerticalAlignment="Center" AutomationProperties.Name="More">
+                <winui:FontIcon Glyph="&#xE712;" FontSize="16" />
+              </Button>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:hidden /template/ Border#PART_Bar">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:minimal /template/ Border#PART_Commands">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:minimal /template/ Button#PART_OverflowButton">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="0" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:CommandBar}" TargetType="winui:CommandBar">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:CommandBar">
+          <Border Background="{TemplateBinding Background}" x:Name="PART_Bar"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                  Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid ColumnDefinitions="*,Auto">
+              <Border x:Name="PART_Commands" MinHeight="48">
+                <Grid ColumnDefinitions="Auto,*">
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" />
+                <winui:CommandBarPrimaryPanel Grid.Column="1" x:Name="PART_PrimaryItemsControl" VerticalAlignment="Center"/>
+              </Grid>
+              </Border>
+              <Button x:Name="PART_OverflowButton" Grid.Column="1" Classes="subtle"
+                      Width="48" MinHeight="0" MinWidth="0" Padding="0" Margin="0"
+                      IsVisible="{TemplateBinding HasOverflowCommands}" VerticalAlignment="Stretch" AutomationProperties.Name="More">
+                <winui:FontIcon Glyph="&#xE712;" FontSize="20" />
+              </Button>
+              <Popup x:Name="PART_OverflowPopup" ShouldUseOverlayLayer="True" Placement="BottomEdgeAlignedRight"
+                     IsLightDismissEnabled="False" VerticalOffset="0">
+                <Border Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="0,4" MinWidth="160" MaxWidth="480">
+                  <ScrollViewer x:Name="PART_OverflowScroll" MaxHeight="640" HorizontalScrollBarVisibility="Disabled">
+                    <winui:CommandBarOverflowPresenter x:Name="PART_OverflowItems" />
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:not(:open):not(.flyout) /template/ Button#PART_OverflowButton">
+        <Setter Property="Height" Value="48" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+      </Style>
+      <Style Selector="^.flyout /template/ Border#PART_Bar">
+        <Setter Property="Padding" Value="4" />
+      </Style>
+      <Style Selector="^.flyout /template/ Border#PART_Commands">
+        <Setter Property="MinHeight" Value="40" />
+      </Style>
+      <Style Selector="^.flyout /template/ Button#PART_OverflowButton">
+        <Setter Property="Width" Value="40" />
+      </Style>
+      <Style Selector="^.flyout /template/ winui|FontIcon">
+        <Setter Property="FontSize" Value="16" />
+      </Style>
+      <Style Selector="^:hidden /template/ Border#PART_Bar">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:minimal /template/ Border#PART_Commands">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:minimal /template/ Button#PART_OverflowButton">
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="0" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+    <Style Selector="winui|AppBarSeparator.overflow">
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Height" Value="9" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AppBarSeparator">
+          <Border Height="1"
+                  Margin="0,4"
+                  Background="{DynamicResource ControlStrongFillColorDefaultBrush}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Center" />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+</Styles>

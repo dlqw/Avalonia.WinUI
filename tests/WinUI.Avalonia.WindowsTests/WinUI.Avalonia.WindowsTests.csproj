@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="2.3.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <ProjectReference Include="../../src/WinUI.Avalonia/WinUI.Avalonia.csproj" />
+    <Compile Include="../../samples/WinUI.Avalonia.Gallery/GalleryRendering.cs" Link="GalleryRendering.cs" />
+    <None Update="Pages/*.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

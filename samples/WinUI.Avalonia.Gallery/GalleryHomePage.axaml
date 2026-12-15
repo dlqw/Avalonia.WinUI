@@ -1,0 +1,270 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             x:Class="WinUI.Avalonia.Gallery.GalleryHomePage">
+  <UserControl.Resources>
+    <DataTemplate x:Key="CardTemplate">
+      <Button Classes="home-card" Tag="{Binding Id}" Click="OnHomeCardClick">
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,*" RowSpacing="2">
+          <Image Grid.RowSpan="2"
+                 Width="32"
+                 Height="32"
+                 Margin="8,8,16,0"
+                 VerticalAlignment="Top"
+                 Stretch="Uniform"
+                 Source="{Binding Image}" />
+          <TextBlock Grid.Column="1"
+                     Margin="0,8,0,0"
+                     FontSize="14"
+                     FontWeight="SemiBold"
+                     Text="{Binding Title}"
+                     TextTrimming="CharacterEllipsis"
+                     VerticalAlignment="Bottom"
+                     Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+          <TextBlock Grid.Row="1"
+                     Grid.Column="1"
+                     FontSize="12"
+                     LineHeight="16"
+                     MaxLines="3"
+                     Text="{Binding Subtitle}"
+                     TextWrapping="Wrap"
+                     TextTrimming="CharacterEllipsis"
+                     Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+        </Grid>
+      </Button>
+    </DataTemplate>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Button.home-tile">
+      <Setter Property="Width" Value="232" />
+      <Setter Property="Height" Value="172" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="{DynamicResource AcrylicBackgroundFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.home-card">
+      <Setter Property="Width" Value="300" />
+      <Setter Property="Height" Value="96" />
+      <Setter Property="Padding" Value="8" />
+      <Setter Property="Margin" Value="0,0,12,12" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="{DynamicResource GalleryCardBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GalleryCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+      <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="Button.home-filter">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="Button.home-filter.selected">
+      <Setter Property="Background" Value="{DynamicResource GallerySelectorSelectedBackgroundBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource GallerySelectorSelectedForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.home-filter:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GalleryNavHoverBackgroundBrush}" />
+    </Style>
+    <Style Selector="Button.home-filter.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GallerySelectorSelectedHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource GallerySelectorSelectedForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.home-filter.selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GallerySelectorSelectedPressedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource GallerySelectorSelectedForegroundBrush}" />
+    </Style>
+    <Style Selector="TextBlock.home-heading">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer x:Name="HomeScroll"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <Grid x:Name="HomeRoot"
+          Width="{Binding #HomeScroll.Bounds.Width}"
+          RowDefinitions="Auto,Auto,*">
+      <Grid Grid.Row="0" Height="400" ClipToBounds="True">
+        <Border Background="{DynamicResource GalleryHeroBackgroundBrush}" />
+        <Image x:Name="HeroImage"
+               Source="avares://WinUI.Avalonia.Gallery/Assets/Home/GalleryHeaderImage.png"
+               Width="1180"
+               Height="500"
+               Margin="0,-100,0,0"
+               Stretch="UniformToFill"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               Opacity="0.82" />
+        <Border Background="{DynamicResource GalleryHeroFadeBrush}" IsHitTestVisible="False" />
+        <StackPanel Margin="36,48,0,0" VerticalAlignment="Top" Spacing="0">
+          <TextBlock Text="{Binding Version}"
+                     FontSize="18"
+                     Foreground="{DynamicResource GalleryHeroForegroundBrush}" />
+          <TextBlock Text="{Binding Title}"
+                     FontSize="40"
+                     FontWeight="SemiBold"
+                     LineHeight="52"
+                     MaxWidth="720"
+                     HorizontalAlignment="Left"
+                     TextWrapping="Wrap"
+                     Foreground="{DynamicResource GalleryHeroForegroundBrush}" />
+        </StackPanel>
+
+        <ScrollViewer Margin="36,204,0,0"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled"
+                      VerticalAlignment="Top">
+          <ItemsControl ItemsSource="{Binding HeaderTiles}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="12" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Classes="home-tile" Tag="{Binding Link}" Click="OnHeaderTileClick">
+                  <Grid Margin="24" RowDefinitions="36,*" RowSpacing="16">
+                    <Grid Grid.Row="0" Width="36" Height="36" HorizontalAlignment="Left">
+                      <Image Width="36" Height="36"
+                             Stretch="Uniform"
+                             Source="{Binding Image}"
+                             IsVisible="{Binding HasImage}" />
+                      <winui:FontIcon Glyph="{Binding Glyph}"
+                                      FontSize="24"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      IsVisible="{Binding HasGlyph}"
+                                      Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+                      <Path Data="{Binding PathGeometry}"
+                            Fill="{DynamicResource GalleryTextPrimaryBrush}"
+                            Width="36"
+                            Height="36"
+                            Stretch="Uniform"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            IsVisible="{Binding HasPath}" />
+                    </Grid>
+                    <StackPanel Grid.Row="1" Spacing="4">
+                      <TextBlock Text="{Binding Title}"
+                                 FontSize="14"
+                                 FontWeight="SemiBold"
+                                 TextWrapping="Wrap"
+                                 Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+                      <TextBlock Text="{Binding Description}"
+                                 FontSize="12"
+                                 LineHeight="16"
+                                 TextWrapping="Wrap"
+                                 Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+                    </StackPanel>
+                    <winui:FontIcon Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    Glyph="&#xE8A7;"
+                                    FontSize="14"
+                                    Margin="-12"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+
+      <Border Grid.Row="1"
+              Height="40"
+              MinWidth="248"
+              Margin="0,24,0,16"
+              Padding="4"
+              HorizontalAlignment="Center"
+              Background="{DynamicResource GallerySelectorBackgroundBrush}"
+              CornerRadius="20">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button x:Name="RecentFilterButton"
+                  Classes="home-filter selected"
+                  Width="160"
+                  Click="OnRecentFilterClick">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <winui:FontIcon Glyph="&#xE823;" FontSize="16" />
+              <TextBlock Text="{Binding RecentLabel}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="FavoritesFilterButton"
+                  Classes="home-filter"
+                  Width="120"
+                  Click="OnFavoritesFilterClick">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <winui:FontIcon Glyph="&#xE734;" FontSize="16" />
+              <TextBlock Text="{Binding FavoritesLabel}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Border>
+
+      <Grid Grid.Row="2" Margin="36,0,36,36">
+        <StackPanel x:Name="RecentContent" Spacing="12">
+          <TextBlock Classes="home-heading" IsVisible="{Binding HasRecent}" Text="{Binding RecentlyVisitedLabel}" />
+          <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding RecentItems}" ItemTemplate="{StaticResource CardTemplate}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </ScrollViewer>
+          <TextBlock Classes="home-heading" Margin="0,12,0,0" Text="{Binding RecentlyUpdatedLabel}" />
+          <ItemsControl x:Name="UpdatedItemsControl" ItemTemplate="{StaticResource CardTemplate}" ItemsSource="{Binding UpdatedItems}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel x:Name="FavoritesContent" IsVisible="False" Spacing="12">
+          <TextBlock Classes="home-heading" Text="{Binding FavoritesLabel}" />
+          <ItemsControl ItemsSource="{Binding FavoriteItems}" ItemTemplate="{StaticResource CardTemplate}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+          <StackPanel IsVisible="{Binding !HasFavorites}" Margin="24,36" Spacing="8">
+            <winui:FontIcon Glyph="&#xE734;" FontSize="36" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding NoFavoritesLabel}"
+                       Margin="0,8"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding FavoritesDescription}"
+                       MaxWidth="360"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

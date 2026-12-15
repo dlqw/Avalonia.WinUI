@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             x:Class="WinUI.Avalonia.Tests.BoundDataView"
+             x:CompileBindings="False">
+  <Grid RowDefinitions="*,*,Auto">
+    <winui:Chart x:Name="Trends" LegendTitle="Activity">
+      <winui:Chart.Axes>
+        <winui:CategoryAxis GridLines="None" />
+        <winui:LinearAxis Minimum="0" Maximum="100" Spacing="25" />
+      </winui:Chart.Axes>
+      <winui:AreaSeries Title="Usage" XValues="{Binding Labels}" YValues="{Binding Usage}" Stroke="RoyalBlue" />
+      <winui:LineSeries Title="Limit" MarkerShape="Diamond" XValues="{Binding Labels}" YValues="{Binding Limit}" />
+    </winui:Chart>
+    <winui:TableView x:Name="Records" Grid.Row="1" ItemsSource="{Binding Entries}" IsReadOnly="False">
+      <winui:TableView.Columns>
+        <winui:TableViewTextColumn Header="Title" Binding="{Binding Title}" Width="2*" FrozenEdge="Leading" />
+        <winui:TableViewTextColumn Header="Id" Binding="{Binding Id}" Width="*" IsReadOnly="True" />
+      </winui:TableView.Columns>
+    </winui:TableView>
+    <winui:LayoutPanel x:Name="Bar" Grid.Row="2" Padding="8">
+      <winui:LayoutPanel.Layout>
+        <winui:StackLayout Orientation="Horizontal" Spacing="10" />
+      </winui:LayoutPanel.Layout>
+      <Button Width="72" Content="First" />
+      <Button Width="72" Content="Second" />
+    </winui:LayoutPanel>
+  </Grid>
+</UserControl>

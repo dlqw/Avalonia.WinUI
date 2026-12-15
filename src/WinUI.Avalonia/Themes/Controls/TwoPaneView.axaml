@@ -1,0 +1,27 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:TwoPaneView}" TargetType="winui:TwoPaneView">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:TwoPaneView">
+          <Grid x:Name="PART_Layout" Background="{TemplateBinding Background}" ClipToBounds="True">
+            <ContentPresenter x:Name="PART_Pane1"
+                              Content="{TemplateBinding Pane1}"
+                              ContentTemplate="{TemplateBinding Pane1Template}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch" />
+            <ContentPresenter x:Name="PART_Pane2"
+                              Content="{TemplateBinding Pane2}"
+                              ContentTemplate="{TemplateBinding Pane2Template}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

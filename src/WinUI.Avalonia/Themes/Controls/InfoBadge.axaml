@@ -1,0 +1,113 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <winui:FontIconSource x:Key="AttentionInfoBadgeIcon" Glyph="&#xEA38;" FontSize="10" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    <winui:FontIconSource x:Key="InformationalInfoBadgeIcon" Glyph="&#xF13F;" FontSize="10" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    <winui:SymbolIconSource x:Key="SuccessInfoBadgeIcon" Symbol="Accept" FontSize="10" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    <winui:SymbolIconSource x:Key="CautionInfoBadgeIcon" Symbol="Important" FontSize="10" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    <winui:SymbolIconSource x:Key="CriticalInfoBadgeIcon" Symbol="Cancel" FontSize="10" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+    <ControlTheme x:Key="{x:Type winui:InfoBadge}" TargetType="winui:InfoBadge">
+      <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:InfoBadge">
+          <Border x:Name="PART_Root"
+                  Background="{TemplateBinding Background}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="4,0"
+                  MinWidth="16"
+                  Height="16">
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock x:Name="PART_Value"
+                         Foreground="{TemplateBinding Foreground}"
+                         FontSize="11"
+                         FontWeight="SemiBold"
+                         FontFamily="{DynamicResource ContentControlThemeFontFamily}"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         TextAlignment="Center"
+                         LineHeight="16" />
+              <Viewbox x:Name="PART_Icon" IsVisible="False" Width="10" Height="10">
+                <ContentPresenter Content="{Binding TemplateSettings.IconElement, RelativeSource={RelativeSource TemplatedParent}}" />
+              </Viewbox>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="AttentionIconInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="IconSource" Value="{StaticResource AttentionInfoBadgeIcon}" />
+    </ControlTheme>
+    <ControlTheme x:Key="AttentionValueInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="AttentionDotInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="InformationalIconInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSolidNeutralBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="IconSource" Value="{StaticResource InformationalInfoBadgeIcon}" />
+    </ControlTheme>
+    <ControlTheme x:Key="InformationalValueInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSolidNeutralBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="InformationalDotInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSolidNeutralBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="SuccessIconInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="IconSource" Value="{StaticResource SuccessInfoBadgeIcon}" />
+    </ControlTheme>
+    <ControlTheme x:Key="SuccessValueInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="SuccessDotInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CautionIconInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="IconSource" Value="{StaticResource CautionInfoBadgeIcon}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CautionValueInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CautionDotInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CriticalIconInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="IconSource" Value="{StaticResource CriticalInfoBadgeIcon}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CriticalValueInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </ControlTheme>
+    <ControlTheme x:Key="CriticalDotInfoBadgeStyle" TargetType="winui:InfoBadge"
+                  BasedOn="{StaticResource {x:Type winui:InfoBadge}}">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

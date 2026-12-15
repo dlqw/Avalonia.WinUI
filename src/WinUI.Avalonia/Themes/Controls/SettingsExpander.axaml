@@ -1,0 +1,73 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:SettingsExpander}" TargetType="winui:SettingsExpander">
+      <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:SettingsExpander">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="True">
+            <Grid RowDefinitions="Auto,Auto">
+              <Button x:Name="PART_HeaderButton"
+                      Classes="subtle"
+                      Padding="16,12"
+                      MinHeight="64"
+                      CornerRadius="3,3,0,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      VerticalContentAlignment="Center">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                  <ContentControl Grid.Column="0"
+                                  Content="{TemplateBinding Icon}"
+                                  VerticalAlignment="Center"
+                                  IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                    <ContentPresenter Content="{TemplateBinding Header}"
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                      TextWrapping="Wrap" />
+                    <TextBlock Text="{TemplateBinding Description}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                  <winui:FontIcon x:Name="PART_Chevron"
+                                  Grid.Column="2"
+                                  Glyph="&#xE70D;"
+                                  FontSize="12"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  VerticalAlignment="Center"
+                                  RenderTransformOrigin="50%,50%" />
+                </Grid>
+              </Button>
+              <Border Grid.Row="1"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                      BorderThickness="0,1,0,0"
+                      Padding="16"
+                      IsVisible="{TemplateBinding IsExpanded}">
+                <ContentPresenter Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:expanded /template/ winui|FontIcon#PART_Chevron">
+        <Setter Property="RenderTransform">
+          <RotateTransform Angle="180" />
+        </Setter>
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

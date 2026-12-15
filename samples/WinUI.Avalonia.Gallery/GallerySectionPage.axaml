@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             x:Class="WinUI.Avalonia.Gallery.GallerySectionPage">
+  <UserControl.Styles>
+    <Style Selector="Button.section-card">
+      <Setter Property="Width" Value="300" />
+      <Setter Property="Height" Value="96" />
+      <Setter Property="Padding" Value="8" />
+      <Setter Property="Margin" Value="0,0,12,12" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Background" Value="{DynamicResource GalleryCardBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GalleryCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*"
+        Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,20,36,0" Spacing="8">
+      <TextBlock x:Name="PageTitle"
+                 FontSize="28"
+                 FontWeight="SemiBold"
+                 Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+      <TextBlock x:Name="PageDescription"
+                 FontSize="14"
+                 TextWrapping="Wrap"
+                 IsVisible="False"
+                 Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="1"
+                  Margin="36,28,36,36"
+                  HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Hidden"
+                  AllowAutoHide="True">
+      <ItemsControl x:Name="ItemsControl">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Button Classes="section-card" Tag="{Binding Id}" Click="OnCardClick">
+              <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,*" RowSpacing="2">
+                <Image Grid.RowSpan="2"
+                       Width="32"
+                       Height="32"
+                       Margin="8,8,16,0"
+                       VerticalAlignment="Top"
+                       Stretch="Uniform"
+                       Source="{Binding Image}" />
+                <TextBlock Grid.Column="1"
+                           Margin="0,8,0,0"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Text="{Binding Title}"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Bottom"
+                           Foreground="{DynamicResource GalleryTextPrimaryBrush}" />
+                <TextBlock Grid.Row="1"
+                           Grid.Column="1"
+                           FontSize="12"
+                           LineHeight="16"
+                           MaxLines="3"
+                           Text="{Binding Subtitle}"
+                           TextWrapping="Wrap"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+              </Grid>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

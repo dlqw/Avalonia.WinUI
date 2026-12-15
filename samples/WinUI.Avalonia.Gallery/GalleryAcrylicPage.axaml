@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             xmlns:gallery="using:WinUI.Avalonia.Gallery"
+             x:Class="WinUI.Avalonia.Gallery.GalleryAcrylicPage">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Hidden"
+                AllowAutoHide="True"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,24,36,36">
+      <gallery:GalleryPageHeader Title="AcrylicBrush"
+                                 Description="Acrylic Brush might fall back to SolidColorBrush in certain scenarios. The sample uses a blurred element backdrop because Avalonia has no compositor backdrop-sampling brush." />
+
+      <gallery:GalleryControlExample Header="Default in-app acrylic brush.">
+        <gallery:GalleryControlExample.Sample>
+          <Grid Width="400" Height="252">
+            <Grid x:Name="AcrylicBackdropShapes">
+              <Rectangle Width="100" Height="200" Fill="Aqua"
+                         HorizontalAlignment="Left" VerticalAlignment="Top" />
+              <Ellipse Width="152" Height="152" Fill="Magenta"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Rectangle Width="80" Height="100" Fill="Yellow"
+                         HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+            </Grid>
+            <winui:AcrylicSurface x:Name="AcrylicDemo"
+                                  CornerRadius="0"
+                                  BackdropSource="{Binding #AcrylicBackdropShapes}"
+                                  BackdropBlurRadius="64"
+                                  TintColor="White"
+                                  TintOpacity="0.85"
+                                  TintLuminosityOpacity="0.8"
+                                  FallbackColor="White" />
+          </Grid>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<Grid Width="400" Height="252">
+  <Grid x:Name="BackdropShapes">...</Grid>
+  <winui:AcrylicSurface BackdropSource="{Binding #BackdropShapes}"
+                       BackdropBlurRadius="64"
+                       TintColor="White"
+                       TintOpacity="0.85" />
+</Grid>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Custom acrylic in-app brush.">
+        <gallery:GalleryControlExample.Sample>
+          <Grid Width="652" Height="252" ColumnDefinitions="400,252">
+            <Grid Grid.Column="0">
+              <Grid x:Name="CustomAcrylicBackdrop">
+                <Rectangle Width="100" Height="200" Fill="Aqua"
+                           HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <Ellipse Width="152" Height="152" Fill="Magenta"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Rectangle Width="80" Height="100" Fill="Yellow"
+                           HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+              </Grid>
+              <winui:AcrylicSurface x:Name="CustomAcrylic"
+                                    CornerRadius="0"
+                                    BackdropSource="{Binding #CustomAcrylicBackdrop}"
+                                    BackdropBlurRadius="64"
+                                    TintColor="Black"
+                                    TintOpacity="0.8"
+                                    FallbackColor="Green" />
+            </Grid>
+            <StackPanel Grid.Column="1" Width="252" Spacing="8" Margin="24,0,12,0"
+                        VerticalAlignment="Top">
+              <TextBlock Text="Tint opacity" />
+              <Slider x:Name="CustomOpacitySlider" Minimum="0" Maximum="1" Value="0.8"
+                      ValueChanged="OnCustomOpacityChanged" />
+              <TextBlock Text="Tint color" Margin="0,8,0,0" />
+              <winui:ComboBox x:Name="CustomTintComboBox" SelectedIndex="0"
+                              SelectionChanged="OnCustomTintChanged">
+                <x:String>Black</x:String>
+                <x:String>Red</x:String>
+                <x:String>Blue</x:String>
+              </winui:ComboBox>
+              <TextBlock Text="Fallback color" Margin="0,8,0,0" />
+              <winui:ComboBox x:Name="CustomFallbackComboBox" SelectedIndex="0"
+                              SelectionChanged="OnCustomFallbackChanged">
+                <x:String>Green</x:String>
+                <x:String>Yellow</x:String>
+              </winui:ComboBox>
+            </StackPanel>
+          </Grid>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<Rectangle Fill="{ThemeResource CustomAcrylicInAppBrush}" />
+<ResourceDictionary>
+  <media:AcrylicBrush x:Key="CustomAcrylicInAppBrush"
+                      TintColor="Black" TintOpacity="0.8" FallbackColor="Green" />
+</ResourceDictionary>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Luminosity with in-app Acrylic.">
+        <gallery:GalleryControlExample.Sample>
+          <Grid Width="652" Height="252" ColumnDefinitions="400,252">
+            <Grid Grid.Column="0">
+              <Grid x:Name="LuminosityBackdrop">
+                <Rectangle Width="100" Height="200" Fill="Aqua"
+                           HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <Ellipse Width="152" Height="152" Fill="Magenta"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Rectangle Width="80" Height="100" Fill="Yellow"
+                           HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+              </Grid>
+              <winui:AcrylicSurface x:Name="LuminosityAcrylic"
+                                    CornerRadius="0"
+                                    BackdropSource="{Binding #LuminosityBackdrop}"
+                                    BackdropBlurRadius="64"
+                                    TintColor="SkyBlue"
+                                    TintOpacity="0.8"
+                                    TintLuminosityOpacity="0.8"
+                                    FallbackColor="SkyBlue" />
+            </Grid>
+            <StackPanel Grid.Column="1" Width="252" Spacing="8" Margin="24,0,12,0"
+                        VerticalAlignment="Top">
+              <TextBlock Text="Tint opacity" />
+              <Slider x:Name="LuminosityOpacitySlider" Minimum="0" Maximum="1" Value="0.8"
+                      ValueChanged="OnLuminosityOpacityChanged" />
+              <TextBlock Text="Tint luminosity opacity" Margin="0,8,0,0" />
+              <Slider x:Name="LuminosityOnlySlider" Minimum="0" Maximum="1" Value="0.8"
+                      ValueChanged="OnLuminosityOnlyChanged" />
+            </StackPanel>
+          </Grid>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<Rectangle Fill="{ThemeResource CustomAcrylicInAppLuminosity}" />
+<media:AcrylicBrush x:Key="CustomAcrylicInAppLuminosity"
+                    TintColor="SkyBlue" TintOpacity="0.8" TintLuminosityOpacity="0.8" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

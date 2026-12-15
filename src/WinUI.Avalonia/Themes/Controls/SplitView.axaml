@@ -1,0 +1,53 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:SplitView}" TargetType="winui:SplitView">
+      <Setter Property="PaneBackground" Value="{DynamicResource SplitViewPaneBackground}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:SplitView">
+          <Panel Background="{TemplateBinding Background}">
+            <Panel Name="PART_ContentRoot" ClipToBounds="True">
+              <ContentPresenter Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              <Border Name="PART_LightDismissLayer" IsVisible="False" />
+            </Panel>
+            <Border Name="PART_PaneRoot" ClipToBounds="True" IsVisible="False"
+                    Background="{TemplateBinding PaneBackground}" BorderBrush="{TemplateBinding BorderBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+              <ContentPresenter Name="PART_PanePresenter" Content="{TemplateBinding Pane}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+            </Border>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^ /template/ Border#PART_PaneRoot">
+        <Setter Property="BorderThickness" Value="0,0,1,0" />
+      </Style>
+      <Style Selector="^:right /template/ Border#PART_PaneRoot">
+        <Setter Property="BorderThickness" Value="1,0,0,0" />
+      </Style>
+      <Style Selector="^ /template/ Border#PART_LightDismissLayer">
+        <Setter Property="Background" Value="Transparent" />
+      </Style>
+      <Style Selector="^:dim /template/ Border#PART_LightDismissLayer">
+        <Setter Property="Background" Value="{DynamicResource SplitViewLightDismissOverlayBackground}" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+  <Style Selector="SplitView">
+    <Setter Property="Background" Value="{DynamicResource LayerFillColorDefaultBrush}" />
+    <Setter Property="PaneBackground" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
+  </Style>
+  <Style Selector="SplitView /template/ Panel#PART_PaneRoot">
+    <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
+  </Style>
+</Styles>

@@ -1,0 +1,41 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="https://winui.avalonia"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type local:MediaPlayerElement}" TargetType="local:MediaPlayerElement">
+      <Setter Property="Background" Value="#000000" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+      <Setter Property="MinHeight" Value="180" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:MediaPlayerElement">
+          <Grid Background="{TemplateBinding Background}">
+            <local:MediaPlayerPresenter x:Name="PART_VideoFrame"
+                   Stretch="{TemplateBinding Stretch}"
+                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <Image x:Name="PART_Poster"
+                   Source="{TemplateBinding PosterSource}"
+                   Stretch="Uniform"
+                   IsVisible="False" />
+            <Border x:Name="PART_ErrorHost"
+                    Background="#CC000000"
+                    IsVisible="False">
+              <TextBlock x:Name="PART_ErrorText"
+                         MaxWidth="420"
+                         TextAlignment="Center"
+                         TextWrapping="Wrap"
+                         Foreground="#FFFFFF"
+                         FontSize="12" />
+            </Border>
+            <ContentPresenter x:Name="PART_TransportHost"
+                              VerticalAlignment="Stretch"
+                              VerticalContentAlignment="Stretch"
+                              HorizontalContentAlignment="Stretch" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+</Styles>

@@ -1,0 +1,81 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="PipsPagerArrow" TargetType="Button">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Surface" Background="Transparent" CornerRadius="4">
+            <ContentPresenter Content="{TemplateBinding Content}" IsHitTestVisible="False"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Surface">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Surface">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NormalPip" TargetType="Button">
+      <Setter Property="Width" Value="12" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="FontSize" Value="4" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent">
+            <Ellipse Name="Dot" Width="{TemplateBinding FontSize}" Height="{TemplateBinding FontSize}"
+                     IsHitTestVisible="False" Fill="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^.vertical">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="12" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Ellipse#Dot">
+        <Setter Property="Fill" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Ellipse#Dot">
+        <Setter Property="Opacity" Value="0.65" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="SelectedPip" BasedOn="{StaticResource NormalPip}" TargetType="Button">
+      <Setter Property="FontSize" Value="6" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:PipsPager}" TargetType="winui:PipsPager">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FocusAdorner">
+        <Template>
+          <winui:FluentFocusAdorner CornerRadius="8" Offset="-3" />
+        </Template>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Orientation="{TemplateBinding Orientation}" Background="Transparent"
+                      HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Name="PreviousPageButton" Focusable="False" AutomationProperties.Name="Previous page">
+              <winui:FontIcon FontSize="8" IsHitTestVisible="False" />
+            </Button>
+            <StackPanel Name="PART_Pips" Orientation="{TemplateBinding Orientation}" />
+            <Button Name="NextPageButton" Focusable="False" AutomationProperties.Name="Next page">
+              <winui:FontIcon FontSize="8" IsHitTestVisible="False" />
+            </Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

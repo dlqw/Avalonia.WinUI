@@ -1,0 +1,278 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="MinWidth" Value="154" />
+      <Setter Property="winui:ToggleSwitchDragBehavior.IsEnabled" Value="True" />
+      <Setter Property="KnobTransitions">
+        <Transitions>
+          <DoubleTransition Property="Canvas.Left" Easing="CubicEaseOut" Duration="0:0:0.167" />
+        </Transitions>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate TargetType="ToggleSwitch">
+          <Grid Background="{TemplateBinding Background}" RowDefinitions="Auto,Auto,*,Auto">
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,4"
+                        Spacing="2"
+                        IsVisible="{Binding $parent[ToggleSwitch].(winui:FluentHeader.Header), Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter x:Name="PART_HeaderPresenter" Content="{Binding $parent[ToggleSwitch].(winui:FluentHeader.Header)}"
+                                TextWrapping="Wrap" ContentTemplate="{Binding $parent[ToggleSwitch].(winui:FluentHeader.HeaderTemplate)}" />
+            </StackPanel>
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Grid.Row="1"
+                              IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                              VerticalAlignment="Top"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}"
+                              Margin="0,0,0,4">
+                <ContentPresenter.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  </Transitions>
+                </ContentPresenter.Transitions>
+              </ContentPresenter>
+            <Grid Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="10" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="10" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="12" MaxWidth="12" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid x:Name="SwitchAreaGrid"
+                    Grid.RowSpan="3"
+                    Grid.ColumnSpan="3"
+                    Background="Transparent"
+                    Margin="0,5" />
+              <ContentPresenter x:Name="PART_OffContentPresenter"
+                                Grid.RowSpan="3"
+                                Grid.Column="2"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding OffContent}"
+                                ContentTemplate="{TemplateBinding OffContentTemplate}"
+                                Foreground="{TemplateBinding Foreground}" />
+              <ContentPresenter x:Name="PART_OnContentPresenter"
+                                Grid.RowSpan="3"
+                                Grid.Column="2"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding OnContent}"
+                                ContentTemplate="{TemplateBinding OnContentTemplate}"
+                                Foreground="{TemplateBinding Foreground}"
+                                Opacity="0">
+                <ContentPresenter.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  </Transitions>
+                </ContentPresenter.Transitions>
+              </ContentPresenter>
+              <Border x:Name="OuterBorder"
+                      Grid.Row="1"
+                      Width="40"
+                      Height="20"
+                      Background="{DynamicResource ControlAltFillColorSecondaryBrush}"
+                      BorderBrush="{DynamicResource ControlStrongStrokeColorDefaultBrush}"
+                      BorderThickness="1"
+                      CornerRadius="10">
+                <Border.Transitions>
+                  <Transitions>
+                    <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                    <winui:FluentBrushTransition EnsureCompletion="True" Property="BorderBrush" Duration="0:0:0.083" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  </Transitions>
+                </Border.Transitions>
+              </Border>
+              <Border x:Name="SwitchKnobBounds"
+                      Grid.Row="1"
+                      Width="40"
+                      Height="20"
+                      Background="{DynamicResource AccentFillColorDefaultBrush}"
+                      BorderBrush="{DynamicResource AccentFillColorDefaultBrush}"
+                      BorderThickness="1"
+                      CornerRadius="10"
+                      Opacity="0">
+                <Border.Transitions>
+                  <Transitions>
+                    <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                    <winui:FluentBrushTransition EnsureCompletion="True" Property="BorderBrush" Duration="0:0:0.083" />
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  </Transitions>
+                </Border.Transitions>
+              </Border>
+              <Canvas x:Name="PART_SwitchKnob"
+                      Grid.Row="1"
+                      Width="20"
+                      Height="20"
+                      HorizontalAlignment="Left">
+                <Grid x:Name="PART_MovingKnobs" Width="20" Height="20">
+                  <Grid.Transitions>
+                    <Transitions>
+                      <DoubleTransition Property="Canvas.Left" Duration="0:0:0.167"
+                                        Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                    </Transitions>
+                  </Grid.Transitions>
+                  <Border x:Name="SwitchKnobOn"
+                           Width="12"
+                           Height="12"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           CornerRadius="7" Background="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                           Opacity="0">
+                    <Border.Transitions>
+                      <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.083" Easing="CubicEaseOut" />
+                        <DoubleTransition Property="Height" Duration="0:0:0.083" Easing="CubicEaseOut" />
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                          Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                      </Transitions>
+                    </Border.Transitions>
+                  </Border>
+                  <Border x:Name="SwitchKnobOff"
+                           Width="12"
+                           Height="12"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           CornerRadius="7" Background="{DynamicResource TextFillColorSecondaryBrush}">
+                    <Border.Transitions>
+                      <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.083" Easing="CubicEaseOut" />
+                        <DoubleTransition Property="Height" Duration="0:0:0.083" Easing="CubicEaseOut" />
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                          Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                      </Transitions>
+                    </Border.Transitions>
+                  </Border>
+                </Grid>
+              </Canvas>
+            </Grid>
+            <TextBlock x:Name="PART_DescriptionPresenter" Grid.Row="3"
+                       Text="{Binding $parent[ToggleSwitch].(winui:FluentHeader.Description)}"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       IsVisible="{Binding $parent[ToggleSwitch].(winui:FluentHeader.Description), Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter:empty">
+        <Setter Property="Margin" Value="0" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#SwitchKnobOn, ^:pointerover /template/ Border#SwitchKnobOff">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="14" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#SwitchKnobOn, ^:pressed /template/ Border#SwitchKnobOff,
+                       ^:key-pressed /template/ Border#SwitchKnobOn, ^:key-pressed /template/ Border#SwitchKnobOff">
+        <Setter Property="Width" Value="17" />
+        <Setter Property="Height" Value="14" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#SwitchKnobOn, ^:key-pressed /template/ Border#SwitchKnobOn">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,0,3,0" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#SwitchKnobOff, ^:key-pressed /template/ Border#SwitchKnobOff">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Margin" Value="3,0,0,0" />
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#OuterBorder">
+        <Setter Property="Background" Value="{DynamicResource ControlAltFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#OuterBorder">
+        <Setter Property="Background" Value="{DynamicResource ControlAltFillColorQuarternaryBrush}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#OuterBorder">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:checked /template/ Grid#PART_MovingKnobs">
+        <Setter Property="Canvas.Left" Value="20" />
+      </Style>
+      <Style Selector="^:unchecked /template/ Grid#PART_MovingKnobs">
+        <Setter Property="Canvas.Left" Value="0" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#SwitchKnobBounds">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#SwitchKnobOff">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#SwitchKnobOn">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:checked /template/ ContentPresenter#PART_OffContentPresenter">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:checked /template/ ContentPresenter#PART_OnContentPresenter">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:unchecked /template/ Border#OuterBorder">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:unchecked /template/ Border#SwitchKnobBounds">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:unchecked /template/ Border#SwitchKnobOff">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:unchecked /template/ Border#SwitchKnobOn">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:unchecked /template/ ContentPresenter#PART_OffContentPresenter">
+        <Setter Property="Opacity" Value="1" />
+      </Style>
+      <Style Selector="^:unchecked /template/ ContentPresenter#PART_OnContentPresenter">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^:checked:pointerover /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:checked:pressed /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#OuterBorder">
+        <Setter Property="Background" Value="{DynamicResource ControlAltFillColorDisabledBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrongStrokeColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#SwitchKnobOff">
+        <Setter Property="Background" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:checked:disabled /template/ Border#SwitchKnobBounds">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:checked:disabled /template/ Border#SwitchKnobOn">
+        <Setter Property="Background" Value="{DynamicResource TextOnAccentFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:ToggleSwitch}" TargetType="winui:ToggleSwitch"
+                  BasedOn="{StaticResource {x:Type ToggleSwitch}}">
+      <!-- WinUI tracks the whole switch. Do not also start Avalonia's knob-only gesture. -->
+      <Style Selector="^ /template/ Grid#PART_MovingKnobs">
+        <Setter Property="IsHitTestVisible" Value="False" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

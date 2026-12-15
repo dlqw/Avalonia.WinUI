@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:ItemContainer}" TargetType="winui:ItemContainer"
+                  BasedOn="{StaticResource {x:Type winui:ListViewItem}}" />
+    <ControlTheme x:Key="{x:Type winui:ItemsViewItem}" TargetType="winui:ItemsViewItem"
+                  BasedOn="{StaticResource {x:Type winui:ListViewItem}}" />
+    <ControlTheme x:Key="{x:Type winui:ItemsView}" TargetType="winui:ItemsView"
+                  BasedOn="{StaticResource {x:Type winui:ListView}}" />
+  </Styles.Resources>
+</Styles>

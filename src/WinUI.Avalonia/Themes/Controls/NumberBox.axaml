@@ -1,0 +1,83 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:NumberBox}" TargetType="winui:NumberBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="MinHeight" Value="{DynamicResource StandardControlHeight}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:NumberBox">
+          <Grid RowDefinitions="Auto,Auto,Auto">
+            <ContentPresenter Content="{TemplateBinding Header}" Margin="0,0,0,8"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <winui:TextBox Grid.Row="1" x:Name="PART_TextBox" Watermark="{TemplateBinding PlaceholderText}"
+                           InputScope="{TemplateBinding InputScope}"
+                           IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                           TextReadingOrder="{TemplateBinding TextReadingOrder}"
+                           TextAlignment="{TemplateBinding TextAlignment}"
+                           PreventKeyboardDisplayOnProgrammaticFocus="{TemplateBinding PreventKeyboardDisplayOnProgrammaticFocus}"
+                           SelectionHighlightColor="{TemplateBinding SelectionHighlightColor}"
+                           SelectionFlyout="{TemplateBinding SelectionFlyout}"
+                           FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                           FontFamily="{TemplateBinding FontFamily}" Foreground="{TemplateBinding Foreground}"
+                           Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                           BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                           CornerRadius="{TemplateBinding CornerRadius}" VerticalContentAlignment="Stretch">
+              <winui:TextBox.InnerRightContent>
+                <StackPanel x:Name="PART_SpinButtons" Orientation="Horizontal"
+                            VerticalAlignment="Stretch" IsVisible="False" Spacing="4" Margin="3">
+                  <RepeatButton x:Name="PART_UpButton" Classes="subtle"
+                                AutomationProperties.Name="Increase"
+                                Width="32" MinHeight="0" VerticalAlignment="Stretch" Padding="0"
+                                Focusable="False" IsTabStop="False">
+                    <winui:SymbolIcon Symbol="ChevronUp" FontSize="12" />
+                  </RepeatButton>
+                  <RepeatButton x:Name="PART_DownButton" Classes="subtle"
+                                AutomationProperties.Name="Decrease"
+                                Width="32" MinHeight="0" VerticalAlignment="Stretch" Padding="0"
+                                Focusable="False" IsTabStop="False">
+                    <winui:SymbolIcon Symbol="ChevronDown" FontSize="12" />
+                  </RepeatButton>
+                </StackPanel>
+              </winui:TextBox.InnerRightContent>
+            </winui:TextBox>
+            <TextBlock x:Name="PART_DescriptionPresenter" Margin="0,1,0,0" Grid.Row="2" Text="{TemplateBinding Description}" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <Popup Grid.Row="1" x:Name="PART_SpinPopup" Placement="RightEdgeAlignedTop" HorizontalOffset="-21" VerticalOffset="-27"
+                   PlacementTarget="{Binding #PART_TextBox}" IsLightDismissEnabled="False">
+              <Border Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                      BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                      CornerRadius="8" Padding="6">
+                <StackPanel Orientation="Vertical" Spacing="4">
+                  <RepeatButton x:Name="PART_PopupUp" Classes="subtle"
+                                AutomationProperties.Name="Increase"
+                                Width="36" Height="36" MinHeight="0" Padding="0"
+                                Focusable="False" IsTabStop="False">
+                    <winui:SymbolIcon Symbol="ChevronUp" FontSize="16" />
+                  </RepeatButton>
+                  <RepeatButton x:Name="PART_PopupDown" Classes="subtle"
+                                AutomationProperties.Name="Decrease"
+                                Width="36" Height="36" MinHeight="0" Padding="0"
+                                Focusable="False" IsTabStop="False">
+                    <winui:SymbolIcon Symbol="ChevronDown" FontSize="16" />
+                  </RepeatButton>
+                </StackPanel>
+              </Border>
+            </Popup>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

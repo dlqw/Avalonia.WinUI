@@ -1,0 +1,125 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="AutoSuggestItemTheme" TargetType="ListBoxItem"
+                  BasedOn="{StaticResource WinUIListItemTheme}">
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Margin" Value="4,2" />
+      <Setter Property="Padding" Value="12,0" />
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:AutoSuggestBox}" TargetType="winui:AutoSuggestBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="Padding" Value="12,5,68,5" />
+      <Setter Property="MinHeight" Value="32" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AutoSuggestBox">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Row="0"
+                        Margin="0,0,0,8"
+                        Spacing="2"
+                        IsVisible="{Binding $parent[winui:AutoSuggestBox].(winui:FluentHeader.Header), Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ContentPresenter x:Name="PART_HeaderPresenter" Content="{Binding $parent[winui:AutoSuggestBox].(winui:FluentHeader.Header)}"
+                                ContentTemplate="{Binding $parent[winui:AutoSuggestBox].(winui:FluentHeader.HeaderTemplate)}"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                TextWrapping="Wrap" />
+            </StackPanel>
+            <DataValidationErrors Grid.Row="1">
+              <Panel>
+                <TextBox Name="PART_TextBox" Theme="{TemplateBinding TextBoxStyle}"
+                         Watermark="{TemplateBinding Watermark}"
+                         Foreground="{TemplateBinding Foreground}"
+                         Background="{TemplateBinding Background}"
+                         BorderBrush="{TemplateBinding BorderBrush}"
+                         BorderThickness="{TemplateBinding BorderThickness}"
+                         CornerRadius="{TemplateBinding CornerRadius}"
+                         CaretIndex="{TemplateBinding CaretIndex, Mode=TwoWay}"
+                         ClearSelectionOnLostFocus="{TemplateBinding ClearSelectionOnLostFocus}"
+                         Padding="{TemplateBinding Padding}"
+                         MaxLength="{TemplateBinding MaxLength}"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="0,0,2,0">
+                  <Button x:Name="PART_ClearButton"
+                          Classes="subtle"
+                          Width="32"
+                          Height="28"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center"
+                          IsTabStop="False"
+                          Focusable="False"
+                          AutomationProperties.Name="Clear"
+                          IsVisible="{Binding $parent[winui:AutoSuggestBox].Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <winui:SymbolIcon Symbol="Cancel" FontSize="11" />
+                  </Button>
+                  <Button x:Name="PART_QueryButton"
+                          Classes="subtle"
+                          Width="32"
+                          Height="28"
+                          MinHeight="0"
+                          Padding="0"
+                          HorizontalContentAlignment="Center"
+                          VerticalContentAlignment="Center"
+                          IsTabStop="False"
+                          Focusable="False"
+                          AutomationProperties.Name="Search"
+                          IsVisible="{Binding $parent[winui:AutoSuggestBox].QueryIcon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <winui:IconSourceElement Width="16"
+                                             Height="16"
+                                             Source="{TemplateBinding QueryIcon}" />
+                  </Button>
+                </StackPanel>
+                <Popup Name="PART_Popup"
+                       WindowManagerAddShadowHint="True"
+                       MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                       MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                       IsLightDismissEnabled="True"
+                       PlacementTarget="PART_TextBox"
+                       Placement="BottomEdgeAlignedLeft">
+                  <Border Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                          BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                          BorderThickness="1"
+                          CornerRadius="8"
+                          Padding="0,4">
+                    <Grid>
+                      <ListBox Name="PART_SelectingItemsControl"
+                               BorderThickness="0"
+                               Background="Transparent"
+                               IsVisible="{TemplateBinding HasSuggestions}"
+                               ItemTemplate="{TemplateBinding ItemTemplate}"
+                               ItemContainerTheme="{StaticResource AutoSuggestItemTheme}"
+                               ScrollViewer.IsScrollChainingEnabled="False"
+                               MaxHeight="{TemplateBinding MaxDropDownHeight}" />
+                      <TextBlock Text="{TemplateBinding NoResultsText}"
+                                 Margin="12,8,12,10"
+                                 Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                 IsVisible="{Binding !$parent[winui:AutoSuggestBox].HasSuggestions}" />
+                    </Grid>
+                  </Border>
+                </Popup>
+              </Panel>
+            </DataValidationErrors>
+            <TextBlock x:Name="PART_DescriptionPresenter" Margin="0,1,0,0" Grid.Row="2"
+                       Text="{Binding $parent[winui:AutoSuggestBox].(winui:FluentHeader.Description)}"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       IsVisible="{Binding $parent[winui:AutoSuggestBox].(winui:FluentHeader.Description), Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

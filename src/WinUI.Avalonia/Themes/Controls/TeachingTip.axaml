@@ -1,0 +1,95 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:TeachingTip}" TargetType="winui:TeachingTip">
+      <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="IsHitTestVisible" Value="True" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:TeachingTip">
+          <Panel>
+            <Popup x:Name="PART_Popup"
+                   IsLightDismissEnabled="False"
+                   WindowManagerAddShadowHint="False">
+              <Panel Width="336">
+                <!-- Isolate shadow rendering from the content transform at fractional DPI. -->
+                <Border Margin="16" CornerRadius="{TemplateBinding CornerRadius}"
+                        IsHitTestVisible="False" BoxShadow="0 3 10 0 #38000000" />
+                <Border x:Name="PART_Surface"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}"
+                        Margin="16">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                    <ContentPresenter x:Name="PART_Hero"
+                                      Content="{TemplateBinding HeroContent}"
+                                      ContentTemplate="{TemplateBinding HeroContentTemplate}"
+                                      HorizontalContentAlignment="Stretch"
+                                      Margin="0,0,0,12"
+                                      MaxHeight="180"
+                                      ClipToBounds="True"
+                                      IsVisible="{TemplateBinding HeroContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
+                      <ContentPresenter Width="16" Height="16" Margin="0,0,8,0"
+                                        VerticalAlignment="Center"
+                                        Content="{Binding TemplateSettings.IconElement, RelativeSource={RelativeSource TemplatedParent}}"
+                                        IsVisible="{TemplateBinding IconSource, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <ContentPresenter Grid.Column="1"
+                                        Content="{TemplateBinding Title}"
+                                        FontWeight="SemiBold"
+                                        VerticalAlignment="Center"
+                                        TextWrapping="Wrap" />
+                      <Button x:Name="PART_DismissButton" Theme="{TemplateBinding CloseButtonStyle}" Grid.Column="2" Classes="subtle"
+                              Width="40" Height="40" MinHeight="0" MinWidth="0" Padding="0"
+                              Margin="0,-12,-12,-8" VerticalAlignment="Top" AutomationProperties.Name="Close">
+                        <winui:SymbolIcon Symbol="Cancel" FontSize="12" />
+                      </Button>
+                    </Grid>
+                    <TextBlock Grid.Row="2"
+                               Text="{TemplateBinding Subtitle}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               IsVisible="{TemplateBinding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <ContentPresenter Grid.Row="3" Margin="0,8,0,0"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                      TextWrapping="Wrap" />
+                    <Grid Grid.Row="5" ColumnDefinitions="*,*" ColumnSpacing="8">
+                      <Button x:Name="PART_ActionButton" Theme="{TemplateBinding ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,0,0"
+                              Content="{TemplateBinding ActionButtonContent}"
+                              IsVisible="{TemplateBinding ActionButtonContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                      <Button x:Name="PART_CloseButton" Theme="{TemplateBinding CloseButtonStyle}" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0,12,0,0"
+                              Content="{TemplateBinding CloseButtonContent}"
+                              ContentTemplate="{TemplateBinding CloseButtonContentTemplate}"
+                              IsVisible="{TemplateBinding CloseButtonContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </Grid>
+                  </Grid>
+                  </ScrollViewer>
+                </Border>
+                <Border x:Name="PART_Beak" Width="14" Height="14" Margin="9"
+                        IsHitTestVisible="False"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        RenderTransform="rotate(45deg)" />
+              </Panel>
+            </Popup>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+  <Style Selector="winui|TeachingTip /template/ Button /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+</Styles>

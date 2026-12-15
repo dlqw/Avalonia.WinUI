@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             xmlns:gallery="using:WinUI.Avalonia.Gallery"
+             x:Class="WinUI.Avalonia.Gallery.GalleryToggleSwitchPage">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Hidden"
+                AllowAutoHide="True"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,24,36,36">
+      <gallery:GalleryPageHeader Title="ToggleSwitch"
+                                 Description="A ToggleSwitch applies a setting immediately. Drag the thumb or press Space to change the setting. Press Escape during a drag to cancel it." />
+
+      <gallery:GalleryControlExample Header="A simple ToggleSwitch.">
+        <gallery:GalleryControlExample.Sample>
+          <winui:ToggleSwitch AutomationProperties.Name="simple ToggleSwitch" />
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ToggleSwitch AutomationProperties.Name="simple ToggleSwitch" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Use the arrow keys to change the connection.">
+        <gallery:GalleryControlExample.Sample>
+          <winui:ToggleSwitch Header="Wi-Fi" OffContent="Disconnected" OnContent="Connected" IsOn="True" />
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ToggleSwitch Header="Wi-Fi" OffContent="Disconnected"
+                    OnContent="Connected" IsOn="True" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="Start or stop the progress ring.">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <winui:ToggleSwitch x:Name="WorkToggle"
+                                Header="Background sync"
+                                OffContent="Paused"
+                                OnContent="Syncing"
+                                IsOn="True" />
+            <winui:ProgressRing x:Name="WorkProgress"
+                                VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                Width="32"
+                                Height="32"
+                                IsActive="{Binding IsOn, ElementName=WorkToggle}" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<StackPanel Orientation="Horizontal" Spacing="12">
+  <winui:ToggleSwitch x:Name="WorkToggle" Header="Background sync"
+                      OffContent="Paused" OnContent="Syncing" IsOn="True" />
+  <winui:ProgressRing IsActive="{Binding IsOn, ElementName=WorkToggle}"
+                      VerticalAlignment="Bottom" Margin="0,0,0,4" Width="32" Height="32" />
+</StackPanel>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

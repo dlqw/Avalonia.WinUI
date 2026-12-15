@@ -1,0 +1,86 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:InfoBar}" TargetType="winui:InfoBar">
+      <Setter Property="Background" Value="{DynamicResource SystemFillColorAttentionBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="Padding" Value="{DynamicResource InfoBarPadding}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:InfoBar">
+          <Border x:Name="PART_Root"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}"
+                  Opacity="1">
+                <Border.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="CubicEaseOut" />
+                  </Transitions>
+                </Border.Transitions>
+            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" MinHeight="{DynamicResource InfoBarMinHeight}">
+              <Grid x:Name="PART_IconArea" Width="16" Height="16" Margin="0,16,14,0" VerticalAlignment="Top">
+                <winui:FontIcon x:Name="PART_IconBackground" FontSize="16" Glyph="&#xF136;"
+                                Foreground="{DynamicResource SystemFillColorAttentionBrush}" />
+                <winui:FontIcon x:Name="PART_Icon" FontSize="16"
+                                Foreground="{DynamicResource TextFillColorInverseBrush}" />
+                <Viewbox x:Name="PART_IconSource">
+                  <ContentPresenter Content="{Binding TemplateSettings.IconElement, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Viewbox>
+              </Grid>
+              <winui:InfoBarPanel Grid.Column="1" Margin="0,0,16,0" VerticalOrientationPadding="0,14,0,18">
+                <TextBlock x:Name="PART_Title" Text="{TemplateBinding Title}" FontWeight="SemiBold" TextWrapping="Wrap"
+                           winui:InfoBarPanel.HorizontalOrientationMargin="0,14,0,0"
+                           winui:InfoBarPanel.VerticalOrientationMargin="0,14,0,0"
+                           IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock x:Name="PART_Message" Text="{TemplateBinding Message}" TextWrapping="Wrap"
+                           winui:InfoBarPanel.HorizontalOrientationMargin="12,14,0,0"
+                           winui:InfoBarPanel.VerticalOrientationMargin="0,4,0,0"
+                           IsVisible="{TemplateBinding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <ContentPresenter x:Name="PART_Action" Content="{TemplateBinding ActionButton}" HorizontalAlignment="Left"
+                                  winui:InfoBarPanel.HorizontalOrientationMargin="16,8,0,0"
+                                  winui:InfoBarPanel.VerticalOrientationMargin="0,12,0,0"
+                                  IsVisible="{TemplateBinding ActionButton, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </winui:InfoBarPanel>
+              <ContentPresenter Grid.Row="1" Grid.Column="1" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Button x:Name="PART_CloseButton" Grid.Column="2" Theme="{TemplateBinding CloseButtonStyle}"
+                      Classes="subtle" Width="38" Height="38" Padding="0" Margin="5,5,6,5"
+                      VerticalAlignment="Top" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                      IsVisible="{TemplateBinding IsClosable}" AutomationProperties.Name="Close">
+                <winui:SymbolIcon Symbol="Cancel" FontSize="12" />
+              </Button>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:success">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
+      </Style>
+      <Style Selector="^:success /template/ winui|FontIcon#PART_IconBackground">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+      </Style>
+      <Style Selector="^:warning">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}" />
+      </Style>
+      <Style Selector="^:warning /template/ winui|FontIcon#PART_IconBackground">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}" />
+      </Style>
+      <Style Selector="^:error">
+        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}" />
+      </Style>
+      <Style Selector="^:error /template/ winui|FontIcon#PART_IconBackground">
+        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

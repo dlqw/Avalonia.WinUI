@@ -1,0 +1,107 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="SelectorBarItemTheme" TargetType="winui:SelectorBarItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="FocusAdorner">
+        <Template>
+          <winui:FluentFocusAdorner CornerRadius="5" Offset="-2" />
+        </Template>
+      </Setter>
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:SelectorBarItem">
+          <Grid RowDefinitions="*,Auto">
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto,Auto"
+                  Margin="12,10,12,7"
+                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <winui:SymbolIcon Grid.Column="0"
+                                Symbol="{TemplateBinding Icon}"
+                                FontSize="16"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                IsVisible="{TemplateBinding Icon, Converter={x:Static winui:SymbolConverters.IsNotNone}}" />
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Grid.Column="1"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Foreground="{TemplateBinding Foreground}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Grid>
+            <Border x:Name="PART_Pill"
+                    Grid.Row="1"
+                    Width="16"
+                    Height="3"
+                    Margin="0,0,0,5"
+                    CornerRadius="1.5"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}"
+                    Opacity="0"
+                    RenderTransformOrigin="50%,50%"
+                    RenderTransform="scaleX(0.25)">
+              <Border.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                    Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.167"
+                                                 Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                </Transitions>
+              </Border.Transitions>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:selected">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_Pill">
+        <Setter Property="Opacity" Value="1" />
+        <Setter Property="RenderTransform" Value="scaleX(1)" />
+      </Style>
+      <Style Selector="^:selected:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+      <Style Selector="^:disabled /template/ Border#PART_Pill">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:SelectorBar}" TargetType="winui:SelectorBar">
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorTransparentBrush}" />
+      <Setter Property="ItemContainerTheme" Value="{StaticResource SelectorBarItemTheme}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:SelectorBar">
+          <Border BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                  BorderThickness="0,0,0,1">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled"
+                          Background="{TemplateBinding Background}">
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

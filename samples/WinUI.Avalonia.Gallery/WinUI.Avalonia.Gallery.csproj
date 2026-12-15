@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>WinUI.Avalonia.Gallery</RootNamespace>
+    <AssemblyName>WinUI.Avalonia.Gallery</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Headless" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="$(AvaloniaVersion)" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WinUI.Avalonia\WinUI.Avalonia.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Home\*.png" />
+    <AvaloniaResource Include="Assets\ControlImages\*.png" />
+    <None Update="Assets\sample.mp4" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Assets\sample.srt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Assets\ladybug.mp4" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Assets\fishes.mp4" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Include="Assets\poster.png" />
+    <AvaloniaResource Include="Assets\ladybug.png" />
+    <AvaloniaResource Include="Assets\MediaThumbnails\*.jpg" />
+    <AvaloniaResource Include="Assets\cliff.jpg" />
+    <AvaloniaResource Include="Assets\grapes.jpg" />
+    <AvaloniaResource Include="Assets\rainier.jpg" />
+    <AvaloniaResource Include="Assets\sunset.jpg" />
+    <AvaloniaResource Include="Assets\valley.jpg" />
+    <AvaloniaResource Include="Assets\treetops.jpg" />
+    <AvaloniaResource Include="Assets\fan.png" />
+    <AvaloniaResource Include="Assets\Slices.png" />
+    <AvaloniaResource Include="Assets\camera.png" />
+    <AvaloniaResource Include="Assets\Landscape\*.jpg" />
+    <AvaloniaResource Include="Assets\winui-loader.json" />
+    <AvaloniaResource Include="Assets\IconsData.json" />
+    <AvaloniaResource Include="Assets\Geometry.light.png" />
+    <AvaloniaResource Include="Assets\Geometry.dark.png" />
+  </ItemGroup>
+  <!-- The VLC package normally discovers its dynamic Content items in BeforeBuild.
+       A separate publish without a build also needs them before target paths are assigned. -->
+  <Target Name="CollectGalleryPlaybackFiles" BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="CollectVlcFilesToCopyWindows" Condition="'$(NoBuild)' == 'true'" />
+</Project>

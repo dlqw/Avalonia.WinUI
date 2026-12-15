@@ -1,0 +1,52 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:PersonPicture}" TargetType="winui:PersonPicture">
+      <Setter Property="Width" Value="96" />
+      <Setter Property="Height" Value="96" />
+      <Setter Property="Background" Value="{DynamicResource ControlAltFillColorQuarternaryBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:PersonPicture">
+          <Grid>
+            <Border x:Name="PART_Root" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="1000" />
+            <Ellipse x:Name="PART_Image" FlowDirection="LeftToRight"
+                     Fill="{Binding $parent[winui:PersonPicture].TemplateSettings.ActualImageBrush}" />
+            <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock x:Name="PART_Initials" FontSize="40"
+                         Text="{Binding $parent[winui:PersonPicture].TemplateSettings.ActualInitials}"
+                         FontFamily="{TemplateBinding FontFamily}" FontWeight="{TemplateBinding FontWeight}"
+                         Foreground="{TemplateBinding Foreground}" />
+            </Viewbox>
+            <winui:FontIcon x:Name="PART_Placeholder" FontSize="40" IsTextScaleFactorEnabled="False"
+                            FontWeight="{TemplateBinding FontWeight}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Grid x:Name="PART_Badge" HorizontalAlignment="Right" VerticalAlignment="Top"
+                  Margin="0,-4,-4,0" IsVisible="False" IsHitTestVisible="False">
+              <Ellipse Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                       Stroke="Transparent" StrokeThickness="2" />
+              <Ellipse x:Name="PART_BadgeImage" FlowDirection="LeftToRight" />
+              <Viewbox StretchDirection="DownOnly" Margin="2">
+                <TextBlock x:Name="PART_BadgeText" FontWeight="{TemplateBinding FontWeight}"
+                           FontFamily="{TemplateBinding FontFamily}"
+                           Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+              </Viewbox>
+              <winui:FontIcon x:Name="PART_BadgeGlyph" IsTextScaleFactorEnabled="False"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              FontWeight="{TemplateBinding FontWeight}"
+                              Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

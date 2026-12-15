@@ -1,0 +1,14 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Style Selector="winui|InkCanvas">
+    <Setter Property="Background" Value="{DynamicResource LayerFillColorDefaultBrush}" />
+    <Setter Property="DefaultStrokeBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="FocusAdorner">
+      <Template>
+        <winui:FluentFocusAdorner CornerRadius="6" Offset="-2" />
+      </Template>
+    </Setter>
+  </Style>
+</Styles>

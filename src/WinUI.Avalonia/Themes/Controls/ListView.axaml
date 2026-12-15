@@ -1,0 +1,334 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="WinUIListItemTheme" TargetType="ListBoxItem">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="12,0" />
+      <Setter Property="Margin" Value="0,2" />
+      <Setter Property="MinHeight" Value="40" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="PART_Root"
+                  Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  MinHeight="{TemplateBinding MinHeight}">
+            <Border.Transitions>
+              <Transitions>
+                <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                <winui:FluentBrushTransition EnsureCompletion="True" Property="BorderBrush" Duration="0:0:0.083" />
+              </Transitions>
+            </Border.Transitions>
+            <Panel>
+              <Border x:Name="PART_SelectionIndicator"
+                      Width="3"
+                      Height="16"
+                      Margin="-1,0,0,0"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      CornerRadius="2"
+                      Background="{DynamicResource AccentFillColorDefaultBrush}"
+                      Opacity="0"
+                      RenderTransformOrigin="50%,50%"
+                      RenderTransform="scaleY(0.6)">
+                <Border.Transitions>
+                  <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.167"
+                                      Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.167"
+                                                   Easing="{StaticResource ControlFastOutSlowInKeySpline}" />
+                  </Transitions>
+                </Border.Transitions>
+              </Border>
+              <ContentPresenter Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Foreground="{TemplateBinding Foreground}" />
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_SelectionIndicator">
+        <Setter Property="Opacity" Value="1" />
+        <Setter Property="RenderTransform" Value="scaleY(1)" />
+      </Style>
+      <Style Selector="^:selected:pointerover /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem"
+                  BasedOn="{StaticResource WinUIListItemTheme}">
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="MinHeight" Value="36" />
+      <Style Selector="^:selected /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      </Style>
+      <Style Selector="^:selected">
+        <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      </Style>
+      <Style Selector="^:selected:pointerover /template/ Border#PART_Root">
+        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_SelectionIndicator">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="ListBox">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}">
+            <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                          VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                          IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}">
+              <ItemsPresenter Name="PART_ItemsPresenter"
+                              ItemsPanel="{TemplateBinding ItemsPanel}" />
+            </ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:ListViewBase}" TargetType="winui:ListViewBase">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+      <Setter Property="ScrollViewer.IsScrollInertiaEnabled" Value="True" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:ListViewBase">
+          <Border Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  ClipToBounds="{TemplateBinding ClipToBounds}">
+            <Grid RowDefinitions="Auto,*,Auto">
+              <ContentControl Grid.Row="0"
+                              Margin="12,8,12,4"
+                              Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Panel Grid.Row="1">
+              <winui:ScrollView x:Name="PART_ScrollViewer" ContentOrientation="Both"
+                            HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                            VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                            IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                            IsScrollInertiaEnabled="{TemplateBinding (ScrollViewer.IsScrollInertiaEnabled)}"
+                            AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                            BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}">
+                <ItemsPresenter Name="PART_ItemsPresenter"
+                                ItemsPanel="{TemplateBinding ItemsPanel}"
+                                Margin="{TemplateBinding Padding}" />
+              </winui:ScrollView>
+              <Border x:Name="PART_StickyHeader"
+                      Background="{DynamicResource LayerFillColorDefaultBrush}"
+                      Padding="12,12,12,4"
+                      VerticalAlignment="Top"
+                      IsHitTestVisible="False"
+                      IsVisible="False"
+                      RenderTransformOrigin="0,0">
+                <ContentControl x:Name="PART_StickyHeaderContent" />
+              </Border>
+              </Panel>
+              <ContentControl Grid.Row="2"
+                              Margin="12,4,12,8"
+                              Content="{TemplateBinding Footer}"
+                              ContentTemplate="{TemplateBinding FooterTemplate}"
+                              IsVisible="{TemplateBinding Footer, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:ListView}" TargetType="winui:ListView"
+                  BasedOn="{StaticResource {x:Type winui:ListViewBase}}" />
+    <ControlTheme x:Key="{x:Type winui:GridView}" TargetType="winui:GridView"
+                  BasedOn="{StaticResource {x:Type winui:ListView}}" />
+
+    <ControlTheme x:Key="{x:Type winui:ListViewItemPresenter}" TargetType="winui:ListViewItemPresenter">
+      <Setter Property="PointerOverBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="PressedBackground" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      <Setter Property="SelectedBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="SelectedPointerOverBackground" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      <Setter Property="SelectedPressedBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="SelectedDisabledBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="PointerOverForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="SelectedForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="DragBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="DragForeground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="PlaceholderBackground" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="FocusBorderBrush" Value="{DynamicResource FocusStrokeColorOuterBrush}" />
+      <Setter Property="FocusSecondaryBorderBrush" Value="{DynamicResource FocusStrokeColorInnerBrush}" />
+      <Setter Property="CheckBrush" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="CheckHintBrush" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="CheckSelectingBrush" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+      <Setter Property="CheckPressedBrush" Value="{DynamicResource TextOnAccentFillColorSecondaryBrush}" />
+      <Setter Property="CheckDisabledBrush" Value="{DynamicResource TextOnAccentFillColorDisabledBrush}" />
+      <Setter Property="CheckBoxBrush" Value="{DynamicResource ControlAltFillColorSecondaryBrush}" />
+      <Setter Property="CheckBoxPointerOverBrush" Value="{DynamicResource ControlAltFillColorTertiaryBrush}" />
+      <Setter Property="CheckBoxPressedBrush" Value="{DynamicResource ControlAltFillColorQuarternaryBrush}" />
+      <Setter Property="CheckBoxDisabledBrush" Value="{DynamicResource ControlAltFillColorDisabledBrush}" />
+      <Setter Property="CheckBoxSelectedBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="CheckBoxSelectedPointerOverBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      <Setter Property="CheckBoxSelectedPressedBrush" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      <Setter Property="CheckBoxSelectedDisabledBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      <Setter Property="CheckBoxBorderBrush" Value="{DynamicResource ControlStrongStrokeColorDefaultBrush}" />
+      <Setter Property="CheckBoxPointerOverBorderBrush" Value="{DynamicResource ControlStrongStrokeColorDefaultBrush}" />
+      <Setter Property="CheckBoxPressedBorderBrush" Value="{DynamicResource ControlStrongStrokeColorDefaultBrush}" />
+      <Setter Property="CheckBoxDisabledBorderBrush" Value="{DynamicResource ControlStrongStrokeColorDisabledBrush}" />
+      <Setter Property="SelectionIndicatorBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="SelectionIndicatorPointerOverBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="SelectionIndicatorPressedBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="SelectionIndicatorDisabledBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      <Setter Property="SelectedBorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      <Setter Property="SelectedPointerOverBorderBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+      <Setter Property="SelectedPressedBorderBrush" Value="{DynamicResource AccentFillColorTertiaryBrush}" />
+      <Setter Property="SelectedDisabledBorderBrush" Value="{DynamicResource AccentFillColorDisabledBrush}" />
+      <Setter Property="SelectedInnerBorderBrush" Value="{DynamicResource ControlStrokeColorForStrongFillWhenOnImageBrush}" />
+      <Setter Property="PointerOverBorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="PointerOverBackgroundMargin" Value="4,2" />
+      <Setter Property="SelectionIndicatorMode" Value="Overlay" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel x:Name="PART_Surface" Background="Transparent">
+            <Border x:Name="PART_Root" CornerRadius="{TemplateBinding CornerRadius}" IsHitTestVisible="False">
+              <Border.Transitions>
+                <Transitions>
+                  <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                </Transitions>
+              </Border.Transitions>
+            </Border>
+            <Border x:Name="PART_Reveal" IsHitTestVisible="False" IsVisible="False"
+                    Background="{TemplateBinding RevealBackground}" BorderBrush="{TemplateBinding RevealBorderBrush}"
+                    BorderThickness="{TemplateBinding RevealBorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <Border x:Name="PART_SelectionIndicator" Width="3" Height="16" IsHitTestVisible="False" Opacity="0"
+                    HorizontalAlignment="Left" VerticalAlignment="Center"
+                    CornerRadius="{TemplateBinding SelectionIndicatorCornerRadius}">
+              <Border.Transitions>
+                <Transitions>
+                  <DoubleTransition Property="Opacity" Duration="0:0:0.167" />
+                  <DoubleTransition Property="Height" Duration="0:0:0.083" />
+                </Transitions>
+              </Border.Transitions>
+            </Border>
+            <Border x:Name="PART_Outline" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="PART_Inner" IsHitTestVisible="False" CornerRadius="2" BorderThickness="1" />
+            <Border x:Name="PART_CheckBox" IsHitTestVisible="False" Width="20" Height="20"
+                    CornerRadius="{TemplateBinding CheckBoxCornerRadius}" BorderThickness="1">
+              <Border.Transitions>
+                <Transitions>
+                  <winui:FluentBrushTransition EnsureCompletion="True" Property="Background" Duration="0:0:0.083" />
+                  <winui:FluentBrushTransition EnsureCompletion="True" Property="BorderBrush" Duration="0:0:0.083" />
+                </Transitions>
+              </Border.Transitions>
+              <winui:FontIcon x:Name="PART_CheckMark" FontSize="14" Glyph="&#xE73E;"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:GridViewItemPresenter}" TargetType="winui:GridViewItemPresenter"
+                  BasedOn="{StaticResource {x:Type winui:ListViewItemPresenter}}">
+      <Setter Property="CheckMode" Value="Overlay" />
+      <Setter Property="PointerOverBackgroundMargin" Value="0" />
+      <Setter Property="SelectedBorderThickness" Value="3" />
+      <Setter Property="SelectionIndicatorVisualEnabled" Value="False" />
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type winui:ListViewItem}" TargetType="winui:ListViewItem">
+      <Setter Property="MinHeight" Value="{DynamicResource ListViewItemMinHeight}" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ListViewItemCornerRadius}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <winui:ListViewItemPresenter x:Name="PART_ItemPresenter"
+              Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+              CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:GridViewItem}" TargetType="winui:GridViewItem"
+                  BasedOn="{StaticResource {x:Type winui:ListViewItem}}">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Margin" Value="0,0,4,4" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <winui:GridViewItemPresenter x:Name="PART_ItemPresenter"
+              Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}"
+              BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+              CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"
+              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="ListBoxItem.groupHeader">
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="12,12,12,4" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+  </Style>
+</Styles>

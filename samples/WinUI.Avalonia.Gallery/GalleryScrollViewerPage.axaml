@@ -1,0 +1,169 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             xmlns:gallery="using:WinUI.Avalonia.Gallery"
+             x:Class="WinUI.Avalonia.Gallery.GalleryScrollViewerPage">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Hidden"
+                AllowAutoHide="True"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,24,36,36">
+      <gallery:GalleryPageHeader Title="ScrollViewer"
+                                 Description="A ScrollViewer control lets the user scroll and zoom its content. Use the options to change zoom mode, scroll modes and scrollbar visibility. The photo starts at 400%. Choose Fit to see the entire image." />
+
+      <gallery:GalleryControlExample Header="Content inside of a ScrollViewer">
+        <gallery:GalleryControlExample.Sample>
+          <winui:ScrollViewer x:Name="ScrollViewerControl"
+                            Width="400"
+                            Height="266"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            IsTabStop="True"
+                            ZoomMode="Enabled"
+                            HorizontalScrollMode="Enabled"
+                            VerticalScrollMode="Enabled"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Auto"
+                            Loaded="OnScrollViewerLoaded"
+                            ViewChanged="OnViewChanged">
+            <Image HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Stretch="None"
+                   Source="avares://WinUI.Avalonia.Gallery/Assets/cliff.jpg" />
+          </winui:ScrollViewer>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Options>
+          <Grid ColumnDefinitions="Auto,*"
+                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                ColumnSpacing="10"
+                RowSpacing="8"
+                MinWidth="200">
+            <TextBlock Text="Zoom mode" VerticalAlignment="Center" />
+            <winui:ComboBox x:Name="ZoomModeComboBox"
+                            Grid.Column="1"
+                            SelectedIndex="1"
+                            SelectionChanged="OnZoomModeChanged">
+              <x:String>Disabled</x:String>
+              <x:String>Enabled</x:String>
+            </winui:ComboBox>
+
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="4">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBlock Text="Zoom" VerticalAlignment="Center" />
+                <TextBlock x:Name="ZoomValue" Grid.Column="1" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Button x:Name="FitImage" Grid.Column="2" Content="Fit" Click="FitImageToViewer"
+                        Padding="10,2" MinHeight="28" />
+              </Grid>
+              <Slider x:Name="ZoomSlider"
+                      Minimum="0.1"
+                      Maximum="10"
+                      Value="4"
+                      ValueChanged="OnZoomSliderChanged" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="2"
+                       Grid.ColumnSpan="2"
+                       Margin="0,4,0,0"
+                       HorizontalAlignment="Center"
+                       Text="Scroll mode" />
+            <TextBlock Grid.Row="3" Text="Horizontal" VerticalAlignment="Center" />
+            <winui:ComboBox x:Name="HorizontalModeComboBox"
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            SelectedIndex="1"
+                            SelectionChanged="OnHorizontalModeChanged">
+              <x:String>Disabled</x:String>
+              <x:String>Enabled</x:String>
+              <x:String>Auto</x:String>
+            </winui:ComboBox>
+            <TextBlock Grid.Row="4" Text="Vertical" VerticalAlignment="Center" />
+            <winui:ComboBox x:Name="VerticalModeComboBox"
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            SelectedIndex="1"
+                            SelectionChanged="OnVerticalModeChanged">
+              <x:String>Disabled</x:String>
+              <x:String>Enabled</x:String>
+              <x:String>Auto</x:String>
+            </winui:ComboBox>
+
+            <TextBlock Grid.Row="5"
+                       Grid.ColumnSpan="2"
+                       Margin="0,4,0,0"
+                       HorizontalAlignment="Center"
+                       Text="Scrollbar visibility" />
+            <TextBlock Grid.Row="6" Text="Horizontal" VerticalAlignment="Center" />
+            <winui:ComboBox x:Name="HorizontalBarComboBox"
+                            Grid.Row="6"
+                            Grid.Column="1"
+                            SelectedIndex="1"
+                            SelectionChanged="OnHorizontalBarChanged">
+              <x:String>Disabled</x:String>
+              <x:String>Auto</x:String>
+              <x:String>Hidden</x:String>
+              <x:String>Visible</x:String>
+            </winui:ComboBox>
+            <TextBlock Grid.Row="7" Text="Vertical" VerticalAlignment="Center" />
+            <winui:ComboBox x:Name="VerticalBarComboBox"
+                            Grid.Row="7"
+                            Grid.Column="1"
+                            SelectedIndex="1"
+                            SelectionChanged="OnVerticalBarChanged">
+              <x:String>Disabled</x:String>
+              <x:String>Auto</x:String>
+              <x:String>Hidden</x:String>
+              <x:String>Visible</x:String>
+            </winui:ComboBox>
+          </Grid>
+        </gallery:GalleryControlExample.Options>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ScrollViewer Width="400" Height="266"
+                  ZoomMode="Enabled"
+                  HorizontalScrollMode="Enabled"
+                  VerticalScrollMode="Enabled"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+  <Image Source="cliff.jpg" Stretch="None" />
+</winui:ScrollViewer>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+      <gallery:GalleryControlExample x:Name="ScheduleExample" StretchSample="True"
+                                     Header="Keep day and time headers visible while scrolling">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel Spacing="12">
+            <TextBlock Text="Scroll to a later time, or hold Shift while scrolling to move across the week."
+                       TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <winui:ScrollViewer x:Name="Schedule" Height="282" MinZoomFactor="0.8" MaxZoomFactor="2"
+                                HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ScrollViewer Height="282" HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Auto" MinZoomFactor="0.8" MaxZoomFactor="2">
+  <winui:ScrollViewer.TopLeftHeader>
+    <Border Width="80" Height="40"><TextBlock Text="Time" /></Border>
+  </winui:ScrollViewer.TopLeftHeader>
+  <winui:ScrollViewer.TopHeader>
+    <ItemsControl ItemsSource="{Binding Days}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><TextBlock Width="136" Height="40" Text="{Binding}" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </winui:ScrollViewer.TopHeader>
+  <winui:ScrollViewer.LeftHeader>
+    <ItemsControl ItemsSource="{Binding Times}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><TextBlock Width="80" Height="48" Text="{Binding}" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </winui:ScrollViewer.LeftHeader>
+  <Grid Width="952" Height="480" HorizontalAlignment="Left" VerticalAlignment="Top">
+    <!-- Each column is 136 DIPs and each hour is 48 DIPs. -->
+  </Grid>
+</winui:ScrollViewer>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,116 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:ColorPicker}" TargetType="winui:ColorPicker">
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:ColorPicker">
+          <StackPanel x:Name="PART_Root" Margin="0,4,0,16" VerticalAlignment="Top">
+            <StackPanel x:Name="PART_Surface" Orientation="Horizontal" Spacing="12" VerticalAlignment="Top">
+              <winui:ColorSpectrum x:Name="PART_Spectrum"
+                                   Width="256"
+                                   Height="256"
+                                   Shape="{TemplateBinding ColorSpectrumShape}" />
+              <StackPanel x:Name="PART_PreviewBar"
+                          Width="44"
+                          Spacing="0">
+                <Border x:Name="PART_Preview"
+                        Height="256"
+                        CornerRadius="4"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1" />
+                <Border x:Name="PART_Previous"
+                        Height="128"
+                        CornerRadius="4"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="PART_Sliders" Spacing="6" VerticalAlignment="Top">
+              <winui:ColorPickerSlider x:Name="PART_ValueSlider"
+                                 Height="24"
+                                 HorizontalAlignment="Stretch"
+                                 Orientation="Horizontal"
+                                 ColorChannel="Value" />
+              <winui:ColorPickerSlider x:Name="PART_AlphaSlider"
+                                 Height="24"
+                                 HorizontalAlignment="Stretch"
+                                 Orientation="Horizontal"
+                                 ColorChannel="Alpha" />
+            </StackPanel>
+            <StackPanel x:Name="PART_Inputs" Spacing="12" VerticalAlignment="Top">
+              <Button x:Name="PART_MoreButton"
+                      HorizontalAlignment="Left"
+                      IsVisible="False">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="More" VerticalAlignment="Center" />
+                  <winui:FontIcon x:Name="PART_MoreIcon" Glyph="&#xE70D;" FontSize="10" VerticalAlignment="Center" />
+                </StackPanel>
+              </Button>
+              <StackPanel x:Name="PART_Details" Spacing="12">
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto" ColumnSpacing="8">
+                  <winui:ComboBox MinHeight="32.8" x:Name="PART_Model"
+                            HorizontalAlignment="Stretch"
+                            SelectedIndex="0">
+                    <ComboBoxItem Content="RGB" />
+                    <ComboBoxItem Content="HSV" />
+                  </winui:ComboBox>
+                  <winui:TextBox MinHeight="32.8" x:Name="PART_HexInput"
+                           Grid.Column="1"
+                           Width="132"
+                           MinWidth="0"
+                           HorizontalAlignment="Right" />
+                </Grid>
+                <Grid x:Name="PART_Channels"
+                      ColumnDefinitions="120,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="12">
+                  <winui:TextBox MinHeight="32.8" x:Name="PART_Channel1"
+                           Grid.Row="0"
+                           MinWidth="0" />
+                  <TextBlock x:Name="PART_Label1"
+                             Grid.Row="0"
+                             Grid.Column="1"
+                             Text="Red"
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <winui:TextBox MinHeight="32.8" x:Name="PART_Channel2"
+                           Grid.Row="1"
+                           MinWidth="0" />
+                  <TextBlock x:Name="PART_Label2"
+                             Grid.Row="1"
+                             Grid.Column="1"
+                             Text="Green"
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <winui:TextBox MinHeight="32.8" x:Name="PART_Channel3"
+                           Grid.Row="2"
+                           MinWidth="0" />
+                  <TextBlock x:Name="PART_Label3"
+                             Grid.Row="2"
+                             Grid.Column="1"
+                             Text="Blue"
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <winui:TextBox MinHeight="32.8" x:Name="PART_AlphaInput"
+                           Grid.Row="3"
+                           MinWidth="0" />
+                  <TextBlock x:Name="PART_AlphaLabel"
+                             Grid.Row="3"
+                             Grid.Column="1"
+                             Text="Opacity"
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </Grid>
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,39 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:ItemsRepeater}" TargetType="winui:ItemsRepeater">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:ItemsRepeater">
+          <ItemsPresenter Name="PART_ItemsPresenter"
+                          ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:ItemsRepeaterScrollHost}" TargetType="winui:ItemsRepeaterScrollHost">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:ItemsRepeaterScrollHost">
+          <winui:ScrollViewer Name="PART_ScrollViewer"
+                              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                              IsVerticalScrollChainingEnabled="False" IsHorizontalScrollChainingEnabled="False"
+                              ZoomMode="Disabled">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </winui:ScrollViewer>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:explicit">
+        <Setter Property="Template">
+          <ControlTemplate TargetType="winui:ItemsRepeaterScrollHost">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </ControlTemplate>
+        </Setter>
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

@@ -1,0 +1,11 @@
+.codex/
+AGENTS.md
+artifacts/
+/media/*.mp4
+**/__pycache__/
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo

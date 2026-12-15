@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:winui="https://winui.avalonia"
+             xmlns:gallery="using:WinUI.Avalonia.Gallery"
+             x:Class="WinUI.Avalonia.Gallery.GalleryComboBoxPage">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Hidden"
+                AllowAutoHide="True"
+                Background="{DynamicResource GalleryContentBackgroundBrush}">
+    <StackPanel Margin="36,24,36,36">
+      <gallery:GalleryPageHeader Title="ComboBox"
+                                 Description="Use a ComboBox (also known as a drop-down list) to present a list of items that a user can select from. A ComboBox expands to show the list of items. When an item is selected, the list collapses and the selected item is shown in the ComboBox." />
+
+      <gallery:GalleryControlExample Header="A ComboBox with items defined inline and its width set.">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel>
+            <winui:ComboBox x:Name="ColorComboBox"
+                            Width="200"
+                            Header="Colors"
+                            PlaceholderText="Pick a color"
+                            SelectedIndex="0"
+                            SelectionChanged="OnColorChanged">
+              <x:String>Blue</x:String>
+              <x:String>Green</x:String>
+              <x:String>Red</x:String>
+              <x:String>Yellow</x:String>
+            </winui:ComboBox>
+            <Border x:Name="ColorPreview" HorizontalAlignment="Left"
+                    Width="100"
+                    Height="30"
+                    Margin="0,8,0,0"
+                    CornerRadius="4"
+                    Background="Blue" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ComboBox x:Name="Combo1"
+                 Width="200"
+                 Header="Colors"
+                 PlaceholderText="Pick a color"
+                 SelectionChanged="ColorComboBox_SelectionChanged">
+  <x:String>Blue</x:String>
+  <x:String>Green</x:String>
+  <x:String>Red</x:String>
+  <x:String>Yellow</x:String>
+</winui:ComboBox>
+<Rectangle x:Name="Control1Output" Width="100" Height="30" Margin="0,8,0,0" />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="A ComboBox that previews the font as you move through the list.">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel>
+            <winui:ComboBox x:Name="FontComboBox" HorizontalAlignment="Left" SelectionChangedTrigger="Always"
+                            MinWidth="200"
+                            Header="Font"
+                            SelectedIndex="2"
+                            SelectionChanged="OnFontChanged">
+              <x:String>Arial</x:String>
+              <x:String>Consolas</x:String>
+              <x:String>Segoe UI</x:String>
+              <x:String>Times New Roman</x:String>
+            </winui:ComboBox>
+            <TextBlock x:Name="FontOutput"
+                       Margin="0,8,0,0"
+                       FontSize="18"
+                       Text="You can set the font used for this text."
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ComboBox x:Name="Combo2"
+                 MinWidth="200"
+                 Header="Font"
+                 SelectedIndex="2"
+                 SelectionChangedTrigger="Always"
+                 ItemsSource="{Binding Fonts}" />
+<TextBlock x:Name="Control2Output"
+           FontFamily="{Binding SelectedItem, ElementName=Combo2}"
+           Text="You can set the font used for this text." />]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+
+      <gallery:GalleryControlExample Header="An editable ComboBox.">
+        <gallery:GalleryControlExample.Sample>
+          <StackPanel>
+            <winui:ComboBox x:Name="FontSizeComboBox" HorizontalAlignment="Left"
+                            Width="200"
+                            Header="Font Size"
+                            IsEditable="True"
+                            Text="14"
+                            TextSubmitted="OnFontSizeSubmitted">
+              <x:String>8</x:String>
+              <x:String>10</x:String>
+              <x:String>12</x:String>
+              <x:String>14</x:String>
+              <x:String>16</x:String>
+              <x:String>20</x:String>
+              <x:String>24</x:String>
+              <x:String>30</x:String>
+            </winui:ComboBox>
+            <TextBlock x:Name="FontSizeOutput"
+                       Margin="0,8,0,0"
+                       FontSize="14"
+                       Text="You can set the font size used for this text."
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </gallery:GalleryControlExample.Sample>
+        <gallery:GalleryControlExample.Source><![CDATA[<winui:ComboBox x:Name="Combo3"
+                 Width="200"
+                 Header="Font Size"
+                 IsEditable="True"
+                 TextSubmitted="Combo3_TextSubmitted">
+  <x:String>8</x:String>
+  <x:String>10</x:String>
+  <x:String>12</x:String>
+  <x:String>14</x:String>
+  <x:String>16</x:String>
+  <x:String>20</x:String>
+  <x:String>24</x:String>
+  <x:String>30</x:String>
+</winui:ComboBox>]]></gallery:GalleryControlExample.Source>
+      </gallery:GalleryControlExample>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

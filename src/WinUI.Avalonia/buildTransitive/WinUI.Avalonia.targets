@@ -1,0 +1,11 @@
+<Project>
+  <!-- WebView2 brings both desktop adapters into net8.0 projects. Only the Core
+       assembly is needed by the Avalonia host. Keep adapters enabled by the app. -->
+  <Target Name="WinUIAvaloniaSelectWebView2Adapters" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'$(UseWPF)' != 'true' and '%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf' and '%(Reference.Extension)' == '.dll'" />
+      <Reference Remove="@(Reference)" Condition="'$(UseWindowsForms)' != 'true' and '%(Reference.Filename)' == 'Microsoft.Web.WebView2.WinForms' and '%(Reference.Extension)' == '.dll'" />
+    </ItemGroup>
+  </Target>
+</Project>

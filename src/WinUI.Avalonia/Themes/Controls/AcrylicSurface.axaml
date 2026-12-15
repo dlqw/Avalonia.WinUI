@@ -1,0 +1,40 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:AcrylicSurface}" TargetType="winui:AcrylicSurface">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="winui:AcrylicSurface">
+          <Panel>
+            <Border x:Name="PART_BackdropHost"
+                    IsVisible="False"
+                    ClipToBounds="True"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+              <Rectangle x:Name="PART_Backdrop" />
+            </Border>
+            <ExperimentalAcrylicBorder x:Name="PART_Acrylic"
+                                        CornerRadius="{TemplateBinding CornerRadius}"
+                                        Material="{TemplateBinding Material}" />
+            <Border x:Name="PART_Fallback"
+                    Background="{TemplateBinding FallbackColor}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    IsVisible="False" />
+            <Border x:Name="PART_Tint"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    IsVisible="False" />
+            <Border x:Name="PART_Luminosity"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    IsVisible="False"
+                    IsHitTestVisible="False" />
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

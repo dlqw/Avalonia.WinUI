@@ -1,0 +1,143 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type winui:MenuFlyoutItem}" TargetType="winui:MenuFlyoutItem">
+      <Setter Property="MinHeight" Value="{DynamicResource MenuFlyoutItemMinHeight}" />
+      <Setter Property="Padding" Value="15,0" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForeground}" />
+      <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackground}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Background="Transparent">
+            <Border Name="PART_Highlight" Margin="4,2" CornerRadius="4" Background="{TemplateBinding Background}" IsHitTestVisible="False" />
+            <Grid Margin="{TemplateBinding Padding}" IsHitTestVisible="False">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MenuCheck" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MenuIcon" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="MenuGesture" />
+              </Grid.ColumnDefinitions>
+              <Border Name="PART_CheckColumn" IsVisible="False" Width="28">
+                <TextBlock Name="PART_Check" Text="&#xE73E;" FontFamily="{DynamicResource SymbolThemeFontFamily}"
+                           FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="False" />
+              </Border>
+              <Viewbox Name="PART_Icon" Grid.Column="1" Width="16" Height="16" Margin="0,0,12,0" IsVisible="False"
+                       HorizontalAlignment="Left" VerticalAlignment="Center">
+                <ContentPresenter Content="{TemplateBinding Icon}" />
+              </Viewbox>
+              <ContentPresenter Name="PART_Header" Grid.Column="2" Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True"
+                                VerticalAlignment="Center" />
+              <Border Name="PART_Spacing" Grid.Column="3" Width="20" IsVisible="False" />
+              <TextBlock Name="PART_Accelerator" Grid.Column="4" VerticalAlignment="Center" FontSize="12"
+                         Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"
+                         Text="{TemplateBinding AcceleratorText}" />
+              <TextBlock Name="PART_Arrow" Grid.Column="4" IsVisible="False" Text="&#xE974;"
+                         FontFamily="{DynamicResource SymbolThemeFontFamily}" FontSize="12"
+                         HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+            <Grid Name="PART_Split" ColumnDefinitions="*,1,38" Margin="4,2" IsVisible="False">
+              <Button Name="PART_PrimaryButton" Theme="{DynamicResource SubtleButtonStyle}" Focusable="False"
+                      AutomationProperties.Name="{TemplateBinding Text}" MinWidth="0" MinHeight="0" Padding="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+              <Border Grid.Column="1" Margin="0,5" Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+              <Button Name="PART_SecondaryButton" Grid.Column="2" Theme="{DynamicResource SubtleButtonStyle}" Focusable="False"
+                      AutomationProperties.Name="More options" MinWidth="0" MinHeight="0" Padding="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+            <Popup Name="PART_Popup" IsOpen="{Binding IsSubMenuOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}" Placement="RightEdgeAlignedTop"
+                   HorizontalOffset="-4" VerticalOffset="-3" WindowManagerAddShadowHint="False">
+              <Border Name="PART_SubMenu" Grid.IsSharedSizeScope="True" MinWidth="96" CornerRadius="8" BorderThickness="1"
+                      Background="{DynamicResource MenuFlyoutPresenterBackground}"
+                      BorderBrush="{DynamicResource MenuFlyoutPresenterBorderBrush}" Padding="{DynamicResource MenuFlyoutPresenterPadding}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:icon /template/ Viewbox#PART_Icon">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:toggle /template/ Border#PART_CheckColumn, ^:radio /template/ Border#PART_CheckColumn, ^:checkable-submenu /template/ Border#PART_CheckColumn">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:checked /template/ TextBlock#PART_Check, ^:checked-submenu /template/ TextBlock#PART_Check">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:radio /template/ TextBlock#PART_Check, ^:checkable-submenu /template/ TextBlock#PART_Check">
+        <Setter Property="Text" Value="&#xE915;" />
+      </Style>
+      <Style Selector="^:shortcut /template/ Border#PART_Spacing, ^:not(:empty) /template/ Border#PART_Spacing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:shortcut /template/ Border#PART_Spacing">
+        <Setter Property="Width" Value="21" />
+      </Style>
+      <Style Selector="^:shortcut /template/ TextBlock#PART_Accelerator">
+        <Setter Property="Margin" Value="0,9.4,0,7" />
+      </Style>
+      <Style Selector="^:not(:empty) /template/ TextBlock#PART_Arrow">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:selected, ^:pointerover, ^:open">
+        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundPointerOver}" />
+      </Style>
+      <Style Selector="^:pressed">
+        <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackgroundPressed}" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundPressed}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Background" Value="{DynamicResource MenuFlyoutItemBackgroundDisabled}" />
+        <Setter Property="Foreground" Value="{DynamicResource MenuFlyoutItemForegroundDisabled}" />
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type winui:ToggleMenuFlyoutItem}" TargetType="winui:ToggleMenuFlyoutItem"
+                  BasedOn="{StaticResource {x:Type winui:MenuFlyoutItem}}" />
+    <ControlTheme x:Key="{x:Type winui:RadioMenuFlyoutItem}" TargetType="winui:RadioMenuFlyoutItem"
+                  BasedOn="{StaticResource {x:Type winui:MenuFlyoutItem}}" />
+    <ControlTheme x:Key="{x:Type winui:MenuFlyoutSubItem}" TargetType="winui:MenuFlyoutSubItem"
+                  BasedOn="{StaticResource {x:Type winui:MenuFlyoutItem}}" />
+    <ControlTheme x:Key="{x:Type winui:SplitMenuFlyoutItem}" TargetType="winui:SplitMenuFlyoutItem"
+                  BasedOn="{StaticResource {x:Type winui:MenuFlyoutItem}}">
+      <Style Selector="^:split /template/ Grid#PART_Split">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:split /template/ TextBlock#PART_Arrow">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+      <Style Selector="^:split /template/ Border#PART_Spacing">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+  <Style Selector="Menu">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="winui|MenuBar">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="0,4" />
+  </Style>
+  <Style Selector="winui|MenuBarItem">
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+  </Style>
+  <Style Selector="Menu > MenuItem">
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+  </Style>
+</Styles>

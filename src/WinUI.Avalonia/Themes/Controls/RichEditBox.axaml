@@ -1,0 +1,45 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="https://winui.avalonia">
+  <Styles.Resources>
+    <ControlTheme x:Key="{x:Type local:RichEditBox}" TargetType="local:RichEditBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextControlElevationBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+      <Setter Property="Padding" Value="10,5,10,5" />
+      <Setter Property="MinHeight" Value="{DynamicResource StandardControlHeight}" />
+      <Setter Property="Template">
+        <ControlTemplate TargetType="local:RichEditBox">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <ContentPresenter x:Name="PART_HeaderPresenter" Margin="0,0,0,8"
+                              Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              TextWrapping="Wrap"
+                              IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Border x:Name="PART_Editor" Grid.Row="1" IsHitTestVisible="False" />
+            <TextBlock x:Name="PART_DescriptionPresenter" Margin="0,1,0,0" Grid.Row="2" Text="{TemplateBinding Description}"
+                       TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Setter Property="FontFamily" Value="{DynamicResource ContentControlThemeFontFamily}" />
+      <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+      <Setter Property="PlaceholderForeground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="SelectionHighlightColor" Value="{DynamicResource AccentFillColorSelectedTextBackgroundBrush}" />
+      <Setter Property="SelectionHighlightColorWhenNotFocused" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+      <Style Selector="^:pointerover">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+      </Style>
+      <Style Selector="^:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.4" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+</Styles>

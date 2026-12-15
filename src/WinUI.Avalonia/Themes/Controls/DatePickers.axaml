@@ -1,0 +1,96 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://winui.avalonia">
+  <Style Selector="DatePicker">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinWidth" Value="296" />
+    <Setter Property="MaxWidth" Value="456" />
+  </Style>
+  <Style Selector="DatePicker /template/ TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="DatePicker:pointerover /template/ Button#PART_FlyoutButton">
+    <Setter Property="Background" Value="{DynamicResource DatePickerButtonBackgroundPointerOver}" />
+  </Style>
+  <Style Selector="TimePicker">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinWidth" Value="242" />
+    <Setter Property="MaxWidth" Value="456" />
+  </Style>
+  <Style Selector="TimePicker /template/ TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="TimePicker:pointerover /template/ Button#PART_FlyoutButton,
+                   winui|TimePicker:pointerover /template/ Button#PART_FlyoutButton">
+    <Setter Property="Background" Value="{DynamicResource TimePickerButtonBackgroundPointerOver}" />
+  </Style>
+  <Style Selector="winui|TimePicker:pressed /template/ Button#PART_FlyoutButton">
+    <Setter Property="Background" Value="{DynamicResource TimePickerButtonBackgroundPressed}" />
+  </Style>
+  <Style Selector="CalendarDatePicker">
+    <Setter Property="Height" Value="32" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="12,5,32,5" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="MinWidth" Value="200" />
+  </Style>
+  <Style Selector="CalendarDatePicker /template/ Button#PART_Button">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <winui:FontIcon Glyph="&#xE787;"
+                        FontSize="16"
+                        Foreground="{DynamicResource CalendarDatePickerCalendarGlyphForeground}"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="DatePickerPresenter">
+    <Setter Property="Background" Value="{DynamicResource DatePickerFlyoutPresenterBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DatePickerFlyoutPresenterBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="TimePickerPresenter">
+    <Setter Property="Background" Value="{DynamicResource TimePickerFlyoutPresenterBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TimePickerFlyoutPresenterBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="DatePickerPresenter">
+    <Style.Animations>
+      <Animation Duration="0:0:0.167" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="TimePickerPresenter">
+    <Style.Animations>
+      <Animation Duration="0:0:0.167" FillMode="Forward" Easing="CubicEaseOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+</Styles>
