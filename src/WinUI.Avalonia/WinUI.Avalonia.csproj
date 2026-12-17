@@ -5,6 +5,8 @@
     <AssemblyName>WinUI.Avalonia</AssemblyName>
     <PackageId>WinUI.Avalonia</PackageId>
     <Authors>rdququ</Authors>
+    <Copyright>Copyright (c) 2026 rdququ</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>WinUI 3 / Fluent 2 design system, controls and styles for Avalonia.</Description>
     <PackageTags>avalonia;winui;fluent;fluent2;desktop;ui</PackageTags>
@@ -15,6 +17,10 @@
     <None Remove="buildTransitive/WinUI.Avalonia.targets" />
     <None Include="buildTransitive/WinUI.Avalonia.targets" Pack="true" PackagePath="buildTransitive/WinUI.Avalonia.targets" />
     <EmbeddedResource Include="Assets/ne_110m_land.geojson" LogicalName="WinUI.Avalonia.Land" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+    <None Include="../../CONTROL-GUIDE.md" Pack="true" PackagePath="/" />
+    <None Include="../../changelogs/$(Version).md" Pack="true" PackagePath="changelogs/" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />

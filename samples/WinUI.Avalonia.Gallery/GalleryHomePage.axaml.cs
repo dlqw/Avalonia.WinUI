@@ -142,6 +142,7 @@ public partial class GalleryHomePage : UserControl
     public GalleryHomePage(GalleryPreferences preferences)
     {
         InitializeComponent();
+        HeroImage.Source = GalleryAssets.Load("avares://WinUI.Avalonia.Gallery/Assets/Home/GalleryHeaderImage.png");
         DataContext = new GalleryHomeViewModel(preferences);
         SizeChanged += (_, _) => UpdateHeroWidth();
     }

@@ -23,7 +23,7 @@ public class ProgressRing : RangeBase
     static ProgressRing()
     {
         AffectsRender<ProgressRing>(IsActiveProperty, IsIndeterminateProperty, StrokeThicknessProperty,
-            RangeBase.ValueProperty, RangeBase.MinimumProperty, RangeBase.MaximumProperty, ForegroundProperty);
+            RangeBase.ValueProperty, RangeBase.MinimumProperty, RangeBase.MaximumProperty, ForegroundProperty, BackgroundProperty);
         FocusableProperty.OverrideDefaultValue<ProgressRing>(false);
         MinWidthProperty.OverrideDefaultValue<ProgressRing>(24);
         MinHeightProperty.OverrideDefaultValue<ProgressRing>(24);
@@ -118,6 +118,8 @@ public class ProgressRing : RangeBase
 
         if (IsIndeterminate)
         {
+            if (Background is { } background)
+                context.DrawEllipse(null, new Pen(background, thickness), center, radius, radius);
             var sweep = 78 + 52 * Math.Sin(_phase);
             var secondSweep = 78 + 52 * Math.Sin(_phase + Math.PI);
             DrawArc(context, center, radius, _rotation - 90, sweep, pen);
@@ -125,7 +127,7 @@ public class ProgressRing : RangeBase
             return;
         }
 
-        var track = FindBrush("ControlStrongFillColorDefaultBrush", new SolidColorBrush(Color.FromArgb(40, 128, 128, 128)));
+        var track = Background ?? FindBrush("ControlStrongFillColorDefaultBrush", new SolidColorBrush(Color.FromArgb(40, 128, 128, 128)));
         context.DrawEllipse(null, new Pen(track, thickness), center, radius, radius);
         var range = Maximum - Minimum;
         var fraction = range <= 0 ? 0 : Math.Clamp((Value - Minimum) / range, 0, 1);

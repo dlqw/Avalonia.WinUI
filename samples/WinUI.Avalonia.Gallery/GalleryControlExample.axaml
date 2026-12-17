@@ -93,15 +93,21 @@
             BorderThickness="1,0,1,1"
             CornerRadius="0,0,8,8"
             Padding="16">
-      <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                    VerticalScrollBarVisibility="Auto"
-                    MaxHeight="240">
-        <SelectableTextBlock x:Name="SourceCode"
-                   FontFamily="Cascadia Mono,Consolas,monospace"
-                   FontSize="12"
-                   TextWrapping="NoWrap"
-                   Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
-      </ScrollViewer>
+      <ContentControl x:Name="SourceContent" HorizontalContentAlignment="Stretch">
+        <ContentControl.ContentTemplate>
+          <DataTemplate>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          MaxHeight="240">
+              <SelectableTextBlock Text="{Binding}"
+                         FontFamily="Cascadia Mono,Consolas,monospace"
+                         FontSize="12"
+                         TextWrapping="NoWrap"
+                         Foreground="{DynamicResource GalleryTextSecondaryBrush}" />
+            </ScrollViewer>
+          </DataTemplate>
+        </ContentControl.ContentTemplate>
+      </ContentControl>
     </Border>
   </StackPanel>
 </UserControl>

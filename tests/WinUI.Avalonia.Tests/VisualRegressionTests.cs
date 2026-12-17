@@ -98,7 +98,14 @@ public sealed class VisualRegressionTests
                 var foreground = ((ISolidColorBrush)label.Foreground!).Color;
                 var original = ((ISolidColorBrush)presenter.Background!).Color;
                 var center = Center(button, window);
-                var icon = button.GetVisualDescendants().First(v => v is W.IconElement or Image);
+                var icon = button.GetVisualDescendants().First(v => v is W.IconElement or Image or global::Avalonia.Controls.Shapes.Path);
+                if (button.Classes.Contains("home-filter"))
+                {
+                    var path = Assert.IsType<global::Avalonia.Controls.Shapes.Path>(icon);
+                    Assert.Equal(1.25, path.StrokeThickness);
+                    Assert.Equal(foreground, ((ISolidColorBrush)path.Stroke!).Color);
+                    Assert.Equal(FontWeight.SemiBold, label.FontWeight);
+                }
                 var hovered = Color.Parse(selected ? "#45B3ED" :
                     button.Classes.Contains("section-card") ? "#333333" : "#393939");
                 async Task WaitForColor(Color target)

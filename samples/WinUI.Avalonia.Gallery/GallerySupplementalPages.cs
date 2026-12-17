@@ -261,7 +261,7 @@ internal static partial class GallerySupplementalPages
         buttons.Children.Add(reverse);
 
         var copy = Text(
-            "This AnimatedVisualPlayer consumes an animation created using Adobe AfterEffects and translated into Microsoft.UI.Composition objects using Lottie-Windows. Since the CompositionShapes used here are supported on Windows 10 version 17763+, the AnimatedVisualPlayer falls back to an Image when its Source is unavailable.",
+            "This AnimatedVisualPlayer plays a bundled Lottie animation using Skottie. Use the controls below to play, pause, stop or reverse it.",
             14,
             true);
         copy.MaxWidth = 720;
@@ -276,7 +276,13 @@ internal static partial class GallerySupplementalPages
         {
             Header = "Playback of a Lottie animation.",
             Sample = sample,
-            Source = "<AnimatedVisualPlayer AutoPlay=\"False\" />",
+            Source = """
+                <winui:AnimatedVisualPlayer AutoPlay="True" IsLooping="True">
+                  <winui:AnimatedVisualPlayer.Source>
+                    <winui:LottieVisualSource Source="avares://WinUI.Avalonia.Gallery/Assets/winui-loader.json" />
+                  </winui:AnimatedVisualPlayer.Source>
+                </winui:AnimatedVisualPlayer>
+                """,
         };
         return GuidePage(
             "AnimatedVisualPlayer",

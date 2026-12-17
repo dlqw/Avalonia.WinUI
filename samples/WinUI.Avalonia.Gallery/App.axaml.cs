@@ -18,6 +18,7 @@ public partial class App : Application
             var preferences = GalleryPreferences.Load(Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "WinUI.Avalonia.Gallery", "settings.json"));
+            desktop.Exit += (_, _) => preferences.Flush();
             RequestedThemeVariant = preferences.GetTheme();
             desktop.MainWindow = Program.BackdropDemoRequested
                 ? new BackdropDemoWindow(Program.BackdropDemoKind)

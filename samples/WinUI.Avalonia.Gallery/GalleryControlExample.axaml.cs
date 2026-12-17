@@ -127,12 +127,15 @@ public partial class GalleryControlExample : UserControl
         }
     }
 
+    private string _source = string.Empty;
+
     public string Source
     {
-        get => SourceCode.Text ?? string.Empty;
+        get => _source;
         set
         {
-            SourceCode.Text = value;
+            _source = value ?? string.Empty;
+            SourceContent.Content = SourcePanel.IsVisible ? _source : null;
             SourceToggle.IsVisible = !string.IsNullOrWhiteSpace(value);
         }
     }
@@ -228,6 +231,8 @@ public partial class GalleryControlExample : UserControl
 
     private void OnSourceToggleClick(object? sender, RoutedEventArgs e)
     {
+        if (!SourcePanel.IsVisible)
+            SourceContent.Content = Source;
         SourcePanel.IsVisible = !SourcePanel.IsVisible;
         SourceChevron.Glyph = SourcePanel.IsVisible ? "\uE70E" : "\uE70D";
     }

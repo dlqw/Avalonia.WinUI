@@ -392,10 +392,22 @@ internal static partial class GalleryReferenceSamples
         var ring = new WinProgressRing { IsActive = true, Width = 48, Height = 48 };
         var options = new WinToggleSwitch { IsOn = true, Header = "Working" };
         options.IsCheckedChanged += (_, _) => ring.IsActive = options.IsOn;
-        var color = new WinComboBox { Width = 160, PlaceholderText = "Pick a color" };
-        color.Items.Add("Transparent");
-        color.Items.Add("LightGray");
-        color.SelectedIndex = 0;
+        static WinComboBox BackgroundPicker(WinProgressRing target, int selectedIndex = -1)
+        {
+            var picker = new WinComboBox
+            {
+                Width = 160,
+                PlaceholderText = "Pick a color",
+                ItemsSource = new[] { "Transparent", "LightGray", "DodgerBlue", "OrangeRed", "SeaGreen" },
+            };
+            picker.SelectionChanged += (_, _) =>
+            {
+                if (picker.SelectedItem is string name)
+                    target.Background = Brush.Parse(name);
+            };
+            picker.SelectedIndex = selectedIndex;
+            return picker;
+        }
 
         var determinate = new WinProgressRing
         {
@@ -433,8 +445,8 @@ internal static partial class GalleryReferenceSamples
 
         return new[]
         {
-            new GalleryExampleSpec("An indeterminate progress ring.", new Grid { Width = 500, Children = { ring } }, Options: new StackPanel { Spacing = 8, Children = { new TextBlock { Text = "Progress Options", FontSize = 14 }, options, new TextBlock { Text = "Background color", FontSize = 14 }, color } }, Source: "<ProgressRing IsActive=\"True\" />"),
-            new GalleryExampleSpec("A determinate progress ring.", determinateSample, Options: new StackPanel { Spacing = 8, Children = { new TextBlock { Text = "Background color", FontSize = 14 }, new WinComboBox { PlaceholderText = "Pick a color", Width = 160 } } }, Source: "<ProgressRing IsActive=\"True\" IsIndeterminate=\"False\" Value=\"0\" />"),
+            new GalleryExampleSpec("An indeterminate progress ring.", new Grid { Width = 500, Children = { ring } }, Options: new StackPanel { Spacing = 8, Children = { new TextBlock { Text = "Progress Options", FontSize = 14 }, options, new TextBlock { Text = "Background color", FontSize = 14 }, BackgroundPicker(ring, 0) } }, Source: "<ProgressRing IsActive=\"True\" />"),
+            new GalleryExampleSpec("A determinate progress ring.", determinateSample, Options: new StackPanel { Spacing = 8, Children = { new TextBlock { Text = "Background color", FontSize = 14 }, BackgroundPicker(determinate) } }, Source: "<ProgressRing IsActive=\"True\" IsIndeterminate=\"False\" Value=\"0\" />"),
         };
     }
 

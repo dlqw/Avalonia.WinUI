@@ -21,12 +21,11 @@ public sealed class GalleryNavItemModel : INotifyPropertyChanged
     public GalleryNavItemModel(GalleryItemInfo item)
     {
         Item = item;
-        Image = GalleryAssets.LoadControlImage(item);
     }
 
     public GalleryItemInfo Item { get; }
     public string Title => Item.Title;
-    public Bitmap? Image { get; }
+    public Bitmap? Image => GalleryAssets.LoadControlImage(Item);
     public bool IsSelected
     {
         get => _isSelected;
@@ -56,6 +55,18 @@ public sealed class GalleryNavGroupModel : INotifyPropertyChanged
     public string Title => Group.Title;
     public string Icon => Group.Icon;
     public IReadOnlyList<GalleryNavItemModel> Items { get; }
+    private bool _isSelected;
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set
+        {
+            if (_isSelected == value) return;
+            _isSelected = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsSelected)));
+        }
+    }
+
     public bool IsExpanded
     {
         get => _isExpanded;
@@ -263,37 +274,27 @@ public partial class GalleryWindow : Window
 
     private void SelectNavigationItem(string id)
     {
-        ClearSelection();
+        HomeButton.Classes.Remove("selected");
+        SettingsButton.Classes.Remove("selected");
         var target = _groups.FirstOrDefault(group => group.Items.Any(entry => entry.Item.Id == id));
         foreach (var group in _groups)
         {
             foreach (var entry in group.Items)
                 entry.IsSelected = entry.Item.Id == id;
-            if (group != target)
-                group.IsExpanded = false;
+            group.IsSelected = group == target;
+            group.IsExpanded = group.IsSelected;
         }
-        if (target is not null)
-            target.IsExpanded = true;
         Dispatcher.UIThread.Post(BringSelectionIntoView, DispatcherPriority.Loaded);
     }
 
     private void BringSelectionIntoView()
     {
-        var selected = NavigationGroups.GetVisualDescendants()
-            .OfType<Button>()
-            .FirstOrDefault(button => button.Tag is GalleryNavItemModel { IsSelected: true });
-        if (!_wasNarrow || _narrowExpanded) selected?.BringIntoView();
-        foreach (var button in NavigationGroups.GetVisualDescendants().OfType<Button>())
-        {
-            if (button.Tag is not GalleryNavGroupModel group)
-                continue;
-            var groupSelected = group.Items.Any(model => model.IsSelected);
-            if (groupSelected && _wasNarrow && !_narrowExpanded) button.BringIntoView();
-            if (groupSelected && !button.Classes.Contains("selected"))
-                button.Classes.Add("selected");
-            else if (!groupSelected && button.Classes.Contains("selected"))
-                button.Classes.Remove("selected");
-        }
+        var compact = _wasNarrow && !_narrowExpanded;
+        NavigationGroups.GetVisualDescendants().OfType<Button>()
+            .FirstOrDefault(button => compact
+                ? button.Tag is GalleryNavGroupModel { IsSelected: true }
+                : button.Tag is GalleryNavItemModel { IsSelected: true })
+            ?.BringIntoView();
     }
 
     private void ShowSettings()
@@ -307,13 +308,11 @@ public partial class GalleryWindow : Window
 
     private void ClearSelection()
     {
-        foreach (var button in NavigationGroups.GetVisualDescendants().OfType<Button>())
-            if (button.Tag is GalleryNavGroupModel)
-                button.Classes.Remove("selected");
         HomeButton.Classes.Remove("selected");
         SettingsButton.Classes.Remove("selected");
         foreach (var group in _groups)
         {
+            group.IsSelected = false;
             group.IsExpanded = false;
             foreach (var item in group.Items)
                 item.IsSelected = false;
@@ -345,7 +344,12 @@ public partial class GalleryWindow : Window
     private void OnNavigationItemClick(object? sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: GalleryNavItemModel model })
-            ShowItem(model.Item.Id);
+        {
+            if (model.IsSelected)
+                CollapseNarrowPane();
+            else
+                ShowItem(model.Item.Id);
+        }
     }
 
     private void OnSettingsClick(object? sender, RoutedEventArgs e)

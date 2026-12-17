@@ -114,6 +114,76 @@ public sealed class InteractionTests
     }
 
     [AvaloniaFact]
+    public void ProgressRingsHaveIndependentColorMenusAndExpandableSource()
+    {
+        Assert.True(GalleryReferencePageFactory.TryCreate(GalleryCatalog.Find("progressring")!, out var page));
+        var window = new Window { Content = page, Width = 1024, Height = 800 };
+        window.Show();
+        try
+        {
+            var examples = page.GetVisualDescendants().OfType<GalleryControlExample>().ToArray();
+            Assert.Equal(2, examples.Length);
+            var rings = page.GetVisualDescendants().OfType<ProgressRing>().ToArray();
+            var menus = page.GetVisualDescendants().OfType<Controls.ComboBox>().ToArray();
+            Assert.Equal(2, menus.Length);
+            Assert.Equal(2, rings.Length);
+            Assert.Null(rings[1].Background);
+            for (var i = 0; i < menus.Length; i++)
+            {
+                menus[i].IsDropDownOpen = true;
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(menus[i].IsDropDownOpen);
+                Assert.Contains("SeaGreen", menus[i].Items.Cast<string>());
+                menus[i].IsDropDownOpen = false;
+                menus[i].SelectedItem = i == 0 ? "OrangeRed" : "SeaGreen";
+            }
+            Assert.Equal(global::Avalonia.Media.Colors.OrangeRed, ((global::Avalonia.Media.ISolidColorBrush)rings[0].Background!).Color);
+            Assert.Equal(global::Avalonia.Media.Colors.SeaGreen, ((global::Avalonia.Media.ISolidColorBrush)rings[1].Background!).Color);
+            var example = examples[1];
+            Assert.Empty(example.GetVisualDescendants().OfType<SelectableTextBlock>());
+            example.FindControl<Button>("SourceToggle")!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(example.Source, example.GetVisualDescendants().OfType<SelectableTextBlock>().Single().Text);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public void AnimationNavigationReleasesPlaybackAndCanStartAgain()
+    {
+        var window = new GalleryWindow();
+        window.Show();
+        try
+        {
+            var group = window.GetVisualDescendants().OfType<Button>().Single(b =>
+                b.Tag is GalleryNavGroupModel model && model.Group.Id == "guides");
+            group.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            void Navigate(string id)
+            {
+                var button = window.GetVisualDescendants().OfType<Button>().Single(b =>
+                    b.Tag is GalleryNavItemModel model && model.Item.Id == id);
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+                Assert.Equal(id, window.CurrentPage);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                Navigate("animatedvisualplayer");
+                var player = window.GetVisualDescendants().OfType<AnimatedVisualPlayer>().Single();
+                Assert.True(player.IsPlaying, player.Diagnostics);
+                var pending = player.PlayAsync();
+                player.Play();
+                Assert.True(pending.IsCompleted);
+                Navigate("xamlstyles");
+                Assert.False(player.IsPlaying);
+                Assert.False(player.IsAnimatedVisualLoaded);
+            }
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void GalleryFavoritesNavigationAndRecentItemsAgree()
     {
         var window = new GalleryWindow();

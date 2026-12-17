@@ -73,6 +73,9 @@
       <Setter Property="Foreground" Value="{DynamicResource GalleryTextPrimaryBrush}" />
       <Setter Property="FontSize" Value="14" />
     </Style>
+    <Style Selector="Button.home-filter TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
     <Style Selector="Button.home-filter.selected">
       <Setter Property="Background" Value="{DynamicResource GallerySelectorSelectedBackgroundBrush}" />
       <Setter Property="Foreground" Value="{DynamicResource GallerySelectorSelectedForegroundBrush}" />
@@ -105,7 +108,6 @@
       <Grid Grid.Row="0" Height="400" ClipToBounds="True">
         <Border Background="{DynamicResource GalleryHeroBackgroundBrush}" />
         <Image x:Name="HeroImage"
-               Source="avares://WinUI.Avalonia.Gallery/Assets/Home/GalleryHeaderImage.png"
                Width="1180"
                Height="500"
                Margin="0,-100,0,0"
@@ -204,7 +206,10 @@
                   Width="160"
                   Click="OnRecentFilterClick">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <winui:FontIcon Glyph="&#xE823;" FontSize="16" />
+              <Path Width="16" Height="16" VerticalAlignment="Center"
+                    Stroke="{Binding Foreground, ElementName=RecentFilterButton}" StrokeThickness="1.25"
+                    StrokeLineCap="Round" StrokeJoin="Round"
+                    Data="M8,1 A7,7 0 1 1 8,15 A7,7 0 1 1 8,1 Z M8,4 V8 H11" />
               <TextBlock Text="{Binding RecentLabel}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>
@@ -213,7 +218,10 @@
                   Width="120"
                   Click="OnFavoritesFilterClick">
             <StackPanel Orientation="Horizontal" Spacing="8">
-              <winui:FontIcon Glyph="&#xE734;" FontSize="16" />
+              <Path Width="16" Height="16" VerticalAlignment="Center"
+                    Stroke="{Binding Foreground, ElementName=FavoritesFilterButton}" StrokeThickness="1.25"
+                    StrokeLineCap="Round" StrokeJoin="Round"
+                    Data="M8,1 L10.2,5.6 15.3,6.3 11.6,9.9 12.5,15 8,12.6 3.5,15 4.4,9.9 0.7,6.3 5.8,5.6 Z" />
               <TextBlock Text="{Binding FavoritesLabel}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>

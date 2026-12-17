@@ -17,8 +17,8 @@ namespace WinUI.Avalonia.Controls;
 
 /// <summary>
 /// Creates a disposable animated visual for an <see cref="AnimatedVisualPlayer"/>.
-/// Implementations may render through any backend, but must be thread-safe when
-/// the player seeks and renders on the UI thread.
+/// Creation runs on the UI thread. Seek and Render run together on the rendering
+/// thread. Disposal can occur on either thread after the last frame is released.
 /// </summary>
 public interface IAnimatedVisualSource
 {
@@ -69,7 +69,7 @@ public class AnimatedVisualPlayer : Decorator
     private readonly Stopwatch _clock = new();
     private DispatcherTimer? _timer;
     private TaskCompletionSource? _completion;
-    private IAnimatedVisual? _visual;
+    private VisualLease? _visual;
     private TimeSpan _currentTime;
     private TimeSpan _playFrom;
     private TimeSpan _playTo;
@@ -78,7 +78,6 @@ public class AnimatedVisualPlayer : Decorator
     private bool _hasPlayback;
     private TimeSpan _resumeTo;
     private bool _resumeLoop;
-    private long _renderVersion;
 
     static AnimatedVisualPlayer()
     {
@@ -163,8 +162,9 @@ public class AnimatedVisualPlayer : Decorator
         if (change.Property == SourceProperty)
         {
             Pause();
+            if (!_attached) return;
             RecreateVisual();
-            if (_attached && AutoPlay && _visual is not null)
+            if (AutoPlay && _visual is not null)
                 Play();
         }
         else if (change.Property == FallbackContentProperty)
@@ -203,16 +203,7 @@ public class AnimatedVisualPlayer : Decorator
         if (_visual is null || Bounds.Width <= 0 || Bounds.Height <= 0)
             return;
 
-        context.Custom(new LottieDrawOperation(
-            this,
-            new Rect(Bounds.Size),
-            _currentTime,
-            ++_renderVersion));
-    }
-
-    internal bool DrawVisual(ImmediateDrawingContext context, Rect bounds)
-    {
-        return _visual?.Render(context, bounds, Stretch) == true;
+        context.Custom(new LottieDrawOperation(_visual, new Rect(Bounds.Size), _currentTime, Stretch));
     }
 
     public void Play()
@@ -235,7 +226,7 @@ public class AnimatedVisualPlayer : Decorator
         if (_visual is null || _visual.Duration <= TimeSpan.Zero)
             return Task.CompletedTask;
 
-        StopTimer();
+        Pause();
         _playFrom = ClampTime(from);
         _playTo = ClampTime(to);
         if (_playTo == _playFrom)
@@ -245,7 +236,6 @@ public class AnimatedVisualPlayer : Decorator
         _resumeTo = _playTo;
         _resumeLoop = loop;
         _currentTime = _playFrom;
-        _visual.Seek(_currentTime);
         IsPlaying = true;
         _completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         _clock.Restart();
@@ -296,7 +286,6 @@ public class AnimatedVisualPlayer : Decorator
             return;
 
         _currentTime = TimeSpan.FromTicks((long)(_visual.Duration.Ticks * Math.Clamp(progress, 0, 1)));
-        _visual.Seek(_currentTime);
         InvalidateVisual();
     }
 
@@ -306,7 +295,6 @@ public class AnimatedVisualPlayer : Decorator
             return;
 
         _currentTime = ClampTime(time);
-        _visual.Seek(_currentTime);
         InvalidateVisual();
     }
 
@@ -332,7 +320,6 @@ public class AnimatedVisualPlayer : Decorator
             else
             {
                 _currentTime = _playTo;
-                _visual.Seek(_currentTime);
                 InvalidateVisual();
                 StopTimer();
                 IsPlaying = false;
@@ -344,7 +331,6 @@ public class AnimatedVisualPlayer : Decorator
         }
 
         _currentTime = next;
-        _visual.Seek(_currentTime);
         InvalidateVisual();
     }
 
@@ -369,11 +355,11 @@ public class AnimatedVisualPlayer : Decorator
             return;
         }
 
-        _visual = Source.TryCreateAnimatedVisual(this, out var diagnostics);
+        if (Source.TryCreateAnimatedVisual(this, out var diagnostics) is { } visual)
+            _visual = new VisualLease(visual);
         Diagnostics = diagnostics;
         DiagnosticsChanged?.Invoke(this, EventArgs.Empty);
         _currentTime = TimeSpan.Zero;
-        _visual?.Seek(TimeSpan.Zero);
         UpdateFallbackContent();
         InvalidateMeasure();
         InvalidateVisual();
@@ -385,7 +371,7 @@ public class AnimatedVisualPlayer : Decorator
         IsPlaying = false;
         _completion?.TrySetResult();
         _completion = null;
-        _visual?.Dispose();
+        _visual?.Release();
         _visual = null;
     }
 
@@ -408,42 +394,52 @@ public class AnimatedVisualPlayer : Decorator
         return time;
     }
 
+    // A queued frame can outlive its control. Never wait on the compositor during navigation.
+    private sealed class VisualLease(IAnimatedVisual visual)
+    {
+        private int _references = 1;
+        public TimeSpan Duration { get; } = visual.Duration;
+        public Size NaturalSize { get; } = visual.NaturalSize;
+
+        public void Retain() => Interlocked.Increment(ref _references);
+
+        public void Release()
+        {
+            if (Interlocked.Decrement(ref _references) == 0)
+                visual.Dispose();
+        }
+
+        public void Draw(ImmediateDrawingContext context, Rect bounds, TimeSpan time, Stretch stretch)
+        {
+            visual.Seek(time);
+            visual.Render(context, bounds, stretch);
+        }
+    }
+
     private sealed class LottieDrawOperation : ICustomDrawOperation
     {
-        private readonly AnimatedVisualPlayer _owner;
-        private readonly Rect _bounds;
+        private readonly VisualLease _lease;
         private readonly TimeSpan _time;
-        private readonly long _version;
+        private readonly Stretch _stretch;
 
-        public LottieDrawOperation(AnimatedVisualPlayer owner, Rect bounds, TimeSpan time, long version)
+        public LottieDrawOperation(VisualLease lease, Rect bounds, TimeSpan time, Stretch stretch)
         {
-            _owner = owner;
-            _bounds = bounds;
+            lease.Retain();
+            _lease = lease;
+            Bounds = bounds;
             _time = time;
-            _version = version;
+            _stretch = stretch;
         }
 
-        public Rect Bounds => _bounds;
-
+        public Rect Bounds { get; }
         public bool HitTest(Point p) => false;
+        public void Render(ImmediateDrawingContext context) => _lease.Draw(context, Bounds, _time, _stretch);
 
-        public void Render(ImmediateDrawingContext context)
-        {
-            _owner.DrawVisual(context, _bounds);
-        }
+        public bool Equals(ICustomDrawOperation? other) =>
+            other is LottieDrawOperation frame && frame._lease == _lease &&
+            frame.Bounds == Bounds && frame._time == _time && frame._stretch == _stretch;
 
-        public bool Equals(ICustomDrawOperation? other)
-        {
-            return other is LottieDrawOperation otherOperation
-                && ReferenceEquals(otherOperation._owner, _owner)
-                && otherOperation._bounds == _bounds
-                && otherOperation._time == _time
-                && otherOperation._version == _version;
-        }
-
-        public void Dispose()
-        {
-        }
+        public void Dispose() => _lease.Release();
     }
 }
 
