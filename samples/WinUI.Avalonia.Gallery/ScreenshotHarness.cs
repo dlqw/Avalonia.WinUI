@@ -825,6 +825,7 @@ internal static class ScreenshotHarness
         if (frame is null)
             throw new InvalidOperationException($"The renderer returned no frame for {path}.");
 
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         using var stream = File.Create(path);
         frame.Save(stream);
     }

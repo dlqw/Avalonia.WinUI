@@ -1606,8 +1606,10 @@
           <TextBlock Classes="subtitle" Text="SwipeControl" />
           <winui:SwipeControl x:Name="DemoSwipeControl" Height="92">
             <winui:SwipeControl.RightItems>
-              <winui:SwipeItem Text="Archive" Background="#0078D4" />
-              <winui:SwipeItem Text="Delete" Background="#C42B1C" />
+              <winui:SwipeItems>
+                <winui:SwipeItem Text="Archive" Background="#0078D4" />
+                <winui:SwipeItem Text="Delete" Background="#C42B1C" />
+              </winui:SwipeItems>
             </winui:SwipeControl.RightItems>
             <Border Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"

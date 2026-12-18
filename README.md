@@ -6,7 +6,7 @@
   <a href="#运行画廊">运行画廊</a> ·
   <a href="#安装与配置">安装</a> ·
   <a href="CONTROL-GUIDE.md">控件指南</a> ·
-  <a href="changelogs/1.2.0.md">1.2.0 更新记录</a>
+  <a href="changelogs/1.2.1.md">1.2.1 更新记录</a>
 </p>
 
 <picture>
@@ -46,7 +46,7 @@ dotnet run --project samples/WinUI.Avalonia.Gallery -c Release
 
 ## 安装与配置
 
-**WinUI.Avalonia 1.2.0** 面向 **.NET 8**，并且使用了 **Avalonia 11.3.20**。
+**WinUI.Avalonia 1.2.1** 面向 **.NET 8**，并且使用了 **Avalonia 11.3.20**。
 
 ### 安装本地 NuGet 包
 
@@ -60,7 +60,7 @@ dotnet nuget add source "$PWD/artifacts/packages" --name WinUI-Avalonia-Local
 接下来，我们将在 Avalonia 应用的项目目录中安装控件库。
 
 ```powershell
-dotnet add package WinUI.Avalonia --version 1.2.0
+dotnet add package WinUI.Avalonia --version 1.2.1
 ```
 
 ### 加载主题

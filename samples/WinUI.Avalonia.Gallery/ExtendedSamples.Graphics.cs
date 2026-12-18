@@ -30,6 +30,8 @@ internal static partial class ExtendedSamples
         panel.Children.Add(overlay);
         var clock = new Stopwatch();
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1000d / 60) };
+        SKColor[] backgroundColors = [new(12, 17, 52), new(21, 34, 84), new(42, 18, 84)];
+        SKColor[] strokeColors = [new(24, 161, 255), new(85, 246, 245), new(148, 87, 252), new(255, 167, 231)];
         double focus = 0.66;
         void Draw()
         {
@@ -42,10 +44,9 @@ internal static partial class ExtendedSamples
                 var canvas = surface.Canvas;
                 float width = frame.Size.Width, height = frame.Size.Height;
                 using var background = SKShader.CreateLinearGradient(new SKPoint(0, 0), new SKPoint(width, height),
-                    [new SKColor(12, 17, 52), new SKColor(21, 34, 84), new SKColor(42, 18, 84)], null, SKShaderTileMode.Clamp);
+                    backgroundColors, null, SKShaderTileMode.Clamp);
                 using var stroke = SKShader.CreateLinearGradient(new SKPoint(0, height), new SKPoint(width, 0),
-                    [new SKColor(24, 161, 255), new SKColor(85, 246, 245), new SKColor(148, 87, 252), new SKColor(255, 167, 231)],
-                    null, SKShaderTileMode.Clamp);
+                    strokeColors, null, SKShaderTileMode.Clamp);
                 using var paint = new SKPaint { Shader = background, IsAntialias = true };
                 canvas.DrawRect(0, 0, width, height, paint);
                 paint.Shader = stroke;
