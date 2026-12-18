@@ -21,6 +21,9 @@
     <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
     <None Include="../../CONTROL-GUIDE.md" Pack="true" PackagePath="/" />
     <None Include="../../changelogs/$(Version).md" Pack="true" PackagePath="changelogs/" />
+    <None Include="../../assets/readme/controls-light.webp" Pack="true" PackagePath="assets/readme/" />
+    <None Include="../../assets/readme/controls-dark.webp" Pack="true" PackagePath="assets/readme/" />
+    <None Include="../../assets/readme/gallery.png" Pack="true" PackagePath="assets/readme/" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
