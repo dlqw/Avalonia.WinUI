@@ -1,5 +1,9 @@
 .codex/
 AGENTS.md
+/HANDOFF.md
+/plan.md
+/tasklist.md
+/tools/Showcase/
 artifacts/
 /media/*.mp4
 **/__pycache__/
