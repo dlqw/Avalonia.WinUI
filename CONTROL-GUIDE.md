@@ -2,7 +2,7 @@
 
 ## 应用如何显示联系人头像和编辑数字
 
-应用可以把下面的控件放进已经声明了 winui 命名空间的 StackPanel。第一个控件会显示姓名的首字母和消息数量。展开面板会向上打开，并且数字输入框会把连续乘方按从左到右的顺序计算为 64。
+你可以在[加载主题](README.md#加载主题)后，把以下控件放进声明了 `winui` 命名空间的 `StackPanel`。头像会显示姓名首字母和消息数，面板会向上展开。数字输入框会从左到右计算 `2^3^2`，结果为 `64`。
 
 ```xml
   <winui:PersonPicture DisplayName="Amari Rivera" BadgeNumber="103" BadgeText="messages" />
@@ -17,7 +17,7 @@
 
 普通的 Avalonia.Controls.Expander 会使用主题中的展开动画。需要 HeaderTemplateSelector、TemplateSettings 或带类型的展开事件时，应用可以改用 Avalonia.WinUI.Controls.Expander。C# 文件同时引用两个命名空间时需要为同名控件指定别名。
 
-从 1.1.0-preview.25 开始，NumberBox.ValueChanged 的事件参数已经改成了 NumberBoxValueChangedEventArgs。升级后，应用需要重新编译，并且显式声明参数类型的处理程序需要使用新类型读取 OldValue 和 NewValue。控件会按十位有效数字显示默认格式的结果，应用可以通过 Value 读取原始精度的数值。
+`NumberBox.ValueChanged` 会通过 `NumberBoxValueChangedEventArgs` 提供 `OldValue` 和 `NewValue`。默认格式会显示十位有效数字，`Value` 会保留原始精度。
 
 ## 应用如何处理下拉选择和搜索建议
 
@@ -36,7 +36,7 @@
 
 ## 如何保存和恢复页面
 
-应用可以用 `SourcePageType` 指定首页。我们接下来先用 `Navigate` 打开详情页，再把 [Frame 的导航状态](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.frame.getnavigationstate?view=windows-app-sdk-1.8)保存到应用自己的存储中。`HomePage` 和 `DetailPage` 都需要继承 `Avalonia.WinUI.Controls.Page`，并且需要有公开的无参数构造函数。
+`HomePage` 和 `DetailPage` 都需要继承 `Avalonia.WinUI.Controls.Page`，并提供公开的无参数构造函数。示例会用 `SourcePageType` 指定首页，打开详情页，再将 [Frame 的导航状态](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.frame.getnavigationstate?view=windows-app-sdk-1.8)恢复到另一个 `Frame`。
 
 ```csharp
 using W = Avalonia.WinUI.Controls;
@@ -55,7 +55,7 @@ if (restored.CanGoBack) restored.GoBack();
 
 应用只能从受信任的本地存储中恢复状态，因为恢复操作将会创建已加载程序集里的页面实例。应用应当把可保存的参数限制在字符串、布尔值、字符、受支持的数字类型和 Guid 范围内。状态会记录页面类型的全名，所以应用在重命名类型后需要迁移旧记录。应用不能用这项功能保存任意控件实例、动画对象或者页面内部的编辑状态。
 
-页面可以在 `OnNavigatingFrom` 中取消离开。取消后，用户仍然可以再次返回。应用可以通过 [NavigationCacheMode](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.page.navigationcachemode?view=windows-app-sdk-1.8) 选择缓存策略。`Enabled` 会占用缓存名额，`Required` 会保留页面实例，`Disabled` 会在再次访问时创建新实例。图库的[页面切换示例](samples/Avalonia.WinUI.Gallery/GalleryTilePage.cs)已经使用了独立的首页和详情页类型。
+页面可以在 `OnNavigatingFrom` 中取消离开。取消后，用户仍然可以再次返回。应用可以通过 [NavigationCacheMode](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.page.navigationcachemode?view=windows-app-sdk-1.8) 选择缓存策略。`Enabled` 会占用缓存名额，`Required` 会保留页面实例，`Disabled` 会在再次访问时创建新实例。
 
 ## 如何控制换行和间距
 
@@ -93,7 +93,7 @@ if (restored.CanGoBack) restored.GoBack();
 
 应用可以给 `ToolTip` 指定 `PlacementTarget`。此时，`PlacementRect` 会使用该目标的局部坐标。控件打开和关闭后会分别触发 `Opened` 和 `Closed` 事件。应用可以通过 `IsOpen` 绑定来控制显示状态。
 
-从 1.1.0-preview.22 起，默认的颜色选择器会使用 `ColorPickerSlider`。色相会使用角度，其他通道会使用百分比。独立使用的 `ColorSlider` 仍然会使用 0 到 1 的范围。程序如果同时导入了两个控件命名空间，可以通过 C# 类型别名区分 `Slider` 和 `TickPlacement`。
+`ColorPickerSlider` 会用角度表示色相，用百分比表示其他通道。独立使用的 `ColorSlider` 会使用 0 到 1 的范围。C# 代码可以用类型别名区分两个命名空间中的 `Slider` 和 `TickPlacement`。
 
 ## 如何使用开关和密码框
 
@@ -108,11 +108,11 @@ if (restored.CanGoBack) restored.GoBack();
 
 密码框默认使用了 `Peek` 模式。用户在当前焦点内从空框开始输入后，可以按住显示按钮或 Alt + F8 查看内容。控件将会在松开按键或失去焦点时恢复遮罩。预填的内容不会触发这个按钮。应用显式选择 `Visible` 时，控件将会持续显示明文。应用可以使用 `Hidden` 禁止临时显示。
 
-密码框已经将粘贴入口统一到了 `PasteFromClipboard()` 方法。应用可以在 `Paste` 事件中设置 `Handled` 来取消操作。控件已经限制了剪贴板导出、输入法周围文本和自动化值的读取。但是应用代码仍然可以通过 `Password`、`Text` 和更改事件读取明文，所以应用不应把这些值写入日志。
+应用可以调用 `PasteFromClipboard()` 粘贴内容，也可以在 `Paste` 事件中将 `Handled` 设为 `true` 取消粘贴。密码框会限制剪贴板导出、输入法周围文本和自动化值的读取。但是应用仍能通过 `Password`、`Text` 和更改事件读取明文，所以请勿将这些值写入日志。
 
 ## 如何使用多栏文字和文字选区
 
-我们将先通过 `winui:TextBlock` 设置预览的行数上限，再通过 `OverflowContentTarget` 把富文本的剩余内容交给下一栏。下面的示例沿用了上面的命名空间，并且使用了 Avalonia 的 `Run`。应用使用编译绑定时需要为根元素声明数据类型，也可以通过下面的元素名称直接引用下一栏。
+`winui:TextBlock` 的 `MaxLines` 会限制预览行数。富文本超过第一栏的高度时，`OverflowContentTarget` 会把剩余内容交给下一栏。示例通过元素名引用下一栏。使用编译绑定时，根元素需要声明数据类型。
 
 ```xml
 <StackPanel Spacing="12">
@@ -131,11 +131,11 @@ if (restored.CanGoBack) restored.GoBack();
 
 窗口宽度发生变化时，各栏会重新测量同一份文档。应用可以通过 `IsTextTrimmedChanged` 判断预览是否发生了截断，通过 `HasOverflowContent` 判断当前栏是否还有剩余内容。用户拖选文字后，应用可以通过 `SelectedText` 获取选区内容。应用使用 `Select` 方法时需要传入属于同一份文档的两个 `TextPointer`。因为指针偏移还会计入段落和行内元素的边界，所以应用不能直接把它当作字符串的下标。
 
-本版的 `RichTextBlock` 和 `RichTextBlockOverflow` 已经改为继承控件库的 `TextBlock`。旧版使用 `SelectableTextBlock` 强制转换或整数选区的应用需要改用文字指针。应用同时导入两个控件命名空间时，可以通过 `using W = Avalonia.WinUI.Controls;` 区分 `W.TextBlock` 和 `Avalonia.Controls.TextBlock`。
+`RichTextBlock` 和 `RichTextBlockOverflow` 都继承了 `Avalonia.WinUI.Controls.TextBlock`。如果旧代码将它们转换成 `SelectableTextBlock`，或使用整数表示选区，你需要改用 `TextPointer`。同时引用两个控件命名空间时，你可以用 `using W = Avalonia.WinUI.Controls;` 区分 `W.TextBlock` 和 `Avalonia.Controls.TextBlock`。
 
 ## 如何自定义播放栏和富文本框
 
-MediaPlayerElement 已经采用了原生 WinUI 的默认设置。应用需要将 AreTransportControlsEnabled 设为 True 才会显示播放栏。应用可以分别设置按钮的可见性和可用性。窄窗口会将部分命令放进更多菜单。应用设置的 IsCompact 会在窗口缩放时保留。
+`MediaPlayerElement` 默认会隐藏播放栏。应用将 `AreTransportControlsEnabled` 设为 `True` 后，可以分别设置按钮的可见性和可用性。窗口变窄时，部分命令会移入更多菜单，`IsCompact` 设置会保留。
 
 ```xml
 <winui:MediaPlayerElement Source="sample.mp4" AreTransportControlsEnabled="True">
@@ -146,7 +146,7 @@ MediaPlayerElement 已经采用了原生 WinUI 的默认设置。应用需要将
 </winui:MediaPlayerElement>
 ```
 
-应用可以使用 SetMediaPlayer 切换外部播放器，并且需要自行释放传入的实例。传入 null 后，控件会创建一个新的播放器。应用如果直接使用内置播放器，也需要在页面永久关闭时调用 MediaPlayer.Dispose。图库已经在切换页面后释放了两个示例播放器。媒体文件需要本机路径或可访问的媒体地址。用户点击投屏按钮后，LibVLC 才会查找附近的播放设备。
+应用通过 `SetMediaPlayer` 切换外部播放器时，需要自行释放传入的实例。传入 `null` 后，控件会创建新的播放器。使用内置播放器时，应用需要在页面永久关闭时调用 `MediaPlayer.Dispose()`。媒体源可以是本机路径或可访问的地址。用户点击投屏按钮后，LibVLC 才会查找附近的播放设备。
 
 RichEditBox 的 Document 和 TextDocument 会指向同一份文档。用户输入和粘贴时，编辑器会检查 MaxLength。应用通过 Document.SetText 写入文字时，可以使用 TextSetOptions.CheckTextLimit 来启用长度检查。编辑器会在剪贴板中同时写入普通文本和 RTF。应用可以将 ClipboardCopyFormat 设为 PlainText 来限制复制格式。
 
@@ -170,7 +170,7 @@ TabView 会先触发 TabCloseRequested，然后对应的 TabViewItem 会触发 C
 
 ## 如何显示通知和树形数据
 
-InfoBar 的初始状态已经与原生控件保持一致。应用在需要显示消息时，将 IsOpen 设为 true。控件会根据标题、正文和操作按钮的实际尺寸选择横向或纵向布局。关闭时，控件会立即停止接收鼠标输入，并且会在淡出动画结束后释放空间。
+`InfoBar` 默认会隐藏。应用将 `IsOpen` 设为 `true` 后，控件会根据标题、正文和按钮的尺寸选择横向或纵向布局。关闭时，控件会立即停止接收鼠标输入，淡出后再释放空间。
 
 应用可以通过 TreeView 的 RootNodes 添加节点。因为一个节点只能属于一个父项，所以应用需要先从旧集合中移除节点，然后再将它加入新集合。下面的示例已经启用了多选和拖放。
 
@@ -188,13 +188,13 @@ tree.RootNodes.Add(work);
 tree.Expand(work);
 ```
 
-至于需要延迟加载的分支，应用可以将节点的 HasUnrealizedChildren 设为 true。用户展开分支后，应用将在 Expanding 事件中填充 Children，并且会在加载完成后清除该标志。[树形控件的图库示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.Collections.cs)还演示了如何绑定分层数据和选择模板。
+至于需要延迟加载的分支，应用可以将节点的 HasUnrealizedChildren 设为 true。用户展开分支后，应用将在 Expanding 事件中填充 Children，并且会在加载完成后清除该标志。[树形控件的画廊示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.Collections.cs)还演示了如何绑定分层数据和选择模板。
 
 ## 如何使用列表和网格
 
-ListView 和 GridView 已经共用了 ListViewBase 的选择、拖动与加载逻辑。应用将 SelectionMode 设为 Multiple 后，用户可以逐项切换选择状态。Extended 模式会使用 Shift 扩展选择范围，并且会使用 Ctrl 单独切换项目。应用可以通过 SelectedRanges 读取连续的选择区间。应用如果要允许用户在列表内重新排序，就需要同时启用 CanReorderItems 和 AllowDrop，并且提供能修改顺序的数据源。[图库的列表示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.ListActions.cs)还展示了跨列表的拖放操作。
+`ListView` 和 `GridView` 的 `SelectionMode` 设为 `Multiple` 后，用户可以逐项切换选择状态。`Extended` 模式下，`Shift` 会扩展选择范围，`Ctrl` 会切换单项。应用可以通过 `SelectedRanges` 读取连续的选择区间。列表内重新排序需要同时启用 `CanReorderItems` 和 `AllowDrop`，并且使用可修改顺序的数据源。[列表示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.ListActions.cs)还演示了跨列表拖放。
 
-ListView 和 GridView 已经分别采用了 ItemsStackPanel 和 ItemsWrapGrid。我们将列表放进高度有限的区域后，面板就会按可见范围创建项目容器。CacheLength 的单位是视口长度，默认值为 4，设置为 0 后将关闭额外的预取。图库的 ListView 和 GridView 页面已经提供了十万项数据的示例。我们可以跳转到索引 50000 或末项，并且可以查看 FirstVisibleIndex、LastVisibleIndex 和实际的活动容器数量。
+`ListView` 默认使用 `ItemsStackPanel`，`GridView` 默认使用 `ItemsWrapGrid`。限制列表高度后，面板会按可见区域和缓存范围创建容器。`CacheLength` 的单位是视口长度，默认值为 `4`。将它设为 `0` 后，面板会关闭额外的预取。你可以通过 `FirstVisibleIndex` 和 `LastVisibleIndex` 读取可见范围。
 
 ```xml
 <winui:GridView Height="216" ItemsSource="{Binding Photos}">
@@ -207,7 +207,7 @@ ListView 和 GridView 已经分别采用了 ItemsStackPanel 和 ItemsWrapGrid。
 </winui:GridView>
 ```
 
-从 1.1.0-preview.20 起，两个面板已经改为继承 VirtualizingItemsPanel。如果应用曾经将它们强制转换成 Avalonia 的 VirtualizingStackPanel 或 WrapPanel，开发者需要改用相应的 Avalonia.WinUI 面板类型并重新编译。独立声明的 ItemsWrapGrid 默认会按列排列，上面的示例显式设置了横向排列。WinUI 和 Avalonia 的缓存调度时机有所不同，因此应用不应依赖初始化时的固定容器数量。
+`ItemsStackPanel` 和 `ItemsWrapGrid` 都继承了 `VirtualizingItemsPanel`。旧代码如果将它们转换为 Avalonia 的 `VirtualizingStackPanel` 或 `WrapPanel`，需要改用对应的 Avalonia.WinUI 面板类型并重新编译。单独使用的 `ItemsWrapGrid` 默认会按列排列。因为缓存的调度时机会变化，所以应用不应假定初始容器数量固定。
 
 ### 分栏布局和滚动锚点
 
@@ -227,17 +227,17 @@ ListView 和 GridView 已经分别采用了 ItemsStackPanel 和 ItemsWrapGrid。
 </winui:SplitView>
 ```
 
-ItemsRepeaterScrollHost 已经支持显式传入 Avalonia.WinUI 的 ScrollViewer。直接放入 ItemsRepeater 时，宿主也会自动创建滚动视图。HorizontalAnchorRatio 和 VerticalAnchorRatio 分别指定了视口内的水平和垂直锚点位置。应用可以通过 CurrentAnchor 读取当前锚定的项目容器。图库的 ItemsRepeater 示例已经提供了锚点位置选项和当前索引。
+ItemsRepeaterScrollHost 已经支持显式传入 Avalonia.WinUI 的 ScrollViewer。直接放入 ItemsRepeater 时，宿主也会自动创建滚动视图。HorizontalAnchorRatio 和 VerticalAnchorRatio 分别指定了视口内的水平和垂直锚点位置。应用可以通过 CurrentAnchor 读取当前锚定的项目容器。画廊的 ItemsRepeater 示例已经提供了锚点位置选项和当前索引。
 
-从 1.1.0-preview.21 起，UniformGridLayout 将默认根据首项测量单元格的尺寸，行距和列距默认为 0。应用如果要保留原先的默认外观，可以将 MinItemWidth 和 MinItemHeight 分别设置为 160 和 80，将 MinColumnSpacing 和 MinRowSpacing 都设置为 8，并且将 ItemsStretch 设置为 Fill。末行的对齐方式会按照该行实际的项目数量计算。
+`UniformGridLayout` 默认会按首项测量单元格，行距和列距均为 `0`。如果需要沿用旧版布局，你可以将 `MinItemWidth` 设为 `160`，`MinItemHeight` 设为 `80`，`MinColumnSpacing` 和 `MinRowSpacing` 设为 `8`，`ItemsStretch` 设为 `Fill`。末行会按实际项目数对齐。
 
 ItemsRepeater 和 ItemsView 使用 UniformGridLayout 时，会按照可见区域和缓存范围创建项目容器。我们将 ItemsRepeater 放在高度有限的 ItemsRepeaterScrollHost 中，就能让长列表按需创建容器。应用调用 ItemsView.StartBringItemIntoView 时，可以将 BringIntoViewOptions.VerticalAlignmentRatio 设为 0，让目标项目尽量靠近窗口顶部。
 
 ## 如何运行浏览器和地图示例
 
-在 Windows 上，WebView2 会使用已安装的 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。应用的入口线程需要使用 STA，并且应用清单可以参考[图库的清单](samples/Avalonia.WinUI.Gallery/app.manifest)。图库会在用户点击示例中的按钮后打开本地网页。应用在永久关闭浏览器时应当调用 Close。
+在 Windows 上，WebView2 会使用已安装的 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。应用的入口线程需要使用 STA，并且应用清单可以参考[画廊的清单](samples/Avalonia.WinUI.Gallery/app.manifest)。画廊会在用户点击示例中的按钮后打开本地网页。应用在永久关闭浏览器时应当调用 Close。
 
-MapControl 默认会使用随控件库提供的 [Natural Earth 5.1.2 陆地轮廓](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson)。该数据集的比例尺为一亿一千万分之一，Natural Earth 已经将其[放入公有领域](https://www.naturalearthdata.com/about/terms-of-use/)。应用设置 MapServiceToken 后，控件会向 Azure Maps 请求[地图署名](https://learn.microsoft.com/en-us/rest/api/maps/render/get-map-attribution)和[地图图块](https://learn.microsoft.com/en-us/rest/api/maps/render/get-map-tile)。应用可通过 MapServiceErrorOccurred 事件接收服务错误。图库没有内置服务密钥。
+MapControl 默认会使用随控件库提供的 [Natural Earth 5.1.2 陆地轮廓](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson)。该数据集的比例尺为一亿一千万分之一，Natural Earth 已经将其[放入公有领域](https://www.naturalearthdata.com/about/terms-of-use/)。应用设置 MapServiceToken 后，控件会向 Azure Maps 请求[地图署名](https://learn.microsoft.com/en-us/rest/api/maps/render/get-map-attribution)和[地图图块](https://learn.microsoft.com/en-us/rest/api/maps/render/get-map-tile)。应用可通过 MapServiceErrorOccurred 事件接收服务错误。画廊没有内置服务密钥。
 
 ## 如何使用日历和日期选择器
 
@@ -258,11 +258,11 @@ MapControl 默认会使用随控件库提供的 [Natural Earth 5.1.2 陆地轮�
 
 应用可以将 TitleBar.IsDragRegion 附加属性设为 True，让用户从指定元素拖动窗口。应用将它设为 False 后，该元素会保留指针事件。AutoRefreshDragRegions 已经默认开启了。应用关闭这项设置后，可以在动态添加子控件后调用 RecomputeDragRegions。
 
-图库的窗口示例已经接入了 MicaController 和 DesktopAcrylicController。应用可以通过 AddSystemBackdropTarget 关联窗口。应用调用 RemoveSystemBackdropTarget 或释放控制器后，窗口会恢复原有的背景和透明度设置。我们可以通过 SystemBackdrop.GetStatus 读取实际的透明度级别和回退原因。在当前使用的 Windows 桌面合成接口上，AcrylicThin 会回退到标准亚克力材质。
+画廊的窗口示例已经接入了 MicaController 和 DesktopAcrylicController。应用可以通过 AddSystemBackdropTarget 关联窗口。应用调用 RemoveSystemBackdropTarget 或释放控制器后，窗口会恢复原有的背景和透明度设置。我们可以通过 SystemBackdrop.GetStatus 读取实际的透明度级别和回退原因。在当前使用的 Windows 桌面合成接口上，AcrylicThin 会回退到标准亚克力材质。
 
 ## 如何使用浮窗、滚动和图形控件
 
-应用可以将 DatePickerFlyout、TimePickerFlyout、ListPickerFlyout 或 PickerFlyout 绑定到按钮的 Flyout 属性。应用也可以调用 ShowAtAsync。日期、时间和列表选择器会在用户确认后返回所选值，在取消时返回空值。自定义选择器会返回布尔值。自定义内容的编辑状态由应用管理，图库的[时长示例](samples/Avalonia.WinUI.Gallery/ExtendedSamples.PickerFlyouts.cs)已经展示了如何在再次打开时恢复上一次确认的值。
+应用可以将 DatePickerFlyout、TimePickerFlyout、ListPickerFlyout 或 PickerFlyout 绑定到按钮的 Flyout 属性。应用也可以调用 ShowAtAsync。日期、时间和列表选择器会在用户确认后返回所选值，在取消时返回空值。自定义选择器会返回布尔值。自定义内容的编辑状态由应用管理，画廊的[时长示例](samples/Avalonia.WinUI.Gallery/ExtendedSamples.PickerFlyouts.cs)已经展示了如何在再次打开时恢复上一次确认的值。
 
 ScrollView 已经继承了 ScrollPresenter 的滚动和缩放功能。应用可以将固定位置或等距位置添加到 HorizontalSnapPoints、VerticalSnapPoints 和 ZoomSnapPoints。ScrollTo 和 ScrollBy 会使用缩放后的偏移量，并且会返回可与 ScrollCompleted 事件对应的编号。原有的 ScrollToAsync 和 ScrollByAsync 会继续使用 Avalonia 的内容坐标。
 
@@ -281,7 +281,7 @@ SwapChainPanel 和 SwapChainBackgroundPanel 会将应用画面绘制在子控件
 </winui:ScrollViewer>
 ```
 
-`ChangeView(90, 80, 2, true)` 会把视图放大到两倍，并且会按缩放后的逻辑像素设置水平偏移和垂直偏移。我们可以在 `ViewChanged` 事件的 `IsIntermediate` 为假时读取最终位置。因为 Avalonia 也提供了同名类型，所以同时导入两个命名空间的 C# 文件可以用 `using W = Avalonia.WinUI.Controls;` 和 `new W.ScrollViewer()` 指定控件。此次更新已经把 `ScrollMode.Disabled` 和 `ScrollMode.Enabled` 的数值分别调整为 0 和 1。保存了旧枚举数值的应用需要按成员名迁移。
+`ChangeView(90, 80, 2, true)` 会把视图放大到两倍，并且会按缩放后的逻辑像素设置水平偏移和垂直偏移。我们可以在 `ViewChanged` 事件的 `IsIntermediate` 为假时读取最终位置。因为 Avalonia 也提供了同名类型，所以同时导入两个命名空间的 C# 文件可以用 `using W = Avalonia.WinUI.Controls;` 和 `new W.ScrollViewer()` 指定控件。`ScrollMode.Disabled` 和 `ScrollMode.Enabled` 的值分别为 `0` 和 `1`。保存了旧枚举数值的应用需要按成员名迁移。
 
 `TwoPaneView` 已经为横向和纵向排列分别提供了 `TwoPaneViewWideModeConfiguration` 和 `TwoPaneViewTallModeConfiguration`。旧代码给这两个配置赋值时需要换用对应的枚举。控件会先检查宽度是否超过横向阈值，再检查高度是否超过纵向阈值。第一个窗格的默认长度已经改为自动测量。应用若要等分空间，可以将 `Pane1Length` 和 `Pane2Length` 都设为 `*`。
 
@@ -289,7 +289,7 @@ SwapChainPanel 和 SwapChainBackgroundPanel 会将应用画面绘制在子控件
 
 ## 如何选择分组条目
 
-图库的 ItemsRepeater 页面已经提供了分组选择示例。用户按住 Shift 再点击另一个条目时，示例会从锚点开始选择连续的条目。组内只选中一部分条目时，`IsSelected` 会返回空值，复选框会显示短横线。
+画廊的 ItemsRepeater 页面已经提供了分组选择示例。用户按住 Shift 再点击另一个条目时，示例会从锚点开始选择连续的条目。组内只选中一部分条目时，`IsSelected` 会返回空值，复选框会显示短横线。
 
 ```csharp
 var groups = new[] { new[] { "Apple", "Pear" }, new[] { "Carrot", "Peas" } };
@@ -302,7 +302,7 @@ selection.SelectRangeFromAnchorTo(W.IndexPath.CreateFrom(1, 0));
 
 ## 如何为集合变化添加动画
 
-应用将 `ItemsRepeater` 或 `ItemsView` 的 `ItemTransitionProvider` 设置为 `LinedFlowLayoutItemCollectionTransitionProvider` 后，控件会为可见条目播放入场、移动和退场动画。图库的照片示例已经使用 `ObservableCollection.Move` 更新了排序结果，所以控件可以保留移动前的位置。
+应用将 `ItemsRepeater` 或 `ItemsView` 的 `ItemTransitionProvider` 设置为 `LinedFlowLayoutItemCollectionTransitionProvider` 后，控件会为可见条目播放入场、移动和退场动画。应用可以通过 `ObservableCollection.Move` 移动条目，以保留动画的起始位置。
 
 ```xml
 <winui:ItemsRepeater ItemsSource="{Binding Photos}">
@@ -316,7 +316,7 @@ selection.SelectRangeFromAnchorTo(W.IndexPath.CreateFrom(1, 0));
 
 ## 如何检查窗口的渲染方式
 
-在 Windows 11 上，图库主窗口会优先使用低延迟的 DXGI 交换链。当设备不支持这种模式时，Avalonia 会按顺序尝试系统合成、DirectComposition 和重定向表面。用户运行图库时可以传入 `--system-composition` 使用 Avalonia 的默认顺序。独立启动的 `--backdrop-demo` 窗口会使用系统合成。控件库没有更改其他应用的渲染设置。
+在 Windows 11 上，画廊主窗口默认会优先使用低延迟的 DXGI 交换链。你可以传入 `--system-composition` 改用 Avalonia 的默认渲染顺序。`--backdrop-demo` 会单独打开使用系统合成的窗口。这些设置只对画廊生效。
 
 ## 如何控制命令栏的标签和菜单
 
@@ -338,7 +338,7 @@ selection.SelectRangeFromAnchorTo(W.IndexPath.CreateFrom(1, 0));
 </winui:CommandBar>
 ~~~
 
-CommandBarFlyout 的标准模式会直接展开菜单。应用将 ShowMode 设为 Transient 后，浮窗会先显示工具栏。用户选择主命令后，浮窗会保持打开。用户选择没有子菜单的次要命令或者按下 Esc 后，浮窗会关闭。图库中的图片示例可以连续缩放图片，也可以反转图片或者重置缩放比例。
+CommandBarFlyout 的标准模式会直接展开菜单。应用将 ShowMode 设为 Transient 后，浮窗会先显示工具栏。用户选择主命令后，浮窗会保持打开。用户选择没有子菜单的次要命令或者按下 Esc 后，浮窗会关闭。
 
 ## 如何定位浮窗和菜单
 
@@ -365,13 +365,13 @@ static void ShowPreview(Button anchor)
 
 浮窗会按照按钮的本地坐标解释 Position 和 ExclusionRect。应用只设置 ExclusionRect 时，浮窗仍会以按钮边界为准。普通浮窗默认会留在当前窗口内。菜单和浮动命令栏默认会请求独立的弹出窗口。应用可以将 ShouldConstrainToRootBounds 设为 True，让浮窗及其子菜单留在原窗口内。应用可以在 Opened 事件中读取 IsConstrainedToRootBounds，确认平台实际使用的方式。
 
-应用需要直接控制弹出位置时，可以用 winui:Popup 的 PlacementTarget 和 DesiredPlacement 指定目标与方向。当空间不足导致方向翻转时，ActualPlacementChanged 事件会通知应用读取 ActualPlacement。[图库中的示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.Overlays.cs)已经提供了两个偏移量和全部定位选项。
+应用需要直接控制弹出位置时，可以用 winui:Popup 的 PlacementTarget 和 DesiredPlacement 指定目标与方向。当空间不足导致方向翻转时，ActualPlacementChanged 事件会通知应用读取 ActualPlacement。[画廊中的示例](samples/Avalonia.WinUI.Gallery/GalleryReferenceSamples.Overlays.cs)已经提供了两个偏移量和全部定位选项。
 
 桌面应用默认会保持静音。应用将 Avalonia.WinUI.ElementSoundPlayer.State 设为 On 后，Windows 将按浮窗的 ElementSoundMode 播放本库生成的短音。应用也可以设置 AudioOutput 来接收双声道 WAV 数据，其他平台需要通过这个回调接入本机的播放器。
 
 ## 如何设置分页和翻页
 
-PagerControl 的页码从 1 开始显示，SelectedPageIndex 则从 0 开始计数。DisplayMode 的默认值已经改成了 Auto。当总页数小于 10 时，控件会显示下拉列表。当总页数达到 10 或者应用用 −1 表示总页数未知时，控件会显示输入框。需要页码按钮的应用可以显式选择 ButtonPanel。
+PagerControl 的页码从 1 开始显示，SelectedPageIndex 则从 0 开始计数。`DisplayMode` 默认为 `Auto`。当总页数小于 10 时，控件会显示下拉列表。当总页数达到 10 或者应用用 −1 表示总页数未知时，控件会显示输入框。需要页码按钮的应用可以显式选择 ButtonPanel。
 
 ~~~xml
 <winui:PagerControl NumberOfPages="25" SelectedPageIndex="11" DisplayMode="ButtonPanel" />
@@ -381,4 +381,24 @@ PagerControl 的页码从 1 开始显示，SelectedPageIndex 则从 0 开始计�
 <winui:FlipView x:Name="Photos" ItemsSource="{Binding Photos}" />
 ~~~
 
-PipsPager 会在鼠标悬停时显示箭头，并且会为隐藏的箭头保留位置。Pivot 的 IsLocked 属性会限制用户切换选项卡，应用仍然可以通过 SelectedIndex 切换页面。图库的 Pivot 示例已经演示了邮件筛选和月份循环切换。
+PipsPager 会在鼠标悬停时显示箭头，并且会为隐藏的箭头保留位置。Pivot 的 IsLocked 属性会限制用户切换选项卡，应用仍然可以通过 SelectedIndex 切换页面。
+
+## 迁移现有应用
+
+如果应用引用了 `WinUI.Avalonia` 1.x，你需要先[配置本地 NuGet 包源](README.md#安装本地-nuget-包)，然后在应用的项目目录中替换包引用。
+
+```powershell
+dotnet remove package WinUI.Avalonia
+dotnet add package Avalonia.WinUI --version 2.0.0
+```
+
+你只需修改项目中用到的引用，然后重新编译。原有的 `winui` 前缀和控件名称可以继续使用。
+
+| 引用位置 | 1.x | 2.0 |
+| --- | --- | --- |
+| 程序集和根命名空间 | `WinUI.Avalonia` | `Avalonia.WinUI` |
+| C# 控件别名 | `using W = WinUI.Avalonia.Controls;` | `using W = Avalonia.WinUI.Controls;` |
+| AXAML 命名空间 | `https://winui.avalonia` | `https://avalonia.winui` |
+| 程序集资源 | `avares://WinUI.Avalonia/` | `avares://Avalonia.WinUI/` |
+| 项目引用 | `src/WinUI.Avalonia/WinUI.Avalonia.csproj` | `src/Avalonia.WinUI/Avalonia.WinUI.csproj` |
+| 画廊链接 | `winui-avalonia://gallery/numberbox` | `avalonia-winui://gallery/numberbox` |

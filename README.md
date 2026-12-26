@@ -1,6 +1,6 @@
 <h1 align="center">Avalonia.WinUI</h1>
 
-<p align="center">这套控件库为 Avalonia 提供了 WinUI 3 风格的桌面控件和 Fluent 2 主题。</p>
+<p align="center">Avalonia.WinUI 为 Avalonia 桌面应用提供了 WinUI 3 风格的控件和 Fluent 2 主题。</p>
 
 <p align="center">
   <a href="#运行画廊">运行画廊</a>&emsp;
@@ -16,13 +16,15 @@
 
 ## 运行画廊
 
-[示例画廊](samples/Avalonia.WinUI.Gallery)的[主目录](samples/Avalonia.WinUI.Gallery/GalleryCatalog.cs)已经按 14 个类别收录了 **104 个示例页**。安装 .NET 8 SDK 后，你就可以在仓库根目录运行下面的命令。
+Windows 用户安装 .NET 8 运行时后，可以解压[示例画廊](https://github.com/dlqw/Avalonia.WinUI/releases/download/v2.0.0/Avalonia.WinUI.Gallery-2.0.0.zip)，运行 `Avalonia.WinUI.Gallery.exe`。
+
+如果你已安装 .NET 8 SDK，也可以在仓库根目录运行画廊。
 
 ```powershell
 dotnet run --project samples/Avalonia.WinUI.Gallery -c Release
 ```
 
-画廊启动后，你可以按 `Ctrl + F` 搜索控件，调整示例中的参数，再展开 **Source code** 查看代码。你还可以在 **Settings** 中切换浅色、深色和高对比度主题，或启用紧凑布局。
+你可以按 `Ctrl + F` 搜索控件，调整示例参数，再展开 **Source code** 查看代码。
 
 <details>
 <summary>画廊首页截图</summary>
@@ -32,8 +34,6 @@ dotnet run --project samples/Avalonia.WinUI.Gallery -c Release
 </details>
 
 ## 控件与主题
-
-加载主题后，现有的 Avalonia 按钮、输入框和列表会自动采用新样式。你还可以在 AXAML 中使用以下扩展控件。
 
 | 使用指南 | 相关控件 |
 | --- | --- |
@@ -46,26 +46,29 @@ dotnet run --project samples/Avalonia.WinUI.Gallery -c Release
 
 ## 安装与配置
 
-**Avalonia.WinUI 2.0.0** 面向 **.NET 8**，并且使用了 **Avalonia 11.3.20**。
-
-如果你的应用已经使用了原来的包，请先查看[项目改名后的迁移说明](changelogs/2.0.0.md#迁移现有应用)。
+Avalonia.WinUI 2.0.0 使用了 .NET 8 和 Avalonia 11.3.20。如果你正在从 1.x 升级，请参阅[迁移说明](CONTROL-GUIDE.md#迁移现有应用)。
 
 ### 安装本地 NuGet 包
 
-你可以从 [GitHub Release](https://github.com/dlqw/Avalonia.WinUI/releases/tag/v2.0.0) 下载 [Avalonia.WinUI.2.0.0.nupkg](https://github.com/dlqw/Avalonia.WinUI/releases/download/v2.0.0/Avalonia.WinUI.2.0.0.nupkg)。如果你已经下载了这个包，请在包所在的目录中用 PowerShell 运行下面的命令。已经注册过该目录的用户可以直接安装控件库。
+你可以下载 [Avalonia.WinUI.2.0.0.nupkg](https://github.com/dlqw/Avalonia.WinUI/releases/download/v2.0.0/Avalonia.WinUI.2.0.0.nupkg)，然后在包所在目录用 PowerShell 注册本地包源。如果该目录已经注册，你可以跳过这一步。
 
 ```powershell
 dotnet nuget add source "$PWD" --name Avalonia-WinUI-Local
 ```
 
-如果你希望从源码构建，我们将先在仓库根目录用 PowerShell 打包，再把输出目录注册为本地包源。已经注册过该目录的用户只需运行第一条命令。
+<details>
+<summary>从源码打包</summary>
+
+你也可以在仓库根目录打包，无需下载现成的包。如果输出目录已经注册，你只需运行第一条命令。
 
 ```powershell
 dotnet pack src/Avalonia.WinUI -c Release -o artifacts/packages
 dotnet nuget add source "$PWD/artifacts/packages" --name Avalonia-WinUI-Local
 ```
 
-接下来，我们将在 Avalonia 应用的项目目录中安装控件库。
+</details>
+
+配置好包源后，你就可以在应用的项目目录中安装控件库。
 
 ```powershell
 dotnet add package Avalonia.WinUI --version 2.0.0
@@ -73,7 +76,7 @@ dotnet add package Avalonia.WinUI --version 2.0.0
 
 ### 加载主题
 
-你需要先在 `App.axaml` 的根元素上声明 `winui` 命名空间。因为 `WinUITheme` 已经包含了 `FluentTheme`，所以你可以直接替换原来的主题，并保留项目原有的 `x:Class` 和其他样式。
+`WinUITheme` 已经包含了 `FluentTheme`。你可以在 `App.axaml` 中声明 `winui` 命名空间，用 `<winui:WinUITheme />` 替换 `<FluentTheme />`，并保留原有的 `x:Class` 和其他样式。
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
@@ -86,11 +89,11 @@ dotnet add package Avalonia.WinUI --version 2.0.0
 </Application>
 ```
 
-页面声明了相同的 `winui` 命名空间后，你就可以使用[控件指南](CONTROL-GUIDE.md)中的 AXAML 示例。
+应用重新启动后，现有的按钮和输入框会采用新主题。页面声明相同的 `winui` 命名空间后，就可以使用[控件指南](CONTROL-GUIDE.md)中的 AXAML 示例。
 
 ## 平台与依赖
 
-控件库采用了 Avalonia 的属性、布局和路由事件机制，部分 API 与 Windows App SDK 存在差异。系统字体、图标和窗口材质的显示效果会随运行环境变化。
+部分 API 与 Windows App SDK 存在差异。字体、图标和窗口材质的显示效果会随运行环境变化。
 
 - [网页示例](CONTROL-GUIDE.md#如何运行浏览器和地图示例)会在 Windows 上使用 Microsoft Edge WebView2 运行时。
 - [媒体播放](CONTROL-GUIDE.md#如何自定义播放栏和富文本框)需要 LibVLC。Windows 版画廊已经包含了 LibVLC，其他系统上的画廊会使用本机安装的版本。
@@ -99,8 +102,8 @@ dotnet add package Avalonia.WinUI --version 2.0.0
 
 Copyright (c) 2026 rdququ
 
-[rdququ](https://github.com/dlqw) 已经采用 [MIT 许可证](LICENSE) 授权本项目的原创代码。分发代码或其重要部分时，你需要保留版权声明和许可全文。
+本项目的原创代码采用了 [MIT 许可证](LICENSE)。分发代码或其重要部分时，你需要保留版权声明和许可全文。
 
-画廊使用了微软的 [WinUI Gallery](https://github.com/microsoft/WinUI-Gallery) 中的部分示例资源。[第三方声明](THIRD-PARTY-NOTICES.md)已经收录了微软的版权声明和许可全文，并且列出了依赖项与素材的授权范围。
+画廊使用了微软 [WinUI Gallery](https://github.com/microsoft/WinUI-Gallery) 的部分示例资源。第三方素材和依赖项的授权范围见[第三方声明](THIRD-PARTY-NOTICES.md)。
 
-本项目一直由社区独立维护，与 Microsoft 和 Avalonia 团队没有官方隶属关系。项目的 MIT 许可证没有授予第三方商标、字体或媒体的额外使用权。
+本项目由社区独立维护，与 Microsoft 和 Avalonia 团队没有官方隶属关系。
