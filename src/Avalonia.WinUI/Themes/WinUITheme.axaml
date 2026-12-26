@@ -1,0 +1,81 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:winui="https://avalonia.winui">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Avalonia.WinUI/Themes/Tokens/Tokens.axaml" />
+        <ResourceInclude Source="avares://Avalonia.WinUI/Themes/Tokens/Typography.axaml" />
+        <ResourceInclude Source="avares://Avalonia.WinUI/Themes/Tokens/Metrics.axaml" />
+        <ResourceInclude Source="avares://Avalonia.WinUI/Themes/Tokens/Motion.axaml" />
+        <ResourceInclude Source="avares://Avalonia.WinUI/Themes/Tokens/ControlAliases.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Common/FoundationStyles.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Button.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ToggleButton.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/HyperlinkButton.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/CheckBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/RadioButton.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ToggleSwitch.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ProgressBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TextBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/PasswordBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/RichEditBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/CompactSizing.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/AcrylicSurface.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/MediaTransportControls.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/MediaPlayerElement.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/CaptureElement.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/InfoBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ProgressRing.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/InfoBadge.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/RatingControl.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/NumberBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/PipsPager.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/BreadcrumbBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SelectorBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/NavigationView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TabView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Pivot.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/FlipView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TwoPaneView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SplitView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/RefreshContainer.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/AnnotatedScrollbar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Hub.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SemanticZoom.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SwipeControl.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/InkCanvas.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/InkToolbar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ContentDialog.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ComboBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Slider.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ListView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ItemsRepeater.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ItemsView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/AutoSuggestBox.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/PersonPicture.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Flyouts.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/CommandBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SettingsCard.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SettingsExpander.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TeachingTip.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ColorPicker.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TitleBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/SplitButton.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/CalendarView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/DatePickers.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Pickers.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/MotionControls.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/PagerControl.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/ScrollView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/TreeView.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Expander.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/Menu.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/MenuBar.axaml" />
+  <StyleInclude Source="avares://Avalonia.WinUI/Themes/Controls/RadioButtons.axaml" />
+</Styles>

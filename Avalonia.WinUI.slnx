@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Avalonia.WinUI.Gallery/Avalonia.WinUI.Gallery.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Avalonia.WinUI/Avalonia.WinUI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Avalonia.WinUI.WindowsTests/Avalonia.WinUI.WindowsTests.csproj" />
+    <Project Path="tests/Avalonia.WinUI.Tests/Avalonia.WinUI.Tests.csproj" />
+  </Folder>
+</Solution>

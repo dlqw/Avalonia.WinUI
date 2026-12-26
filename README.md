@@ -1,12 +1,12 @@
-<h1 align="center">WinUI.Avalonia</h1>
+<h1 align="center">Avalonia.WinUI</h1>
 
 <p align="center">这套控件库为 Avalonia 提供了 WinUI 3 风格的桌面控件和 Fluent 2 主题。</p>
 
 <p align="center">
-  <a href="#运行画廊">运行画廊</a> ·
-  <a href="#安装与配置">安装</a> ·
-  <a href="CONTROL-GUIDE.md">控件指南</a> ·
-  <a href="changelogs/1.2.1.md">1.2.1 更新记录</a>
+  <a href="#运行画廊">运行画廊</a>&emsp;
+  <a href="#安装与配置">安装</a>&emsp;
+  <a href="CONTROL-GUIDE.md">控件指南</a>&emsp;
+  <a href="changelogs/2.0.0.md">2.0.0 更新记录</a>
 </p>
 
 <picture>
@@ -16,10 +16,10 @@
 
 ## 运行画廊
 
-[示例画廊](samples/WinUI.Avalonia.Gallery)的[主目录](samples/WinUI.Avalonia.Gallery/GalleryCatalog.cs)已经按 14 个类别收录了 **104 个示例页**。安装 .NET 8 SDK 后，你就可以在仓库根目录运行下面的命令。
+[示例画廊](samples/Avalonia.WinUI.Gallery)的[主目录](samples/Avalonia.WinUI.Gallery/GalleryCatalog.cs)已经按 14 个类别收录了 **104 个示例页**。安装 .NET 8 SDK 后，你就可以在仓库根目录运行下面的命令。
 
 ```powershell
-dotnet run --project samples/WinUI.Avalonia.Gallery -c Release
+dotnet run --project samples/Avalonia.WinUI.Gallery -c Release
 ```
 
 画廊启动后，你可以按 `Ctrl + F` 搜索控件，调整示例中的参数，再展开 **Source code** 查看代码。你还可以在 **Settings** 中切换浅色、深色和高对比度主题，或启用紧凑布局。
@@ -46,21 +46,29 @@ dotnet run --project samples/WinUI.Avalonia.Gallery -c Release
 
 ## 安装与配置
 
-**WinUI.Avalonia 1.2.1** 面向 **.NET 8**，并且使用了 **Avalonia 11.3.20**。
+**Avalonia.WinUI 2.0.0** 面向 **.NET 8**，并且使用了 **Avalonia 11.3.20**。
+
+如果你的应用已经使用了原来的包，请先查看[项目改名后的迁移说明](changelogs/2.0.0.md#迁移现有应用)。
 
 ### 安装本地 NuGet 包
 
-我们将先在仓库根目录用 PowerShell 打包，再把输出目录注册为本地包源。已经注册过该目录的用户只需运行第一条命令。
+你可以从 [GitHub Release](https://github.com/dlqw/Avalonia.WinUI/releases/tag/v2.0.0) 下载 [Avalonia.WinUI.2.0.0.nupkg](https://github.com/dlqw/Avalonia.WinUI/releases/download/v2.0.0/Avalonia.WinUI.2.0.0.nupkg)。如果你已经下载了这个包，请在包所在的目录中用 PowerShell 运行下面的命令。已经注册过该目录的用户可以直接安装控件库。
 
 ```powershell
-dotnet pack src/WinUI.Avalonia -c Release -o artifacts/packages
-dotnet nuget add source "$PWD/artifacts/packages" --name WinUI-Avalonia-Local
+dotnet nuget add source "$PWD" --name Avalonia-WinUI-Local
+```
+
+如果你希望从源码构建，我们将先在仓库根目录用 PowerShell 打包，再把输出目录注册为本地包源。已经注册过该目录的用户只需运行第一条命令。
+
+```powershell
+dotnet pack src/Avalonia.WinUI -c Release -o artifacts/packages
+dotnet nuget add source "$PWD/artifacts/packages" --name Avalonia-WinUI-Local
 ```
 
 接下来，我们将在 Avalonia 应用的项目目录中安装控件库。
 
 ```powershell
-dotnet add package WinUI.Avalonia --version 1.2.1
+dotnet add package Avalonia.WinUI --version 2.0.0
 ```
 
 ### 加载主题
@@ -70,7 +78,7 @@ dotnet add package WinUI.Avalonia --version 1.2.1
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:winui="https://winui.avalonia"
+             xmlns:winui="https://avalonia.winui"
              x:Class="Demo.App">
   <Application.Styles>
     <winui:WinUITheme />
